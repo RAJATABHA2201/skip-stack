@@ -37,7 +37,9 @@ E_MAC_PJ = 0.32                                  # AttAcc's PE MAC energy (fp16)
 MODELS = {"llama-3.1-70b": {"layers": 80, "q_heads": 64, "kv_heads": 8, "dhead": 128},
           "llama-3.1-8b": {"layers": 32, "q_heads": 32, "kv_heads": 8, "dhead": 128},
           "llama-2-7b": {"layers": 32, "q_heads": 32, "kv_heads": 32, "dhead": 128},     # MHA
-          "llama-3.2-1b": {"layers": 16, "q_heads": 32, "kv_heads": 8, "dhead": 64}}
+          "llama-3.2-1b": {"layers": 16, "q_heads": 32, "kv_heads": 8, "dhead": 64},
+          "smollm2-135m": {"layers": 30, "q_heads": 9, "kv_heads": 3, "dhead": 64},
+          "tinyllama-1.1b": {"layers": 22, "q_heads": 32, "kv_heads": 4, "dhead": 64}}
 
 
 def sim(key: tuple) -> tuple:

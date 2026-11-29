@@ -60,13 +60,35 @@ def requant(acc: np.ndarray) -> tuple[int, int, np.ndarray]:
 
 
 # ---------------------------------------------------------------- model pieces
+def apply_masks(hf, mask_dir) -> dict:
+    """Zero the pruned weights of every decoder layer (skipstack/prune.py masks: masks/layer_XXX.npz, per projection a
+    packbits keep-mask of the [out, in] weight). lm_head and embeddings are not pruned."""
+    n_zero = n_all = 0
+    for i, L in enumerate(hf.model.layers):
+        z = np.load(Path(mask_dir) / "masks" / f"layer_{i:03d}.npz")
+        for key in z.files:
+            if not key.endswith(".keep"):
+                continue
+            name = key[: -len(".keep")]
+            shape = tuple(int(v) for v in z[f"{name}.shape"])
+            keep = np.unpackbits(z[key], count=int(np.prod(shape))).reshape(shape).astype(bool)
+            w = L.get_submodule(name).weight
+            assert tuple(w.shape) == shape, (i, name, w.shape, shape)
+            with torch.no_grad():
+                w[torch.from_numpy(~keep)] = 0
+            n_zero += int((~keep).sum())
+            n_all += keep.size
+    return {"masks": str(mask_dir), "pruned_fraction": n_zero / max(n_all, 1)}
+
+
 class Model:
-    def __init__(self, repo: str = REPO):
+    def __init__(self, repo: str = REPO, masks=None):
         from transformers import AutoConfig, AutoModelForCausalLM
         self.cfg = AutoConfig.from_pretrained(repo)
         rp = getattr(self.cfg, "rope_parameters", None) or getattr(self.cfg, "rope_scaling", None) or {}
         assert rp.get("rope_type", "default") == "default", f"rope scaling not implemented: {rp}"
         hf = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.float32).eval()
+        self.prune_info = apply_masks(hf, masks) if masks else None
         self.hf = hf
         c = self.cfg
         self.d, self.nh, self.nkv = c.hidden_size, c.num_attention_heads, c.num_key_value_heads
@@ -355,6 +377,7 @@ def main() -> None:
     ap.add_argument("--eval-tokens", type=int, default=1024)
     ap.add_argument("--calib-tokens", type=int, default=256)
     ap.add_argument("--repo", default=REPO, help="other Llama-architecture model: accuracy only (no stimulus)")
+    ap.add_argument("--masks", default=None, help="pruning run directory (runs/<name>): apply its masks first")
     a = ap.parse_args()
     from datasets import load_dataset
     from transformers import AutoTokenizer
@@ -362,9 +385,9 @@ def main() -> None:
     text = "\n\n".join(load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")["text"])
     ids = tok(text, return_tensors="np").input_ids[0]
     calib = ids[200000:200000 + a.calib_tokens]                # other WikiText-2 text than the evaluated tokens
-    mdl = Model(a.repo)
+    mdl = Model(a.repo, a.masks)
     OUT.mkdir(exist_ok=True)
-    stem = a.repo.split("/")[-1].lower()
+    stem = a.repo.split("/")[-1].lower() + (f"_{Path(a.masks).name}" if a.masks else "")
 
     # sanity: our float forward = Hugging Face
     chk = ids[:64]
@@ -387,7 +410,7 @@ def main() -> None:
             agree += int((lf.argmax(-1) == lq.argmax(-1)).sum())
             n += len(w) - 1
             rows += len(w)
-        acc = {"model": a.repo, "eval_tokens": rows, "windows_of": 512,
+        acc = {"model": a.repo, "pruning": mdl.prune_info, "eval_tokens": rows, "windows_of": 512,
                "ppl_float": math.exp(nf / n), "ppl_system_int8": math.exp(nq / n),
                "top1_agreement": agree / rows, "float_forward_vs_hf_max_abs": float_err,
                "evidence": "MEASURED on the real checkpoint: whole model in the SkipStack integer numerics (W8 per "
@@ -406,7 +429,8 @@ def main() -> None:
         lf = forward_seq(mdl, ids[:a.tokens], False)[0]
         print("next tokens: exact decode", [o["next"] for o in ops if o.get("proj") == "lm_head"],
               "vectorized system", lq.argmax(-1).tolist(), "float model", lf.argmax(-1).tolist())
-    info = write_stim(mdl, ops, scales, a.layers, {"tokens": a.tokens, "float_vs_hf": float_err})
+    info = write_stim(mdl, ops, scales, a.layers, {"tokens": a.tokens, "float_vs_hf": float_err,
+                                                   "pruning": mdl.prune_info})
     print("stimulus:", info)
 
 

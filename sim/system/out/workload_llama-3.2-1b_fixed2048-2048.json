@@ -1,6 +1,9 @@
 {
  "evidence": "event counts EXACT per token from real int8 weights and activations (validated against the RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED (TSV); decode only, batch 1",
+ "mode": "sparse",
+ "mode_desc": "logic-die sparsity ON (L3 + weight-aware ADC code, L2 bit planes)",
  "model": "unsloth/Llama-3.2-1B",
+ "pruning": null,
  "workload": "fixed:2048/2048",
  "prompts_or_sequences": 1,
  "lengths_in_out": [
@@ -59,6 +62,6 @@
   "up_bits": 200677523456,
   "wl_pulses": 1947409018
  },
- "static_s": 21.945802688598633,
- "wall_s": 38.878150939941406
+ "static_s": 0.0019588470458984375,
+ "wall_s": 26.6306734085083
 }

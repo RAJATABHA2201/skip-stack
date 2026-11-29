@@ -119,6 +119,10 @@ pre-reducing, the TSVs add 0.2 ms and 0.7 mJ per token.
    75,359 arrays, 633 GEMVs + 90 KV stores + 90 attentions, **614,016 / 614,016 GEMV outputs bit-exact, 0 attention
    mismatches**; the lm_head outputs give the same next tokens as the exact Python decode ([30237, 216, 372]).
    (`sim/system/out/system_full_ndie4.json`, 67 min in Icarus.)
+   **Whole model pruned 50 %** (Wanda unstructured masks): also **614,016 / 614,016 bit-exact, 0 attention
+   mismatches**. In hardware terms pruning changes little: 30.19 M vs 30.23 M segments written, the same 75,359 arrays,
+   +0.8 % conversions skipped; the gain is a lower ADC code (6-bit conversions 24.2 M -> 4.3 M, mean code 4.23 -> 3.74).
+   (`sim/system/out/system_full_pruned50_ndie4.json`.)
 4. **Event-exact workload simulator** (`sim/system/workload_sim.py`): counts exactly the RTL's events (planes,
    conversions per ADC code, skips, array passes, TSV bits) on real models and real workloads; validated equal to the
    RTL counters on every count. Runs the papers' workloads (Llama-2-7B / Llama-3-8B on MT-Bench; Llama-3.2-1B /
@@ -149,6 +153,33 @@ What the exact counts show (all six runs):
 * Activation sparsity (L2): 5.5–6.2 of 8 bit planes driven per 32-input group.
 * Weight sparsity (L3): 12–13 % of column conversions skipped (all-zero segments); dense checkpoints, no pruning.
 * Attention at the DRAM banks: 1–10 % of the energy; TSVs 1 %.
+
+**Sparsity on vs off** (same hardware, same tokens; off = every array allocated, all 8 bit planes driven, every
+column converted at 6 bits). Files: `sim/system/out/workload_*_nosparsity.json`.
+
+| Model, workload | mJ/token on / off | Energy saved | ms/token on / off | Time saved |
+|---|---|---|---|---|
+| Llama-3.2-1B, 1024/1024 | 4.99 / 8.43 | 1.69× | 0.256 / 0.282 | 1.10× |
+| Llama-3.2-1B, 2048/2048 | 5.24 / 8.69 | 1.66× | 0.273 / 0.300 | 1.10× |
+| Llama-2-7B, MT-Bench | 23.1 / 44.4 | 1.92× | 0.501 / 0.571 | 1.14× |
+| Llama-3-8B, 1024/1024 | 27.0 / 50.0 | 1.85× | 0.517 / 0.574 | 1.11× |
+| Llama-3-8B, 2048/2048 | 27.4 / 50.6 | 1.85× | 0.551 / 0.610 | 1.11× |
+| Llama-3-8B, MT-Bench | 26.2 / 49.7 | 1.90× | 0.497 / 0.557 | 1.12× |
+| SmolLM2-135M, 1024/1024 | 0.68 / 1.08 | 1.59× | 0.432 / 0.501 | 1.16× |
+| TinyLlama-1.1B, 1024/1024 | 3.99 / 7.04 | 1.76× | 0.335 / 0.378 | 1.13× |
+
+The sparsity techniques give most of the energy advantage (without them, Llama-3-8B at 1024/1024 is 50.0 mJ vs
+PRIMAL's 54.9). Time improves little: each pass still waits for the widest ADC code in its group, and the TSV readout
+is unchanged. Pruning on top (SmolLM2/TinyLlama, Wanda 30 % / 50 % / 2:4) lowers energy only 3-9 %, through a lower
+ADC code; it creates no extra all-zero segments.
+
+**Pruned models** (WikiText-2, 1024 prompt / 1024 decode, sparsity on; perplexity = whole model in the system's
+int8 numerics, 512-token windows; files `workload_<model>_wanda_*` and `system_accuracy_*`):
+
+| Model | Pruning | Perplexity (int8 system) | mJ/token | Mean ADC code |
+|---|---|---|---|---|
+| SmolLM2-135M | none / 30 % / 50 % / 2:4 | 22.37 / 25.07 / 48.69 / 137.1 | 0.679 / 0.661 / 0.634 / 0.626 | 4.23 / 4.03 / 3.75 / 3.72 |
+| TinyLlama-1.1B | none / 30 % / 50 % / 2:4 | 9.48 / 9.97 / 13.23 / 27.50 | 3.99 / 3.85 / 3.65 / 3.62 | 4.25 / 4.01 / 3.68 / 3.65 |
 
 **Roll-up vs exact.** The earlier roll-up (`sim/sky130/compare_papers.py`, best design) applied Llama-2-7B activation
 statistics to Llama-3-8B and predicted 16.4 mJ, 0.356 ms at 1024/1024. The exact simulation on the 8B's own

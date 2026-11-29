@@ -1,0 +1,70 @@
+{
+ "evidence": "event counts EXACT per token from real int8 weights and activations (validated against the RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED (TSV); decode only, batch 1",
+ "mode": "sparse",
+ "mode_desc": "logic-die sparsity ON (L3 + weight-aware ADC code, L2 bit planes)",
+ "model": "HuggingFaceTB/SmolLM2-135M",
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/smollm2-135m_wanda_2-4",
+  "pruned_fraction": 0.5
+ },
+ "workload": "fixed:1024/1024",
+ "prompts_or_sequences": 1,
+ "lengths_in_out": [
+  [
+   1024,
+   1024
+  ]
+ ],
+ "decode_tokens": 1024,
+ "mean_context": 1536.0,
+ "attention_context": 1536,
+ "pre_reduce_dies": 8,
+ "max_adc_code": 6,
+ "J_per_token": 0.0006259556361470596,
+ "J_breakdown": {
+  "wordline": 3.514143016750137e-05,
+  "column": 7.374300015792042e-05,
+  "adc": 0.00024371446060111112,
+  "sample_hold": 1.3163696355211208e-05,
+  "shift_add": 6.241662163830769e-05,
+  "logic_L2_sched": 9.12047553871096e-07,
+  "logic_L1_reduce": 4.892264808000001e-06,
+  "tsv": 1.3968761265136717e-05,
+  "kv_dram_attention": 0.0001780033536
+ },
+ "tpot_ms": 0.38815889097656253,
+ "tpot_ms_crossbar_only": 0.3558147509765625,
+ "t_attn_ms": 0.03234413999999999,
+ "tok_s": 2576.2645742420495,
+ "per_token": {
+  "planes_per_group": 5.588393766983696,
+  "conv_skip_fraction": 0.14678253472436617,
+  "mean_adc_code": 3.715287251330284,
+  "conversions": 184977214.1435547,
+  "array_passes": 1693746.95703125,
+  "tsv_bits": 27833122.530273438
+ },
+ "counts_total": {
+  "planes": 28955927,
+  "groups": 5181440,
+  "array_passes": 1734396884,
+  "conv_code": [
+   0,
+   15990727959,
+   15508368753,
+   22361629154,
+   89716960931,
+   44256750421,
+   1582230065,
+   0
+  ],
+  "conversions": 189416667283,
+  "skipped": 32586133869,
+  "psums_sent": 1101004800,
+  "dn_bits": 1657834015,
+  "up_bits": 26843283456,
+  "wl_pulses": 435325614
+ },
+ "static_s": 3.833200216293335,
+ "wall_s": 11.048522710800171
+}

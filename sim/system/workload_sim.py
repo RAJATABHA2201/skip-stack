@@ -78,6 +78,22 @@ class Gemv:
         self.maxcode = np.array([max([c for c in range(8) if self.conv[g, c]] or [0]) for g in range(self.G)])
 
 
+def densify(gm: Gemv) -> Gemv:
+    """The same GEMV with the logic die's sparsity OFF (baseline): every (column tile, sign, slice) array allocated,
+    every column converted at the full 6 bits (no zero-segment skip, no weight-aware code)."""
+    import copy
+    d = copy.copy(gm)
+    d.name = gm.name + "#dense"
+    d.conv = np.zeros((gm.G, 8), np.int64)
+    d.conv[:, 6] = 8 * gm.n_out                           # 4 slices x 2 signs, every real column
+    d.alloc_t = np.full(gm.T, gm.U * 8, np.int64)
+    d.alloc = int(d.alloc_t.sum())
+    d.alloc_g = d.alloc_t[np.arange(gm.G) // 4]
+    d.maxcode = np.full(gm.G, 6)
+    d.dense = True
+    return d
+
+
 def quant_w(W: np.ndarray) -> np.ndarray:
     s = np.abs(W).max(1) / 127.0
     s[s == 0] = 1.0
@@ -111,6 +127,14 @@ def planes(xq: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return pl, pu
 
 
+def planes_dense(xq: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Sparsity OFF (no L2): all 8 two's-complement planes of every group are driven; pulses = all 1 bits."""
+    n, d = xq.shape
+    u = (xq.reshape(n, d // K, K).astype(np.int16) & 0xFF).astype(np.uint8)
+    pu = np.unpackbits(u[..., None], axis=-1).sum((-1, -2)).astype(np.int64)
+    return np.full(u.shape[:2], 8, np.int64), pu
+
+
 class Energy:
     """Per-event energies (pJ) and times (ns) of the SIMULATED blocks, the design point of compare_papers.py."""
 
@@ -140,7 +164,8 @@ class Energy:
 
 def gemv_events(gm: Gemv, xq: np.ndarray, en: Energy) -> dict:
     """Events and energy/time of one GEMV for n tokens (xq [n, in]). Returns per-token time and summed counts."""
-    pl, pu = planes(xq)
+    dense = getattr(gm, "dense", False)
+    pl, pu = planes_dense(xq) if dense else planes(xq)
     n = xq.shape[0]
     passes = pl @ gm.alloc_g                                              # [n]
     conv_code = pl @ gm.conv                                              # [n, 8]
@@ -156,7 +181,7 @@ def gemv_events(gm: Gemv, xq: np.ndarray, en: Energy) -> dict:
          "adc": float((conv_code * en.E_adc[None, :]).sum()),
          "sample_hold": float(conv.sum()) * en.E_sh,
          "shift_add": float(conv.sum()) * en.E_add + n * gm.alloc * M * en.E_add,
-         "logic_L2_sched": n * gm.T * 4 * en.E_L2,
+         "logic_L2_sched": 0.0 if dense else n * gm.T * 4 * en.E_L2,
          "logic_L1_reduce": n * gm.n_out * gm.T * en.E_L1,
          "tsv": float(dn_bits.sum() + n * up_bits) * en.E_tsv}
     return {"t_analog_ns": t_analog, "t_readout_ns": np.full(n, up_bits / en.tsv_bw * 1e9), "E_pJ": E,
@@ -234,7 +259,11 @@ def rss(tag: str) -> None:
           flush=True)
 
 
-def run(repo: str, workload: str, prompts: int, new: int, ndie: int, device: str = "cpu") -> dict:
+def run(repo: str, workload: str, prompts: int, new: int, ndie: int, device: str = "cpu", masks: str | None = None,
+        modes: tuple = ("sparse", "dense")) -> dict:
+    """One pass over the workload; every GEMV call is counted for each mode on the same activations:
+    sparse = the SkipStack logic die (L3 weight-sparse programming + weight-aware ADC code, L2 bit-plane skipping);
+    dense  = the same hardware with sparsity OFF (all arrays, all 8 planes, 6-bit conversions)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     key = MODEL_KEYS[repo]
@@ -245,23 +274,27 @@ def run(repo: str, workload: str, prompts: int, new: int, ndie: int, device: str
     model = AutoModelForCausalLM.from_pretrained(repo, dtype="auto").eval()
     if next(model.parameters()).dtype != torch.bfloat16:
         model = model.to(torch.bfloat16)
+    prune_info, tag = None, ""
+    if masks:                                          # pruned checkpoint: zero the masked weights (skipstack/prune.py)
+        import ref_model as RM
+        prune_info = RM.apply_masks(model, masks)
+        tag = "_" + Path(masks).name.replace(key + "_", "")
     rss("model loaded")
     en = Energy(ndie)
     t0 = time.time()
     lin = [(n, m) for n, m in model.named_modules() if isinstance(m, torch.nn.Linear) and (".layers." in n or n == "lm_head")]
-    cache = OUT / "cache" / f"gemv_{key}.pkl"         # static (weight) statistics depend only on the checkpoint
+    cache = OUT / "cache" / f"gemv_{key}{tag}.pkl"    # static (weight) statistics depend only on the weights
+    import pickle
     if cache.exists():
-        import pickle
         gms = pickle.loads(cache.read_bytes())
     else:
-        import pickle
         gms = {n: Gemv(n, quant_w(m.weight.detach().float().numpy())) for n, m in lin}
         cache.parent.mkdir(exist_ok=True)
         cache.write_bytes(pickle.dumps(gms))
+    gm_mode = {"sparse": gms, "dense": {n: densify(g) for n, g in gms.items()}}
     t_static = time.time() - t0
-    max_code = max(int(g.maxcode.max()) for g in gms.values())
-    acc = {"E_pJ": {}, "counts": {}}
-    per_tok = {}                                       # module -> list of per-token (t_analog, t_readout) arrays
+    accs = {md: {"E_pJ": {}, "counts": {}} for md in modes}
+    per_toks = {md: {} for md in modes}                # module -> list of per-token (t_analog, t_readout) arrays
     state = {"decode_from": 0, "prefill": False}
     rss("static done")
 
@@ -277,15 +310,17 @@ def run(repo: str, workload: str, prompts: int, new: int, ndie: int, device: str
             x = x[state["decode_from"]:]
             if x.shape[0] == 0:
                 return
-            ev = gemv_events(gms[name], quant_tok(x), en)
+            xq = quant_tok(x)
+            for md in modes:
+                ev = gemv_events(gm_mode[md][name], xq, en)
+                merge(accs[md], ev)
+                per_toks[md].setdefault(name, []).append(np.stack([ev["t_analog_ns"], ev["t_readout_ns"]], 1))
             if name == "lm_head":
                 state["steps"] = state.get("steps", 0) + x.shape[0]
                 if state["steps"] % 128 < x.shape[0]:
                     anon = [l for l in open("/proc/self/status") if l.startswith("RssAnon")][0].split()[1]
                     print(f"[{time.strftime('%H:%M:%S')}] decode steps {state['steps']}: RssAnon {int(anon) / 2**20:.1f} GB",
                           flush=True)
-            merge(acc, ev)
-            per_tok.setdefault(name, []).append(np.stack([ev["t_analog_ns"], ev["t_readout_ns"]], 1))
         return f
 
     hs = [m.register_forward_hook(hook(n)) for n, m in lin]
@@ -313,43 +348,51 @@ def run(repo: str, workload: str, prompts: int, new: int, ndie: int, device: str
             lens.append((n_in, n_out))
     for h in hs:
         h.remove()
-    # time per token: q|k|v and gate|up run in parallel on their own arrays; readouts are serial on the TSVs
-    tt = {n: np.concatenate(v) for n, v in per_tok.items()}
-    n_tok = len(tt["lm_head"])                         # decode steps seen by the hooks
-    assert all(len(v) == n_tok for v in tt.values()), {n: len(v) for n, v in tt.items() if len(v) != n_tok}
-    t_tok = np.zeros(n_tok)
-    for L in range(cfg.layers):
-        p = f"model.layers.{L}."
-        for grp in (("self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"), ("self_attn.o_proj",),
-                    ("mlp.gate_proj", "mlp.up_proj"), ("mlp.down_proj",)):
-            a = np.stack([tt[p + g][:, 0] for g in grp]).max(0)
-            r = np.stack([tt[p + g][:, 1] for g in grp]).sum(0)
-            t_tok += a + r
-    t_tok += tt["lm_head"][:, 0] + tt["lm_head"][:, 1]
     ctx = float(np.mean([i + o / 2 for i, o in lens]))
     ctx_attn = {"mtbench": 710, "fixed:1024/1024": 1536, "fixed:2048/2048": 3072}.get(workload, round(ctx))
     kv_tok = cfg.layers * 2 * cfg.kv_heads * cfg.hd
     e_attn, t_attn, kv_info = R.kv_layer("pim_bank", 1, ctx_attn, kv_tok, key)
-    E = {k: v / n_tok * 1e-12 for k, v in acc["E_pJ"].items()}
-    E["tsv"] += cfg.layers * 2 * math.ceil(cfg.kv_heads * cfg.hd / R.KV_CHUNK) * R.PKT_KV * en.E_tsv * 1e-12
-    E["kv_dram_attention"] = e_attn
-    c = acc["counts"]
-    res = {"evidence": "event counts EXACT per token from real int8 weights and activations (validated against the "
-                       "RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED "
-                       "(TSV); decode only, batch 1",
-           "model": repo, "workload": workload, "prompts_or_sequences": len(lens), "lengths_in_out": lens,
-           "decode_tokens": n_tok, "mean_context": ctx, "attention_context": ctx_attn, "pre_reduce_dies": ndie,
-           "max_adc_code": max_code, "J_per_token": sum(E.values()), "J_breakdown": E,
-           "tpot_ms": float(t_tok.mean() * 1e-6 + t_attn * 1e3), "tpot_ms_crossbar_only": float(t_tok.mean() * 1e-6),
-           "t_attn_ms": t_attn * 1e3, "tok_s": 1e3 / float(t_tok.mean() * 1e-6 + t_attn * 1e3),
-           "per_token": {"planes_per_group": c["planes"] / c["groups"], "conv_skip_fraction": c["skipped"] / (c["array_passes"] * M),
-                         "mean_adc_code": sum(b * n for b, n in enumerate(c["conv_code"])) / max(c["conversions"], 1),
-                         "conversions": c["conversions"] / n_tok, "array_passes": c["array_passes"] / n_tok,
-                         "tsv_bits": (c["dn_bits"] + c["up_bits"]) / n_tok},
-           "counts_total": c, "static_s": t_static, "wall_s": time.time() - t0}
-    stem = f"{key}_{workload.replace(':', '').replace('/', '-')}"
-    (OUT / f"workload_{stem}.json").write_text(json.dumps(res, indent=1))
-    return res
+    results = {}
+    for md in modes:
+        acc, per_tok = accs[md], per_toks[md]
+        # time per token: q|k|v and gate|up run in parallel on their own arrays; readouts are serial on the TSVs
+        tt = {n: np.concatenate(v) for n, v in per_tok.items()}
+        n_tok = len(tt["lm_head"])                     # decode steps seen by the hooks
+        assert all(len(v) == n_tok for v in tt.values()), {n: len(v) for n, v in tt.items() if len(v) != n_tok}
+        t_tok = np.zeros(n_tok)
+        for L in range(cfg.layers):
+            p = f"model.layers.{L}."
+            for grp in (("self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"), ("self_attn.o_proj",),
+                        ("mlp.gate_proj", "mlp.up_proj"), ("mlp.down_proj",)):
+                a = np.stack([tt[p + g][:, 0] for g in grp]).max(0)
+                r = np.stack([tt[p + g][:, 1] for g in grp]).sum(0)
+                t_tok += a + r
+        t_tok += tt["lm_head"][:, 0] + tt["lm_head"][:, 1]
+        E = {k: v / n_tok * 1e-12 for k, v in acc["E_pJ"].items()}
+        E["tsv"] += cfg.layers * 2 * math.ceil(cfg.kv_heads * cfg.hd / R.KV_CHUNK) * R.PKT_KV * en.E_tsv * 1e-12
+        E["kv_dram_attention"] = e_attn
+        c = acc["counts"]
+        res = {"evidence": "event counts EXACT per token from real int8 weights and activations (validated against the "
+                           "RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and "
+                           "PUBLISHED (TSV); decode only, batch 1",
+               "mode": md, "mode_desc": "logic-die sparsity ON (L3 + weight-aware ADC code, L2 bit planes)" if md == "sparse"
+               else "sparsity OFF baseline: all arrays, all 8 bit planes, every column at 6 bits",
+               "model": repo, "pruning": prune_info, "workload": workload, "prompts_or_sequences": len(lens),
+               "lengths_in_out": lens, "decode_tokens": n_tok, "mean_context": ctx, "attention_context": ctx_attn,
+               "pre_reduce_dies": ndie, "max_adc_code": max(int(g.maxcode.max()) for g in gm_mode[md].values()),
+               "J_per_token": sum(E.values()), "J_breakdown": E,
+               "tpot_ms": float(t_tok.mean() * 1e-6 + t_attn * 1e3), "tpot_ms_crossbar_only": float(t_tok.mean() * 1e-6),
+               "t_attn_ms": t_attn * 1e3, "tok_s": 1e3 / float(t_tok.mean() * 1e-6 + t_attn * 1e3),
+               "per_token": {"planes_per_group": c["planes"] / c["groups"],
+                             "conv_skip_fraction": c["skipped"] / (c["array_passes"] * M),
+                             "mean_adc_code": sum(b * n for b, n in enumerate(c["conv_code"])) / max(c["conversions"], 1),
+                             "conversions": c["conversions"] / n_tok, "array_passes": c["array_passes"] / n_tok,
+                             "tsv_bits": (c["dn_bits"] + c["up_bits"]) / n_tok},
+               "counts_total": c, "static_s": t_static, "wall_s": time.time() - t0}
+        stem = f"{key}{tag}_{workload.replace(':', '').replace('/', '-')}" + ("" if md == "sparse" else "_nosparsity")
+        (OUT / f"workload_{stem}.json").write_text(json.dumps(res, indent=1))
+        results[md] = res
+    return results["sparse"] if "sparse" in results else results[modes[0]]
 
 
 def main() -> None:
@@ -360,13 +403,14 @@ def main() -> None:
     ap.add_argument("--prompts", type=int, default=4)
     ap.add_argument("--new", type=int, default=512)
     ap.add_argument("--ndie", type=int, default=NDIE_DEFAULT)
+    ap.add_argument("--masks", default=None, help="pruning run directory (runs/<name>): apply its masks")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     if a.validate:
         r = validate()
         print(json.dumps(r, indent=1))
         return
-    r = run(a.model, a.workload, a.prompts, a.new, a.ndie)
+    r = run(a.model, a.workload, a.prompts, a.new, a.ndie, masks=a.masks)
     print(json.dumps({k: r[k] for k in ("model", "workload", "decode_tokens", "J_per_token", "tpot_ms", "tok_s",
                                         "max_adc_code", "per_token", "J_breakdown")}, indent=1))
 

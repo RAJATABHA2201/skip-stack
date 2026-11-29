@@ -1,0 +1,70 @@
+{
+ "evidence": "event counts EXACT per token from real int8 weights and activations (validated against the RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED (TSV); decode only, batch 1",
+ "mode": "dense",
+ "mode_desc": "sparsity OFF baseline: all arrays, all 8 bit planes, every column at 6 bits",
+ "model": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/tinyllama-1.1b_wanda_2-4",
+  "pruned_fraction": 0.5
+ },
+ "workload": "fixed:1024/1024",
+ "prompts_or_sequences": 1,
+ "lengths_in_out": [
+  [
+   1024,
+   1024
+  ]
+ ],
+ "decode_tokens": 1024,
+ "mean_context": 1536.0,
+ "attention_context": 1536,
+ "pre_reduce_dies": 8,
+ "max_adc_code": 6,
+ "J_per_token": 0.007038937814898376,
+ "J_breakdown": {
+  "wordline": 0.00032937609749292485,
+  "column": 0.0008247637536868599,
+  "adc": 0.004772847047078146,
+  "sample_hold": 0.00014722671433312868,
+  "shift_add": 0.0006842214500721159,
+  "logic_L2_sched": 0.0,
+  "logic_L1_reduce": 3.455011531520007e-05,
+  "tsv": 4.4222507e-05,
+  "kv_dram_attention": 0.00020173012991999998
+ },
+ "tpot_ms": 0.37809661412499995,
+ "tpot_ms_crossbar_only": 0.354377578125,
+ "t_attn_ms": 0.023719035999999995,
+ "tok_s": 2644.8266465284896,
+ "per_token": {
+  "planes_per_group": 8.0,
+  "conv_skip_fraction": 0.0,
+  "mean_adc_code": 6.0,
+  "conversions": 2068840448.0,
+  "array_passes": 16162816.0,
+  "tsv_bits": 88342934.0
+ },
+ "counts_total": {
+  "planes": 101449728,
+  "groups": 12681216,
+  "array_passes": 16550723584,
+  "conv_code": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2118492618752,
+   0
+  ],
+  "conversions": 2118492618752,
+  "skipped": 0,
+  "psums_sent": 3491758080,
+  "dn_bits": 5788030976,
+  "up_bits": 84675133440,
+  "wl_pulses": 1455098222
+ },
+ "static_s": 21.598166704177856,
+ "wall_s": 39.435062646865845
+}

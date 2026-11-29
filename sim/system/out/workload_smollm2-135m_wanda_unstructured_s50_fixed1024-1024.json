@@ -1,0 +1,70 @@
+{
+ "evidence": "event counts EXACT per token from real int8 weights and activations (validated against the RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED (TSV); decode only, batch 1",
+ "mode": "sparse",
+ "mode_desc": "logic-die sparsity ON (L3 + weight-aware ADC code, L2 bit planes)",
+ "model": "HuggingFaceTB/SmolLM2-135M",
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/smollm2-135m_wanda_unstructured_s50",
+  "pruned_fraction": 0.5
+ },
+ "workload": "fixed:1024/1024",
+ "prompts_or_sequences": 1,
+ "lengths_in_out": [
+  [
+   1024,
+   1024
+  ]
+ ],
+ "decode_tokens": 1024,
+ "mean_context": 1536.0,
+ "attention_context": 1536,
+ "pre_reduce_dies": 8,
+ "max_adc_code": 6,
+ "J_per_token": 0.000634048214820936,
+ "J_breakdown": {
+  "wordline": 3.565131356837522e-05,
+  "column": 7.47047857361182e-05,
+  "adc": 0.00024938395763848153,
+  "sample_hold": 1.333538252587288e-05,
+  "shift_add": 6.319033735261944e-05,
+  "logic_L2_sched": 9.12047553871096e-07,
+  "logic_L1_reduce": 4.892264808000001e-06,
+  "tsv": 1.3974772037597655e-05,
+  "kv_dram_attention": 0.0001780033536
+ },
+ "tpot_ms": 0.421377899765625,
+ "tpot_ms_crossbar_only": 0.389033759765625,
+ "t_attn_ms": 0.03234413999999999,
+ "tok_s": 2373.166700380373,
+ "per_token": {
+  "planes_per_group": 5.630074458065711,
+  "conv_skip_fraction": 0.14648818737042213,
+  "mean_adc_code": 3.7455946628571213,
+  "conversions": 187389760.64257812,
+  "array_passes": 1715245.7451171875,
+  "tsv_bits": 27845144.075195312
+ },
+ "counts_total": {
+  "planes": 29171893,
+  "groups": 5181440,
+  "array_passes": 1756411643,
+  "conv_code": [
+   0,
+   16128449164,
+   16381928475,
+   23095385031,
+   82549270872,
+   52036679398,
+   1695401958,
+   0
+  ],
+  "conversions": 191887114898,
+  "skipped": 32933575406,
+  "psums_sent": 1101004800,
+  "dn_bits": 1670144077,
+  "up_bits": 26843283456,
+  "wl_pulses": 438698141
+ },
+ "static_s": 2.3172245025634766,
+ "wall_s": 10.308733463287354
+}

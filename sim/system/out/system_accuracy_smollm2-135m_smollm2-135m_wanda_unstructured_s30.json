@@ -1,0 +1,14 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M",
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/smollm2-135m_wanda_unstructured_s30",
+  "pruned_fraction": 0.298828125
+ },
+ "eval_tokens": 4096,
+ "windows_of": 512,
+ "ppl_float": 23.211834991643098,
+ "ppl_system_int8": 25.07046832273999,
+ "top1_agreement": 0.8720703125,
+ "float_forward_vs_hf_max_abs": 0.00012154570622868732,
+ "evidence": "MEASURED on the real checkpoint: whole model in the SkipStack integer numerics (W8 per channel, A8 per token, KV8 static, attention in double, ideal analog)"
+}
