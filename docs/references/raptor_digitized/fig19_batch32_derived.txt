@@ -1,0 +1,17 @@
+Canary        3D-DRAM         cards~   1.0  batches=1,2,4,8,16,32,64,128,256,513  | b~32: 1/TPOT=5.9e+04/s TPOT=0.0169ms tok/s/card=1.89e+06
+Canary        3D-DRAM_2xBW    cards~   1.0  batches=1,2,4,8,16,32,64,128,256,512  | b~32: 1/TPOT=1.18e+05/s TPOT=0.00847ms tok/s/card=3.78e+06
+Canary        3D-DRAM_2xFull  cards~   1.0  batches=1,2,4,8,16,32,64,128,256,512,1025  | b~32: 1/TPOT=1.18e+05/s TPOT=0.00847ms tok/s/card=3.78e+06
+Canary        3D-DRAM_4xBW    cards~   1.0  batches=1,2,4,8,16,32,64,128,256,511  | b~32: 1/TPOT=2.36e+05/s TPOT=0.00424ms tok/s/card=7.55e+06
+Canary        3D-DRAM_4xFull  cards~   1.0  batches=1,2,4,8,16,32,64,128,256,511,1025  | b~32: 1/TPOT=2.36e+05/s TPOT=0.00424ms tok/s/card=7.55e+06
+Canary        HBM             cards~   1.0  batches=1,2,4,8,16,32,64,128,258,514,1026  | b~32: 1/TPOT=1.06e+04/s TPOT=0.0943ms tok/s/card=3.4e+05
+Canary        SRAM            cards~   1.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=8.85e+04/s TPOT=0.0113ms tok/s/card=2.83e+06
+Whisper       3D-DRAM         cards~   1.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=1.69e+04/s TPOT=0.0592ms tok/s/card=5.41e+05
+Whisper       3D-DRAM_2xBW    cards~   1.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=3.39e+04/s TPOT=0.0295ms tok/s/card=1.08e+06
+Whisper       3D-DRAM_2xFull  cards~   1.0  batches=1,2,4,8,16,32,64,128,256  | b~32: 1/TPOT=3.39e+04/s TPOT=0.0295ms tok/s/card=1.08e+06
+Whisper       3D-DRAM_4xBW    cards~   1.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=6.77e+04/s TPOT=0.0148ms tok/s/card=2.17e+06
+Whisper       3D-DRAM_4xFull  cards~   1.0  batches=1,2,4,8,16,32,64,128,256,511  | b~32: 1/TPOT=6.77e+04/s TPOT=0.0148ms tok/s/card=2.17e+06
+Whisper       HBM             cards~   1.0  batches=1,2,4,8,16,32,64,128,257,514,1018  | b~32: 1/TPOT=3050/s TPOT=0.328ms tok/s/card=9.75e+04
+Whisper       SRAM            cards~   1.0  batches=1,2,4,8,16  | b~16: 1/TPOT=4.47e+04/s TPOT=0.0224ms tok/s/card=7.15e+05
+
+Canary        3D/HBM tok/s/card=5.56x TPOT(HBM)/TPOT(3D)=5.57x | 3D/SRAM tok/s/card=0.67x TPOT ratio=0.67x
+Whisper       3D/HBM tok/s/card=5.55x TPOT(HBM)/TPOT(3D)=5.54x | 3D/SRAM tok/s/card=0.76x TPOT ratio=0.38x

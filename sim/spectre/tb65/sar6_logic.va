@@ -1,0 +1,40 @@
+// 6-bit SAR register (behavioral). Conversion = 8 clock cycles: cycle 0 samples (sample high), cycles 1..6 try bits
+// 5..0 (MSB first): at each rising clock edge the previous trial bit keeps or clears from the comparator decision
+// (cmp high = DAC above the input = clear), the next trial bit is set; done marks the end. Outputs swing 0..vdd.
+`include "constants.vams"
+`include "disciplines.vams"
+module sar6_logic(clk, cmp, b5, b4, b3, b2, b1, b0, sample, done);
+    input clk, cmp;
+    output b5, b4, b3, b2, b1, b0, sample, done;
+    electrical clk, cmp, b5, b4, b3, b2, b1, b0, sample, done;
+    parameter real vdd = 1.2;
+    parameter real tr = 50p;
+    integer cyc, i;
+    integer b[0:5];
+    real vb[0:5];
+    real vs, vd;
+    analog begin
+        @(initial_step) begin
+            cyc = 0; vs = vdd; vd = 0;
+            for (i = 0; i < 6; i = i + 1) b[i] = 0;
+        end
+        @(cross(V(clk) - vdd/2, +1)) begin
+            // cycle c = 2..7 decides the bit tried in cycle c-1 (bit 7-c): comparator high = DAC above input = clear
+            if (cyc >= 2 && cyc <= 7 && V(cmp) > vdd/2) b[7 - cyc] = 0;
+            if (cyc == 0) begin vs = vdd; vd = 0; for (i = 0; i < 6; i = i + 1) b[i] = 0; end
+            if (cyc == 1) vs = 0;
+            if (cyc >= 1 && cyc <= 6) b[6 - cyc] = 1;       // trial of bit 5, 4, ..., 0
+            if (cyc == 7) vd = vdd;
+            cyc = (cyc == 7) ? 0 : cyc + 1;
+        end
+        for (i = 0; i < 6; i = i + 1) vb[i] = b[i] * vdd;
+        V(b5) <+ transition(vb[5], 0, tr);
+        V(b4) <+ transition(vb[4], 0, tr);
+        V(b3) <+ transition(vb[3], 0, tr);
+        V(b2) <+ transition(vb[2], 0, tr);
+        V(b1) <+ transition(vb[1], 0, tr);
+        V(b0) <+ transition(vb[0], 0, tr);
+        V(sample) <+ transition(vs, 0, tr);
+        V(done) <+ transition(vd, 0, tr);
+    end
+endmodule

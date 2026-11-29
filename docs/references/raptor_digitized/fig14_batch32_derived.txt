@@ -1,0 +1,41 @@
+DeepSeek-V3   3D-DRAM         cards~  37.9  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=3340/s TPOT=0.299ms tok/s/card=2820
+DeepSeek-V3   3D-DRAM_2xBW    cards~  37.9  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=3340/s TPOT=0.299ms tok/s/card=2820
+DeepSeek-V3   3D-DRAM_2xFull  cards~  20.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=2550/s TPOT=0.392ms tok/s/card=4080
+DeepSeek-V3   3D-DRAM_4xBW    cards~  38.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=3340/s TPOT=0.299ms tok/s/card=2820
+DeepSeek-V3   3D-DRAM_4xFull  cards~  10.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=2190/s TPOT=0.457ms tok/s/card=7010
+DeepSeek-V3   HBM             cards~   6.0  batches=1,2,4,8,16,32,64,127,255  | b~32: 1/TPOT=105/s TPOT=9.52ms tok/s/card=558
+DeepSeek-V3   SRAM            cards~  76.1  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=3770/s TPOT=0.265ms tok/s/card=1590
+GPT-OSS-120B  3D-DRAM         cards~   5.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=3490/s TPOT=0.287ms tok/s/card=2.23e+04
+GPT-OSS-120B  3D-DRAM_2xBW    cards~   5.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=6980/s TPOT=0.143ms tok/s/card=4.47e+04
+GPT-OSS-120B  3D-DRAM_2xFull  cards~   3.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=3490/s TPOT=0.287ms tok/s/card=3.72e+04
+GPT-OSS-120B  3D-DRAM_4xBW    cards~   5.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=1.4e+04/s TPOT=0.0714ms tok/s/card=8.93e+04
+GPT-OSS-120B  3D-DRAM_4xFull  cards~   2.0  batches=1,2,4,8,16,32,64,128,257  | b~32: 1/TPOT=3490/s TPOT=0.287ms tok/s/card=5.58e+04
+GPT-OSS-120B  HBM             cards~   2.0  batches=1,2,4,8,16,32,64,127,256  | b~32: 1/TPOT=157/s TPOT=6.37ms tok/s/card=2510
+GPT-OSS-120B  SRAM            cards~  40.1  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=1.01e+04/s TPOT=0.099ms tok/s/card=8060
+GPT-OSS-20B   3D-DRAM         cards~   2.0  batches=1,2,4,8,16,32,64,129  | b~32: 1/TPOT=5230/s TPOT=0.191ms tok/s/card=8.38e+04
+GPT-OSS-20B   3D-DRAM_2xBW    cards~   2.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=1.05e+04/s TPOT=0.0952ms tok/s/card=1.67e+05
+GPT-OSS-20B   3D-DRAM_2xFull  cards~   2.0  batches=1,2,4,8,16,32,64,128,256  | b~32: 1/TPOT=1.05e+04/s TPOT=0.0952ms tok/s/card=1.67e+05
+GPT-OSS-20B   3D-DRAM_4xBW    cards~   2.0  batches=1,2,4,8,16,32,64,127  | b~32: 1/TPOT=2.09e+04/s TPOT=0.0478ms tok/s/card=3.35e+05
+GPT-OSS-20B   3D-DRAM_4xFull  cards~   2.0  batches=1,2,4,8,16,32,64,127,255  | b~32: 1/TPOT=2.09e+04/s TPOT=0.0478ms tok/s/card=3.35e+05
+GPT-OSS-20B   HBM             cards~   2.0  batches=1,2,4,8,16,32,64,128,256  | b~32: 1/TPOT=942/s TPOT=1.06ms tok/s/card=1.51e+04
+GPT-OSS-20B   SRAM            cards~  10.0  batches=1,2,4,8,16  | b~16: 1/TPOT=1.46e+04/s TPOT=0.0685ms tok/s/card=2.33e+04
+Kimi-K2       3D-DRAM         cards~  54.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=3410/s TPOT=0.293ms tok/s/card=2020
+Kimi-K2       3D-DRAM_2xBW    cards~  53.9  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=4120/s TPOT=0.243ms tok/s/card=2440
+Kimi-K2       3D-DRAM_2xFull  cards~  28.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=3580/s TPOT=0.279ms tok/s/card=4090
+Kimi-K2       3D-DRAM_4xBW    cards~  54.2  batches=1,2,4,8,16,32,64,129  | b~32: 1/TPOT=4120/s TPOT=0.243ms tok/s/card=2440
+Kimi-K2       3D-DRAM_4xFull  cards~  14.0  batches=1,2,4,8,16,32,64,128  | b~32: 1/TPOT=4330/s TPOT=0.231ms tok/s/card=9900
+Kimi-K2       HBM             cards~  10.0  batches=1,2,4,8,16,32,64,128,258  | b~32: 1/TPOT=209/s TPOT=4.78ms tok/s/card=670
+Kimi-K2       SRAM            cards~ 394.6  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=4150/s TPOT=0.241ms tok/s/card=336
+Llama3.1-70B  3D-DRAM         cards~   4.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=2070/s TPOT=0.483ms tok/s/card=1.66e+04
+Llama3.1-70B  3D-DRAM_2xBW    cards~   4.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=2680/s TPOT=0.373ms tok/s/card=2.15e+04
+Llama3.1-70B  3D-DRAM_2xFull  cards~   2.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=2180/s TPOT=0.459ms tok/s/card=3.48e+04
+Llama3.1-70B  3D-DRAM_4xBW    cards~   4.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=2680/s TPOT=0.373ms tok/s/card=2.15e+04
+Llama3.1-70B  3D-DRAM_4xFull  cards~   1.0  batches=1,2,4,8,16,32,64  | b~32: 1/TPOT=2120/s TPOT=0.472ms tok/s/card=6.77e+04
+Llama3.1-70B  HBM             cards~   1.0  batches=1,2,4,8,16,32,64,129  | b~32: 1/TPOT=197/s TPOT=5.08ms tok/s/card=6300
+Llama3.1-70B  SRAM            cards~   8.0  batches=1,2,4,8,16  | b~16: 1/TPOT=3540/s TPOT=0.282ms tok/s/card=7090
+
+DeepSeek-V3   3D/HBM tok/s/card=5.05x TPOT(HBM)/TPOT(3D)=31.81x | 3D/SRAM tok/s/card=1.77x TPOT ratio=0.89x
+GPT-OSS-120B  3D/HBM tok/s/card=8.88x TPOT(HBM)/TPOT(3D)=22.23x | 3D/SRAM tok/s/card=2.77x TPOT ratio=0.35x
+GPT-OSS-20B   3D/HBM tok/s/card=5.55x TPOT(HBM)/TPOT(3D)=5.55x | 3D/SRAM tok/s/card=3.60x TPOT ratio=0.36x
+Kimi-K2       3D/HBM tok/s/card=3.01x TPOT(HBM)/TPOT(3D)=16.32x | 3D/SRAM tok/s/card=6.01x TPOT ratio=0.82x
+Llama3.1-70B  3D/HBM tok/s/card=2.63x TPOT(HBM)/TPOT(3D)=10.51x | 3D/SRAM tok/s/card=2.34x TPOT ratio=0.58x

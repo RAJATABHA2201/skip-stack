@@ -1,0 +1,85 @@
+== runs/smollm2-135m_wanda_unstructured_s30  (11:05:34)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_unstructured_s30  (104.1s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 17.219
+runs/smollm2-135m_wanda_unstructured_s30  [real masks]  density=0.701  row-density CV=0.101  col-density CV=0.000
+runs/smollm2-135m_wanda_unstructured_s30  [i.i.d. null]  density=0.701  row-density CV=0.023  col-density CV=0.025
+== runs/smollm2-135m_wanda_unstructured_s40  (11:09:05)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_unstructured_s40  (134.8s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 21.089
+runs/smollm2-135m_wanda_unstructured_s40  [real masks]  density=0.601  row-density CV=0.144  col-density CV=0.000
+runs/smollm2-135m_wanda_unstructured_s40  [i.i.d. null]  density=0.601  row-density CV=0.029  col-density CV=0.031
+== runs/smollm2-135m_wanda_unstructured_s60  (11:12:57)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_unstructured_s60  (136.9s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 99.298
+runs/smollm2-135m_wanda_unstructured_s60  [real masks]  density=0.401  row-density CV=0.308  col-density CV=0.000
+runs/smollm2-135m_wanda_unstructured_s60  [i.i.d. null]  density=0.401  row-density CV=0.043  col-density CV=0.046
+== runs/smollm2-135m_wanda_unstructured_s70  (11:17:03)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_unstructured_s70  (153.5s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 1353.639
+runs/smollm2-135m_wanda_unstructured_s70  [real masks]  density=0.300  row-density CV=0.525  col-density CV=0.000
+runs/smollm2-135m_wanda_unstructured_s70  [i.i.d. null]  density=0.300  row-density CV=0.054  col-density CV=0.057
+== runs/smollm2-135m_wanda_unstructured_s80  (11:21:24)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_unstructured_s80  (172.2s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 50545.146
+runs/smollm2-135m_wanda_unstructured_s80  [real masks]  density=0.201  row-density CV=0.867  col-density CV=0.000
+runs/smollm2-135m_wanda_unstructured_s80  [i.i.d. null]  density=0.201  row-density CV=0.071  col-density CV=0.075
+== runs/smollm2-135m_wanda_unstructured_s90  (11:26:08)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_unstructured_s90  (169.4s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 76539.891
+runs/smollm2-135m_wanda_unstructured_s90  [real masks]  density=0.101  row-density CV=1.549  col-density CV=0.000
+runs/smollm2-135m_wanda_unstructured_s90  [i.i.d. null]  density=0.101  row-density CV=0.106  col-density CV=0.112
+== runs/smollm2-135m_magnitude_unstructured_s50  (11:30:52)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_magnitude_unstructured_s50  (101.0s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 568.315
+runs/smollm2-135m_magnitude_unstructured_s50  [real masks]  density=0.500  row-density CV=0.106  col-density CV=0.000
+runs/smollm2-135m_magnitude_unstructured_s50  [i.i.d. null]  density=0.500  row-density CV=0.035  col-density CV=0.038
+== runs/smollm2-135m_wanda_oblock32_s50  (11:34:48)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_oblock32_s50  (165.7s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 1101034.254
+runs/smollm2-135m_wanda_oblock32_s50  [real masks]  density=0.500  row-density CV=0.856  col-density CV=0.000
+runs/smollm2-135m_wanda_oblock32_s50  [i.i.d. null]  density=0.500  row-density CV=0.035  col-density CV=0.038
+== runs/smollm2-135m_wanda_oblock16_s50  (11:39:33)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_oblock16_s50  (171.4s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 66692564.523
+runs/smollm2-135m_wanda_oblock16_s50  [real masks]  density=0.500  row-density CV=0.839  col-density CV=0.000
+runs/smollm2-135m_wanda_oblock16_s50  [i.i.d. null]  density=0.500  row-density CV=0.035  col-density CV=0.038
+== runs/smollm2-135m_wanda_block16_s50  (11:44:14)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_block16_s50  (162.1s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 391482.274
+runs/smollm2-135m_wanda_block16_s50  [real masks]  density=0.500  row-density CV=0.771  col-density CV=0.230
+runs/smollm2-135m_wanda_block16_s50  [i.i.d. null]  density=0.500  row-density CV=0.035  col-density CV=0.038
+== runs/smollm2-135m_wanda_block32_s30  (11:48:47)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_block32_s30  (244.4s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 32706.767
+runs/smollm2-135m_wanda_block32_s30  [real masks]  density=0.701  row-density CV=0.484  col-density CV=0.182
+runs/smollm2-135m_wanda_block32_s30  [i.i.d. null]  density=0.701  row-density CV=0.023  col-density CV=0.025
+== runs/smollm2-135m_wanda_oblock32_s30  (11:55:33)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
+masks -> runs/smollm2-135m_wanda_oblock32_s30  (520.9s)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
+WikiText-2 perplexity: 59084.120
+runs/smollm2-135m_wanda_oblock32_s30  [real masks]  density=0.719  row-density CV=0.507  col-density CV=0.000
+runs/smollm2-135m_wanda_oblock32_s30  [i.i.d. null]  density=0.719  row-density CV=0.022  col-density CV=0.023
+== all done (12:06:43)

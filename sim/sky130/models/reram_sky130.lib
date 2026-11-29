@@ -1,0 +1,35 @@
+* SkyWater SKY130 ReRAM cell (sky130_fd_pr_reram__reram_cell), ported from the official Verilog-A model
+* (github.com/google/skywater-pdk-libs-sky130_fd_pr_reram, Apache-2.0) to native ngspice behavioural sources,
+* so it runs without a Verilog-A compiler. Calibration parameters are the published ones (.va.params.json).
+*
+*   I(TE,BE) = I_k1 * exp(-(Tox - Tf)/(Tox - Tf_ref)) * sinh(V(TE,BE)/V_ref)
+*
+* reram_read : filament thickness Tf held fixed (a programmed state). Use for read / compute-in-memory.
+*              Valid because the filament does not move at read bias: at 0.2 V and 300 K the Verilog-A growth
+*              rate is ~1e-24 m/s (checked in tb_cell.py).
+* reram_dyn  : full state model (filament growth + self-heating), first-order like the Verilog-A,
+*              for SET / RESET programming energy. Tf in nm and T in K are node voltages on 1 F capacitors.
+
+.param rr_Tox=5.0e-9 rr_Tfmax=4.9e-9 rr_Tfmin=3.3e-9 rr_Ik1=6.140e-5 rr_Tfref=4.7249e-9 rr_Vref=0.430
+.param rr_Egen=1.501 rr_Erec=1.500 rr_v1=150 rr_g0=16.5 rr_g1=-1.25 rr_a0=0.25e-9
+.param rr_T0=300 rr_Cth=3.1825e-16 rr_tauth=0.23e-9
+
+.subckt reram_read TE BE tf=4.9e-9
+B1 TE BE I = {rr_Ik1*exp(-(rr_Tox-tf)/(rr_Tox-rr_Tfref))} * sinh(V(TE,BE)/{rr_Vref})
+.ends reram_read
+
+.subckt reram_dyn TE BE tf0=3.3e-9
+* state: V(tfn) = filament thickness in nm, V(tk) = filament temperature in K
+Ctf tfn 0 1 IC={tf0*1e9}
+Ctk tk 0 1 IC={rr_T0}
+* d(Tf)/dt in nm/s; growth stops at the bounds (the Verilog-A clamps Tf to [Tfmin, Tfmax])
+Bgr 0 tfn I = {rr_v1*1e9} * ( exp(-{rr_Egen}/(8.617333e-5*V(tk))) * exp(V(gm)*{rr_a0/rr_Tox}*V(TE,BE)/(8.617333e-5*V(tk)))
++        - exp(-{rr_Erec}/(8.617333e-5*V(tk))) * exp(-V(gm)*{rr_a0/rr_Tox}*V(TE,BE)/(8.617333e-5*V(tk))) )
++        * ( V(TE,BE) >= 0 ? (V(tfn) < {rr_Tfmax*1e9} ? 1 : 0) : (V(tfn) > {rr_Tfmin*1e9} ? 1 : 0) )
+Bgm gm 0 V = {rr_g0} + {rr_g1} * pwr({rr_Tox*1e9} - V(tfn), 3)
+* cell current (as a voltage on node icell so the heating source can reuse it)
+Bi icell 0 V = {rr_Ik1} * exp(-({rr_Tox*1e9} - V(tfn))/{(rr_Tox-rr_Tfref)*1e9}) * sinh(V(TE,BE)/{rr_Vref})
+Bcell TE BE I = V(icell)
+* self-heating: dT/dt = |V*I|/Cth - (T - T0)/tau
+Bth 0 tk I = abs(V(TE,BE)*V(icell))/{rr_Cth} - (V(tk) - {rr_T0})/{rr_tauth}
+.ends reram_dyn

@@ -1,0 +1,16 @@
+// tb4: StrongARM comparator. inp - inn ramps from -VRAMP to +VRAMP over TRAMP while the comparator is clocked;
+// the offset is the differential input at the first high decision (post65.py). Then Monte Carlo of the mismatch.
+include "common.scs"
+parameters VCM=0.5 VRAMP=20m TRAMP=2u TCLK=20n
+VSUP (vdd 0) vsource dc=VDD
+VP (inp 0) vsource type=pwl wave=[0 VCM-VRAMP/2 TRAMP VCM+VRAMP/2]
+VN (inn 0) vsource type=pwl wave=[0 VCM+VRAMP/2 TRAMP VCM-VRAMP/2]
+VCK (clk 0) vsource type=pulse val0=0 val1=VDD delay=TCLK/2 rise=50p fall=50p width=TCLK/2-0.1n period=TCLK
+XC (inp inn clk outp outn vdd) strongarm
+CLP (outp 0) capacitor c=2f
+CLN (outn 0) capacitor c=2f
+save inp inn clk outp outn VSUP:p
+tr tran stop=TRAMP maxstep=0.2n
+mc1 montecarlo numruns=50 seed=12345 variations=mismatch savefamilyplots=yes {
+    trmc tran stop=TRAMP maxstep=0.2n
+}
