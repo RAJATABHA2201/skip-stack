@@ -1,0 +1,26 @@
+// tb2: 1T1R cell. Read current per level at V_read (wordline = VDD), leakage of an LRS cell with the
+// wordline off, I-V of the top level, and sweeps of the access width and the temperature.
+include "common.scs"
+parameters WACC=0.4u
+VWL (wl 0) vsource dc=VDD
+VWLOFF (wloff 0) vsource dc=0
+VB0 (b0 0) vsource dc=VREAD
+X0 (b0 wl 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+VB1 (b1 0) vsource dc=VREAD
+X1 (b1 wl 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+VB2 (b2 0) vsource dc=VREAD
+X2 (b2 wl 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+VB3 (b3 0) vsource dc=VREAD
+X3 (b3 wl 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+VBL (bl 0) vsource dc=VREAD
+XL (bl wloff 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+save VB0:p VB1:p VB2:p VB3:p VBL:p
+op27 dc
+iv3 dc dev=VB3 param=dc start=0 stop=0.4 step=0.01
+sweepW sweep param=WACC values=[0.2u 0.4u 0.8u 1.6u] {
+    opW dc
+}
+// 105 C: the transistors (circuit temperature) and the ReRAM model (its own Temperature_0) together
+t105 alter param=temp value=105
+p105 alter param=TEMPC value=105
+op105 dc

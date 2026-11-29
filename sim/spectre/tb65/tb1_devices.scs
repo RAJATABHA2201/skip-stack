@@ -1,0 +1,16 @@
+// tb1: device check (run first). Id-Vgs at |Vds| = VDD and Id-Vds at |Vgs| = VDD, W = 1 um, L = LMIN.
+include "common.scs"
+VDN (dn 0) vsource dc=VDD
+VGN (gn 0) vsource dc=0
+MN  (dn gn 0 0) skip_nmos w=1u l=LMIN
+VS  (vdd 0) vsource dc=VDD
+VDP (dp 0) vsource dc=0
+VGP (gp 0) vsource dc=VDD
+MP  (dp gp vdd vdd) skip_pmos w=1u l=LMIN
+save VDN:p VS:p VDP:p
+idvg_n dc dev=VGN param=dc start=0 stop=VDD step=0.01
+idvg_p dc dev=VGP param=dc start=0 stop=VDD step=0.01
+idvd_n alter dev=VGN param=dc value=VDD
+idvd_nsw dc dev=VDN param=dc start=0 stop=VDD step=0.01
+// Ron near Vds = 0 (the access transistor regime): small Vds sweep at Vgs = VDD
+ron_n dc dev=VDN param=dc start=0 stop=0.1 step=0.005

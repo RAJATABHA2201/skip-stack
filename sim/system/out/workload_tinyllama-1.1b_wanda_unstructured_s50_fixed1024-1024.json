@@ -1,0 +1,70 @@
+{
+ "evidence": "event counts EXACT per token from real int8 weights and activations (validated against the RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED (TSV); decode only, batch 1",
+ "mode": "sparse",
+ "mode_desc": "logic-die sparsity ON (L3 + weight-aware ADC code, L2 bit planes)",
+ "model": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/tinyllama-1.1b_wanda_unstructured_s50",
+  "pruned_fraction": 0.5
+ },
+ "workload": "fixed:1024/1024",
+ "prompts_or_sequences": 1,
+ "lengths_in_out": [
+  [
+   1024,
+   1024
+  ]
+ ],
+ "decode_tokens": 1024,
+ "mean_context": 1536.0,
+ "attention_context": 1536,
+ "pre_reduce_dies": 8,
+ "max_adc_code": 6,
+ "J_per_token": 0.003647899392618256,
+ "J_breakdown": {
+  "wordline": 0.00026839323975365087,
+  "column": 0.0005848436660038134,
+  "adc": 0.001917012147176991,
+  "sample_hold": 0.00010439912151737811,
+  "shift_add": 0.000491215913050803,
+  "logic_L2_sched": 2.2321733018062496e-06,
+  "logic_L1_reduce": 3.455011531520007e-05,
+  "tsv": 4.352288657861328e-05,
+  "kv_dram_attention": 0.00020173012991999998
+ },
+ "tpot_ms": 0.3349654178359375,
+ "tpot_ms_crossbar_only": 0.3112463818359375,
+ "t_attn_ms": 0.023719035999999995,
+ "tok_s": 2985.382808949518,
+ "per_token": {
+  "planes_per_group": 6.017757997340318,
+  "conv_skip_fraction": 0.11092262144240159,
+  "mean_adc_code": 3.6843788127858947,
+  "conversions": 1467024013.3330078,
+  "array_passes": 12891032.1875,
+  "tsv_bits": 86943693.15722656
+ },
+ "counts_total": {
+  "planes": 76312489,
+  "groups": 12681216,
+  "array_passes": 13200416960,
+  "conv_code": [
+   0,
+   139528897342,
+   119412070987,
+   180843165276,
+   702985678252,
+   354807989734,
+   4654788062,
+   0
+  ],
+  "conversions": 1502232589653,
+  "skipped": 187420781227,
+  "psums_sent": 3491758080,
+  "dn_bits": 4355208353,
+  "up_bits": 84675133440,
+  "wl_pulses": 1132541440
+ },
+ "static_s": 21.41754722595215,
+ "wall_s": 39.141701221466064
+}

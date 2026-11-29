@@ -7,7 +7,12 @@ on a 16 GB Apple-silicon laptop (peak ~ one layer + one activation buffer).
 Patterns (all computed on the Wanda metric |W| * ||X_in||, or |W| with --method magnitude):
   unstructured  : per-output-row ranking (Wanda default)
   N:M           : keep N of every M consecutive INPUT weights (e.g. 2:4, 4:8)
-  blockB        : prune whole BxB blocks of W (e.g. block32) — crossbar-aligned pattern
+  blockB        : prune whole BxB blocks of W (e.g. block32) — crossbar-aligned pattern, ranked per matrix
+  sgG-N:M       : one N:M input mask shared by each group of G output channels (one crossbar array's columns);
+                  sgrG-N:M regroups similar output channels first. sgG-u / sgrG-u: each group keeps its top
+                  (1 - sparsity) input rows. Pruned rows are zero for the whole array, so only kept rows are stored
+  oblockB       : as blockB, but every group of B outputs keeps the same number of input blocks
+                  (output-balanced, the block analogue of Wanda's per-output ranking)
 
 Outputs in --out:
   masks/layer_XXX.npz   per projection: <name>.keep (packbits of the [out,in] keep-mask),
@@ -104,7 +109,9 @@ class StreamedLM:
         return self._handles[f].get_tensor(key)
 
     def _set(self, name: str) -> None:
-        set_module_tensor_to_device(self.model, name, self.device, value=self._get(name).to(self.dtype))
+        # dtype= explicitly: without it accelerate casts the value to the meta parameter's dtype, which transformers 5
+        # takes from the checkpoint config (bfloat16 for SmolLM2), silently ignoring --dtype and mixing dtypes
+        set_module_tensor_to_device(self.model, name, self.device, value=self._get(name).to(self.dtype), dtype=self.dtype)
 
     def load_layer(self, i: int) -> nn.Module:
         for n, _ in self.layers[i].named_parameters():
@@ -196,9 +203,68 @@ def get_wikitext_test(tok, seqlen: int, limit: int | None) -> list[torch.Tensor]
 
 
 # --------------------------------------------------------------------------- masks
+def output_groups(metric: torch.Tensor, g: int, regroup: bool) -> list[torch.Tensor]:
+    """Groups of g output channels = the columns of one crossbar array (the last group may be smaller).
+    regroup=False: consecutive channels. regroup=True: channels with similar input-importance profiles together
+    (recursive bisection on the leading principal component of each channel's normalized Wanda metric; balanced:
+    every group but the last holds exactly g channels). Permuting output channels is exact: the logic die writes
+    each output back to its original position."""
+    out_f = metric.shape[0]
+    idx = torch.arange(out_f)
+    if not regroup:
+        return [idx[s:s + g] for s in range(0, out_f, g)]
+    feat = metric / metric.sum(1, keepdim=True).clamp_min(1e-12)
+    groups: list[torch.Tensor] = []
+
+    def split(ix: torch.Tensor) -> None:
+        if len(ix) <= g:
+            groups.append(ix)
+            return
+        left = (math.ceil(len(ix) / g) // 2) * g
+        x = feat[ix] - feat[ix].mean(0, keepdim=True)
+        _, _, v = torch.pca_lowrank(x, q=1, center=False, niter=4)
+        order = torch.argsort(x @ v[:, 0], stable=True)
+        split(ix[order[:left]])
+        split(ix[order[left:]])
+
+    split(idx)
+    return groups
+
+
+def shared_group_mask(metric: torch.Tensor, pattern: str, sparsity: float) -> tuple[torch.Tensor, torch.Tensor]:
+    """'sg<G>-N:M' / 'sgr<G>-N:M': one N:M mask (along the inputs) shared by each group of G output channels;
+    'sg<G>-u' / 'sgr<G>-u': each group keeps its top (1 - sparsity) input rows (any rows: the logic die gathers them).
+    Either way a group's pruned rows are zero for ALL its columns, so the array stores only the kept rows.
+    Group score per input = sum of the Wanda metric over the group's channels. Returns (keep, group id per channel)."""
+    head, rule = pattern.split("-", 1)
+    regroup = head.startswith("sgr")
+    g = int(head[3:] if regroup else head[2:])
+    out_f, in_f = metric.shape
+    keep = torch.zeros_like(metric, dtype=torch.bool)
+    gid = torch.zeros(out_f, dtype=torch.int32)
+    for k, ix in enumerate(output_groups(metric, g, regroup)):
+        score = metric[ix].sum(0)
+        if rule == "u":
+            sel = torch.ones(in_f, dtype=torch.bool)
+            n_drop = int(in_f * sparsity)
+            if n_drop:
+                sel[torch.sort(score, stable=True).indices[:n_drop]] = False
+        else:
+            n, m = map(int, rule.split(":"))
+            gs = score.view(in_f // m, m)
+            sel = torch.zeros_like(gs, dtype=torch.bool)
+            sel.scatter_(1, torch.topk(gs, n, dim=1).indices, True)
+            sel = sel.view(in_f)
+        keep[ix] = sel[None, :]
+        gid[ix] = k
+    return keep, gid
+
+
 def make_keep_mask(metric: torch.Tensor, pattern: str, sparsity: float) -> torch.Tensor:
     """metric: [out, in] fp32 on CPU, larger = more important. Returns bool keep-mask."""
     out_f, in_f = metric.shape
+    if pattern.startswith("sg"):
+        return shared_group_mask(metric, pattern, sparsity)[0]
     if pattern == "unstructured":
         k = int(in_f * sparsity)
         keep = torch.ones_like(metric, dtype=torch.bool)
@@ -214,8 +280,9 @@ def make_keep_mask(metric: torch.Tensor, pattern: str, sparsity: float) -> torch
         keep = torch.zeros_like(g, dtype=torch.bool)
         keep.scatter_(2, torch.topk(g, n, dim=2).indices, True)
         return keep.view(out_f, in_f)
-    if pattern.startswith("block"):
-        b = int(pattern[5:])
+    if pattern.startswith(("block", "oblock")):
+        balanced = pattern.startswith("o")
+        b = int(pattern.removeprefix("o")[5:])
         po, pi = math.ceil(out_f / b) * b, math.ceil(in_f / b) * b
         padded = torch.zeros(po, pi)
         padded[:out_f, :in_f] = metric
@@ -223,15 +290,26 @@ def make_keep_mask(metric: torch.Tensor, pattern: str, sparsity: float) -> torch
         cnt[:out_f, :in_f] = 1
         shape = (po // b, b, pi // b, b)
         score = padded.view(shape).sum((1, 3)) / cnt.view(shape).sum((1, 3))
-        k = int(round(score.numel() * sparsity))
-        kb = torch.ones(score.numel(), dtype=torch.bool)
-        kb[torch.sort(score.flatten(), stable=True).indices[:k]] = False
-        keep = kb.view(po // b, pi // b).repeat_interleave(b, 0).repeat_interleave(b, 1)
+        kb = torch.ones_like(score, dtype=torch.bool)
+        if balanced:  # rank the input blocks within each output block-row
+            k = int(round(score.shape[1] * sparsity))
+            if k:
+                kb.scatter_(1, torch.sort(score, dim=1, stable=True).indices[:, :k], False)
+        else:
+            k = int(round(score.numel() * sparsity))
+            kb.view(-1)[torch.sort(score.flatten(), stable=True).indices[:k]] = False
+        keep = kb.repeat_interleave(b, 0).repeat_interleave(b, 1)
         return keep[:out_f, :in_f].contiguous()
     raise ValueError(f"unknown pattern {pattern}")
 
 
 def pattern_sparsity(pattern: str, sparsity: float) -> float:
+    if pattern.startswith("sg"):                     # sgG-N:M or sgG-u (shared-group masks)
+        rule = pattern.split("-", 1)[1]
+        if rule == "u":
+            return sparsity
+        n, m = map(int, rule.split(":"))
+        return 1 - n / m
     if ":" in pattern:
         n, m = map(int, pattern.split(":"))
         return 1 - n / m
@@ -251,7 +329,8 @@ def load_masks(mask_dir: Path, i: int) -> dict[str, torch.Tensor]:
 
 # --------------------------------------------------------------------------- commands
 @torch.no_grad()
-def prune(lm: StreamedLM, samples, pattern: str, sparsity: float, method: str, out: Path) -> dict:
+def prune(lm: StreamedLM, samples, pattern: str, sparsity: float, method: str, out: Path,
+          dense_layers: frozenset[int] = frozenset()) -> dict:
     (out / "masks").mkdir(parents=True, exist_ok=True)
     h, args, kw = embed(lm, samples)
     stats_all = {}
@@ -281,7 +360,15 @@ def prune(lm: StreamedLM, samples, pattern: str, sparsity: float, method: str, o
             metric = W.abs().float().cpu()
             if method == "wanda":
                 metric *= act[None, :]
-            keep = make_keep_mask(metric, pattern, sparsity)
+            # dense layers still get an (all-ones) mask so tile statistics count them as dense arrays
+            if i in dense_layers:
+                keep = torch.ones_like(metric, dtype=torch.bool)
+            elif pattern.startswith("sg"):
+                keep, gid = shared_group_mask(metric, pattern, sparsity)
+                save[f"{n}.group"] = gid.numpy().astype(np.int16)        # crossbar array (column group) per output
+            else:
+                keep = make_keep_mask(metric, pattern, sparsity)
+            save[f"{n}.retained_metric"] = np.float32((metric * keep).sum() / metric.sum())
             W.mul_(keep.to(W.device, W.dtype))
             save[f"{n}.keep"] = np.packbits(keep.numpy().ravel())
             save[f"{n}.shape"] = np.array(keep.shape)
@@ -338,6 +425,7 @@ def main() -> None:
     ap.add_argument("--masks", type=Path, default=None, help="(eval) run directory whose masks to apply")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--dense-layers", default="", help="comma-separated decoder layers left unpruned, e.g. 0")
     a = ap.parse_args()
 
     torch.manual_seed(a.seed)
@@ -358,16 +446,18 @@ def main() -> None:
             meta_p.write_text(json.dumps(meta, indent=1))
         return
 
+    dense_layers = frozenset(int(x) for x in a.dense_layers.split(",") if x)
     tag = a.pattern.replace(":", "-") + ("" if ":" in a.pattern else f"_s{int(round(a.sparsity*100))}")
+    tag += "_dense" + "-".join(map(str, sorted(dense_layers))) if dense_layers else ""
     out = a.out or Path("runs") / f"{a.model.split('/')[-1]}_{a.method}_{tag}"
     t0 = time.time()
     samples = get_calibration(lm.tok, a.nsamples, seqlen, a.calib, a.seed)
-    per_proj = prune(lm, samples, a.pattern, a.sparsity, a.method, out)
+    per_proj = prune(lm, samples, a.pattern, a.sparsity, a.method, out, dense_layers)
     meta = {
         "model": a.model, "repo": repo, "method": a.method, "pattern": a.pattern,
         "target_sparsity": pattern_sparsity(a.pattern, a.sparsity),
         "achieved_sparsity": float(np.mean(list(per_proj.values()))),
-        "nsamples": a.nsamples, "seqlen": seqlen, "calib": a.calib, "seed": a.seed,
+        "dense_layers": sorted(dense_layers), "nsamples": a.nsamples, "seqlen": seqlen, "calib": a.calib, "seed": a.seed,
         "prune_seconds": round(time.time() - t0, 1), "per_projection_sparsity": per_proj,
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1))

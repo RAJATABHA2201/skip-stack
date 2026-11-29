@@ -1,0 +1,1312 @@
+{
+ "run": "runs/smollm2-135m_magnitude_unstructured_s50",
+ "null_model": false,
+ "cell_bits": 1,
+ "adc_group": 8,
+ "all": {
+  "density": 0.5,
+  "row_density_cv": 0.10563040418829192,
+  "col_density_cv": 0.0,
+  "m32": {
+   "empty_tiles": 0.0,
+   "empty_rowseg": 0.002018530574845679,
+   "empty_colseg": 6.630979938271605e-06,
+   "nonempty_tile_density_hist": [
+    0,
+    36,
+    60,
+    517,
+    49312,
+    53214,
+    541,
+    0,
+    0,
+    0
+   ],
+   "k8": {
+    "conv_skip": 0.004140368803047839,
+    "adc_bits_dense": 4.0,
+    "adc_bits_mask_per_conv": 2.6007891619646992,
+    "adc_bits_mask_shared_group": 3.0300461757330246
+   },
+   "k16": {
+    "conv_skip": 7.414641203703704e-05,
+    "adc_bits_dense": 5.0,
+    "adc_bits_mask_per_conv": 3.586511531876929,
+    "adc_bits_mask_shared_group": 3.99742115162037
+   },
+   "k32": {
+    "conv_skip": 6.630979938271605e-06,
+    "adc_bits_dense": 6.0,
+    "adc_bits_mask_per_conv": 4.568400366512345,
+    "adc_bits_mask_shared_group": 4.994618055555556
+   }
+  },
+  "m64": {
+   "empty_tiles": 0.0,
+   "empty_rowseg": 0.0016059027777777777,
+   "empty_colseg": 0.0,
+   "nonempty_tile_density_hist": [
+    0,
+    9,
+    16,
+    105,
+    12457,
+    13221,
+    112,
+    0,
+    0,
+    0
+   ],
+   "k8": {
+    "conv_skip": 0.004140368803047839,
+    "adc_bits_dense": 4.0,
+    "adc_bits_mask_per_conv": 2.6007891619646992,
+    "adc_bits_mask_shared_group": 3.0300461757330246
+   },
+   "k16": {
+    "conv_skip": 7.414641203703704e-05,
+    "adc_bits_dense": 5.0,
+    "adc_bits_mask_per_conv": 3.586511531876929,
+    "adc_bits_mask_shared_group": 3.99742115162037
+   },
+   "k32": {
+    "conv_skip": 6.630979938271605e-06,
+    "adc_bits_dense": 6.0,
+    "adc_bits_mask_per_conv": 4.568400366512345,
+    "adc_bits_mask_shared_group": 4.994618055555556
+   },
+   "k64": {
+    "conv_skip": 0.0,
+    "adc_bits_dense": 7.0,
+    "adc_bits_mask_per_conv": 5.550619695216049,
+    "adc_bits_mask_shared_group": 5.991242283950617
+   }
+  },
+  "m128": {
+   "empty_tiles": 0.0,
+   "empty_rowseg": 0.0013561958874458875,
+   "empty_colseg": 0.0,
+   "nonempty_tile_density_hist": [
+    2,
+    130,
+    1844,
+    16,
+    2917,
+    2591,
+    0,
+    0,
+    0,
+    0
+   ],
+   "k8": {
+    "conv_skip": 0.004140368803047839,
+    "adc_bits_dense": 4.0,
+    "adc_bits_mask_per_conv": 2.6007891619646992,
+    "adc_bits_mask_shared_group": 3.0300461757330246
+   },
+   "k16": {
+    "conv_skip": 7.414641203703704e-05,
+    "adc_bits_dense": 5.0,
+    "adc_bits_mask_per_conv": 3.586511531876929,
+    "adc_bits_mask_shared_group": 3.99742115162037
+   },
+   "k32": {
+    "conv_skip": 6.630979938271605e-06,
+    "adc_bits_dense": 6.0,
+    "adc_bits_mask_per_conv": 4.568400366512345,
+    "adc_bits_mask_shared_group": 4.994618055555556
+   },
+   "k64": {
+    "conv_skip": 0.0,
+    "adc_bits_dense": 7.0,
+    "adc_bits_mask_per_conv": 5.550619695216049,
+    "adc_bits_mask_shared_group": 5.991242283950617
+   }
+  },
+  "m256": {
+   "empty_tiles": 0.0,
+   "empty_rowseg": 0.00099619708994709,
+   "empty_colseg": 0.0,
+   "nonempty_tile_density_hist": [
+    123,
+    777,
+    0,
+    120,
+    749,
+    571,
+    0,
+    0,
+    0,
+    0
+   ],
+   "k8": {
+    "conv_skip": 0.004140368803047839,
+    "adc_bits_dense": 4.0,
+    "adc_bits_mask_per_conv": 2.6007891619646992,
+    "adc_bits_mask_shared_group": 3.0300461757330246
+   },
+   "k16": {
+    "conv_skip": 7.414641203703704e-05,
+    "adc_bits_dense": 5.0,
+    "adc_bits_mask_per_conv": 3.586511531876929,
+    "adc_bits_mask_shared_group": 3.99742115162037
+   },
+   "k32": {
+    "conv_skip": 6.630979938271605e-06,
+    "adc_bits_dense": 6.0,
+    "adc_bits_mask_per_conv": 4.568400366512345,
+    "adc_bits_mask_shared_group": 4.994618055555556
+   },
+   "k64": {
+    "conv_skip": 0.0,
+    "adc_bits_dense": 7.0,
+    "adc_bits_mask_per_conv": 5.550619695216049,
+    "adc_bits_mask_shared_group": 5.991242283950617
+   }
+  }
+ },
+ "by_projection": {
+  "q_proj": {
+   "density": 0.5,
+   "row_density_cv": 0.16375040505819408,
+   "col_density_cv": 0.0,
+   "m32": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0066743827160493825,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     8,
+     4744,
+     4951,
+     17,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003601626800411523,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6044061856995886,
+     "adc_bits_mask_shared_group": 3.02744341563786
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5902665252057613,
+     "adc_bits_mask_shared_group": 3.997505144032922
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571511702674897,
+     "adc_bits_mask_shared_group": 4.995807613168724
+    }
+   },
+   "m64": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.004623199588477366,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     1198,
+     1232,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003601626800411523,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6044061856995886,
+     "adc_bits_mask_shared_group": 3.02744341563786
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5902665252057613,
+     "adc_bits_mask_shared_group": 3.997505144032922
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571511702674897,
+     "adc_bits_mask_shared_group": 4.995807613168724
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.5532343106995885,
+     "adc_bits_mask_shared_group": 5.996141975308642
+    }
+   },
+   "m128": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0028587962962962963,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     30,
+     240,
+     0,
+     289,
+     191,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003601626800411523,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6044061856995886,
+     "adc_bits_mask_shared_group": 3.02744341563786
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5902665252057613,
+     "adc_bits_mask_shared_group": 3.997505144032922
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571511702674897,
+     "adc_bits_mask_shared_group": 4.995807613168724
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.5532343106995885,
+     "adc_bits_mask_shared_group": 5.996141975308642
+    }
+   },
+   "m256": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0017939814814814815,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     30,
+     120,
+     0,
+     0,
+     74,
+     46,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003601626800411523,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6044061856995886,
+     "adc_bits_mask_shared_group": 3.02744341563786
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5902665252057613,
+     "adc_bits_mask_shared_group": 3.997505144032922
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571511702674897,
+     "adc_bits_mask_shared_group": 4.995807613168724
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.5532343106995885,
+     "adc_bits_mask_shared_group": 5.996141975308642
+    }
+   }
+  },
+  "k_proj": {
+   "density": 0.5,
+   "row_density_cv": 0.14725287380188223,
+   "col_density_cv": 0.0,
+   "m32": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0056905864197530865,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     2,
+     1539,
+     1693,
+     6,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0035831404320987655,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6043860918209876,
+     "adc_bits_mask_shared_group": 3.027835648148148
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.590186149691358,
+     "adc_bits_mask_shared_group": 3.9980324074074076
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571797839506173,
+     "adc_bits_mask_shared_group": 4.9964506172839505
+    }
+   },
+   "m64": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.003973765432098765,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     398,
+     412,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0035831404320987655,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6043860918209876,
+     "adc_bits_mask_shared_group": 3.027835648148148
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.590186149691358,
+     "adc_bits_mask_shared_group": 3.9980324074074076
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571797839506173,
+     "adc_bits_mask_shared_group": 4.9964506172839505
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552604166666667,
+     "adc_bits_mask_shared_group": 5.99783950617284
+    }
+   },
+   "m128": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.002777777777777778,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     30,
+     150,
+     0,
+     64,
+     56,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0035831404320987655,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6043860918209876,
+     "adc_bits_mask_shared_group": 3.027835648148148
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.590186149691358,
+     "adc_bits_mask_shared_group": 3.9980324074074076
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571797839506173,
+     "adc_bits_mask_shared_group": 4.9964506172839505
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552604166666667,
+     "adc_bits_mask_shared_group": 5.99783950617284
+    }
+   },
+   "m256": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.001388888888888889,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     30,
+     0,
+     0,
+     60,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0035831404320987655,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6043860918209876,
+     "adc_bits_mask_shared_group": 3.027835648148148
+    },
+    "k16": {
+     "conv_skip": 9.645061728395062e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.590186149691358,
+     "adc_bits_mask_shared_group": 3.9980324074074076
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571797839506173,
+     "adc_bits_mask_shared_group": 4.9964506172839505
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552604166666667,
+     "adc_bits_mask_shared_group": 5.99783950617284
+    }
+   }
+  },
+  "v_proj": {
+   "density": 0.5,
+   "row_density_cv": 0.20333794432112404,
+   "col_density_cv": 0.0,
+   "m32": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.010763888888888889,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     3,
+     1548,
+     1689,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003641010802469136,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6039183063271607,
+     "adc_bits_mask_shared_group": 3.0270640432098768
+    },
+    "k16": {
+     "conv_skip": 4.822530864197531e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5911988811728395,
+     "adc_bits_mask_shared_group": 3.9981095679012344
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571074459876543,
+     "adc_bits_mask_shared_group": 4.996141975308642
+    }
+   },
+   "m64": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.00783179012345679,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     393,
+     417,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003641010802469136,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6039183063271607,
+     "adc_bits_mask_shared_group": 3.0270640432098768
+    },
+    "k16": {
+     "conv_skip": 4.822530864197531e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5911988811728395,
+     "adc_bits_mask_shared_group": 3.9981095679012344
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571074459876543,
+     "adc_bits_mask_shared_group": 4.996141975308642
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.550192901234568,
+     "adc_bits_mask_shared_group": 5.995987654320988
+    }
+   },
+   "m128": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.006510416666666667,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     30,
+     150,
+     0,
+     68,
+     52,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003641010802469136,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6039183063271607,
+     "adc_bits_mask_shared_group": 3.0270640432098768
+    },
+    "k16": {
+     "conv_skip": 4.822530864197531e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5911988811728395,
+     "adc_bits_mask_shared_group": 3.9981095679012344
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571074459876543,
+     "adc_bits_mask_shared_group": 4.996141975308642
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.550192901234568,
+     "adc_bits_mask_shared_group": 5.995987654320988
+    }
+   },
+   "m256": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0036458333333333334,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     29,
+     1,
+     0,
+     60,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003641010802469136,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.6039183063271607,
+     "adc_bits_mask_shared_group": 3.0270640432098768
+    },
+    "k16": {
+     "conv_skip": 4.822530864197531e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5911988811728395,
+     "adc_bits_mask_shared_group": 3.9981095679012344
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.571074459876543,
+     "adc_bits_mask_shared_group": 4.996141975308642
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.550192901234568,
+     "adc_bits_mask_shared_group": 5.995987654320988
+    }
+   }
+  },
+  "o_proj": {
+   "density": 0.5,
+   "row_density_cv": 0.1640185220500527,
+   "col_density_cv": 0.0,
+   "m32": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0001961162551440329,
+    "empty_colseg": 7.073045267489711e-05,
+    "nonempty_tile_density_hist": [
+     0,
+     36,
+     60,
+     504,
+     3934,
+     4668,
+     518,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.00830761316872428,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.5757225758744857,
+     "adc_bits_mask_shared_group": 3.0441808127572014
+    },
+    "k16": {
+     "conv_skip": 0.0006912294238683128,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.55733024691358,
+     "adc_bits_mask_shared_group": 3.9815329218106994
+    },
+    "k32": {
+     "conv_skip": 7.073045267489711e-05,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.545145318930041,
+     "adc_bits_mask_shared_group": 4.959747942386831
+    }
+   },
+   "m64": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 1.2860082304526749e-05,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     9,
+     16,
+     105,
+     984,
+     1204,
+     112,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.00830761316872428,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.5757225758744857,
+     "adc_bits_mask_shared_group": 3.0441808127572014
+    },
+    "k16": {
+     "conv_skip": 0.0006912294238683128,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.55733024691358,
+     "adc_bits_mask_shared_group": 3.9815329218106994
+    },
+    "k32": {
+     "conv_skip": 7.073045267489711e-05,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.545145318930041,
+     "adc_bits_mask_shared_group": 4.959747942386831
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.5347093621399175,
+     "adc_bits_mask_shared_group": 5.925360082304527
+    }
+   },
+   "m128": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     2,
+     40,
+     224,
+     16,
+     199,
+     269,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.00830761316872428,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.5757225758744857,
+     "adc_bits_mask_shared_group": 3.0441808127572014
+    },
+    "k16": {
+     "conv_skip": 0.0006912294238683128,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.55733024691358,
+     "adc_bits_mask_shared_group": 3.9815329218106994
+    },
+    "k32": {
+     "conv_skip": 7.073045267489711e-05,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.545145318930041,
+     "adc_bits_mask_shared_group": 4.959747942386831
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.5347093621399175,
+     "adc_bits_mask_shared_group": 5.925360082304527
+    }
+   },
+   "m256": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     34,
+     116,
+     0,
+     0,
+     61,
+     59,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.00830761316872428,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.5757225758744857,
+     "adc_bits_mask_shared_group": 3.0441808127572014
+    },
+    "k16": {
+     "conv_skip": 0.0006912294238683128,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.55733024691358,
+     "adc_bits_mask_shared_group": 3.9815329218106994
+    },
+    "k32": {
+     "conv_skip": 7.073045267489711e-05,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.545145318930041,
+     "adc_bits_mask_shared_group": 4.959747942386831
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.5347093621399175,
+     "adc_bits_mask_shared_group": 5.925360082304527
+    }
+   }
+  },
+  "gate_proj": {
+   "density": 0.5,
+   "row_density_cv": 0.06366951617565748,
+   "col_density_cv": 0.0,
+   "m32": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0015817901234567902,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     12477,
+     13443,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003650053047839506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.603875506365741,
+     "adc_bits_mask_shared_group": 3.028298611111111
+    },
+    "k16": {
+     "conv_skip": 1.1453510802469137e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5901240596064814,
+     "adc_bits_mask_shared_group": 3.999445408950617
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.5715398341049385,
+     "adc_bits_mask_shared_group": 4.998697916666667
+    }
+   },
+   "m64": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0015190972222222222,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     3193,
+     3287,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003650053047839506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.603875506365741,
+     "adc_bits_mask_shared_group": 3.028298611111111
+    },
+    "k16": {
+     "conv_skip": 1.1453510802469137e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5901240596064814,
+     "adc_bits_mask_shared_group": 3.999445408950617
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.5715398341049385,
+     "adc_bits_mask_shared_group": 4.998697916666667
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552893518518519,
+     "adc_bits_mask_shared_group": 5.998630401234568
+    }
+   },
+   "m128": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0014322916666666666,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     360,
+     0,
+     761,
+     679,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003650053047839506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.603875506365741,
+     "adc_bits_mask_shared_group": 3.028298611111111
+    },
+    "k16": {
+     "conv_skip": 1.1453510802469137e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5901240596064814,
+     "adc_bits_mask_shared_group": 3.999445408950617
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.5715398341049385,
+     "adc_bits_mask_shared_group": 4.998697916666667
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552893518518519,
+     "adc_bits_mask_shared_group": 5.998630401234568
+    }
+   },
+   "m256": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0012924382716049383,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     180,
+     0,
+     0,
+     205,
+     155,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003650053047839506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.603875506365741,
+     "adc_bits_mask_shared_group": 3.028298611111111
+    },
+    "k16": {
+     "conv_skip": 1.1453510802469137e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5901240596064814,
+     "adc_bits_mask_shared_group": 3.999445408950617
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.5715398341049385,
+     "adc_bits_mask_shared_group": 4.998697916666667
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552893518518519,
+     "adc_bits_mask_shared_group": 5.998630401234568
+    }
+   }
+  },
+  "up_proj": {
+   "density": 0.5,
+   "row_density_cv": 0.08783905023450428,
+   "col_density_cv": 0.0,
+   "m32": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0016830632716049382,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     12429,
+     13491,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0036726586612654323,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.60371395158179,
+     "adc_bits_mask_shared_group": 3.0285276813271604
+    },
+    "k16": {
+     "conv_skip": 8.439429012345678e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5895592206790123,
+     "adc_bits_mask_shared_group": 3.999295910493827
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.570735677083333,
+     "adc_bits_mask_shared_group": 4.998582175925926
+    }
+   },
+   "m64": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.0016131365740740741,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     3132,
+     3348,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0036726586612654323,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.60371395158179,
+     "adc_bits_mask_shared_group": 3.0285276813271604
+    },
+    "k16": {
+     "conv_skip": 8.439429012345678e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5895592206790123,
+     "adc_bits_mask_shared_group": 3.999295910493827
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.570735677083333,
+     "adc_bits_mask_shared_group": 4.998582175925926
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552669270833333,
+     "adc_bits_mask_shared_group": 5.99832175925926
+    }
+   },
+   "m128": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.001591435185185185,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     360,
+     0,
+     834,
+     606,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0036726586612654323,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.60371395158179,
+     "adc_bits_mask_shared_group": 3.0285276813271604
+    },
+    "k16": {
+     "conv_skip": 8.439429012345678e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5895592206790123,
+     "adc_bits_mask_shared_group": 3.999295910493827
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.570735677083333,
+     "adc_bits_mask_shared_group": 4.998582175925926
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552669270833333,
+     "adc_bits_mask_shared_group": 5.99832175925926
+    }
+   },
+   "m256": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.001552854938271605,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     180,
+     0,
+     0,
+     232,
+     128,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.0036726586612654323,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.60371395158179,
+     "adc_bits_mask_shared_group": 3.0285276813271604
+    },
+    "k16": {
+     "conv_skip": 8.439429012345678e-06,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5895592206790123,
+     "adc_bits_mask_shared_group": 3.999295910493827
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.570735677083333,
+     "adc_bits_mask_shared_group": 4.998582175925926
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.552669270833333,
+     "adc_bits_mask_shared_group": 5.99832175925926
+    }
+   }
+  },
+  "down_proj": {
+   "density": 0.5,
+   "row_density_cv": 0.10427585041203745,
+   "col_density_cv": 0.0,
+   "m32": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 0.00017602237654320988,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     12641,
+     13279,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003869779610339506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.601980854552469,
+     "adc_bits_mask_shared_group": 3.029636863425926
+    },
+    "k16": {
+     "conv_skip": 1.2056327160493826e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5883409288194446,
+     "adc_bits_mask_shared_group": 3.9992862654320986
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.56972053433642,
+     "adc_bits_mask_shared_group": 4.998784722222222
+    }
+   },
+   "m64": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 7.716049382716049e-05,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     0,
+     0,
+     3159,
+     3321,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003869779610339506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.601980854552469,
+     "adc_bits_mask_shared_group": 3.029636863425926
+    },
+    "k16": {
+     "conv_skip": 1.2056327160493826e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5883409288194446,
+     "adc_bits_mask_shared_group": 3.9992862654320986
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.56972053433642,
+     "adc_bits_mask_shared_group": 4.998784722222222
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.551087480709876,
+     "adc_bits_mask_shared_group": 5.998225308641976
+    }
+   },
+   "m128": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 3.472222222222222e-05,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     0,
+     360,
+     0,
+     702,
+     738,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003869779610339506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.601980854552469,
+     "adc_bits_mask_shared_group": 3.029636863425926
+    },
+    "k16": {
+     "conv_skip": 1.2056327160493826e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5883409288194446,
+     "adc_bits_mask_shared_group": 3.9992862654320986
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.56972053433642,
+     "adc_bits_mask_shared_group": 4.998784722222222
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.551087480709876,
+     "adc_bits_mask_shared_group": 5.998225308641976
+    }
+   },
+   "m256": {
+    "empty_tiles": 0.0,
+    "empty_rowseg": 5.063657407407407e-05,
+    "empty_colseg": 0.0,
+    "nonempty_tile_density_hist": [
+     0,
+     180,
+     0,
+     0,
+     177,
+     183,
+     0,
+     0,
+     0,
+     0
+    ],
+    "k8": {
+     "conv_skip": 0.003869779610339506,
+     "adc_bits_dense": 4.0,
+     "adc_bits_mask_per_conv": 2.601980854552469,
+     "adc_bits_mask_shared_group": 3.029636863425926
+    },
+    "k16": {
+     "conv_skip": 1.2056327160493826e-05,
+     "adc_bits_dense": 5.0,
+     "adc_bits_mask_per_conv": 3.5883409288194446,
+     "adc_bits_mask_shared_group": 3.9992862654320986
+    },
+    "k32": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 6.0,
+     "adc_bits_mask_per_conv": 4.56972053433642,
+     "adc_bits_mask_shared_group": 4.998784722222222
+    },
+    "k64": {
+     "conv_skip": 0.0,
+     "adc_bits_dense": 7.0,
+     "adc_bits_mask_per_conv": 5.551087480709876,
+     "adc_bits_mask_shared_group": 5.998225308641976
+    }
+   }
+  }
+ }
+}

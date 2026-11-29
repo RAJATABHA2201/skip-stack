@@ -1,0 +1,70 @@
+{
+ "evidence": "event counts EXACT per token from real int8 weights and activations (validated against the RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED (TSV); decode only, batch 1",
+ "mode": "sparse",
+ "mode_desc": "logic-die sparsity ON (L3 + weight-aware ADC code, L2 bit planes)",
+ "model": "HuggingFaceTB/SmolLM2-135M",
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/smollm2-135m_wanda_unstructured_s30",
+  "pruned_fraction": 0.298828125
+ },
+ "workload": "fixed:1024/1024",
+ "prompts_or_sequences": 1,
+ "lengths_in_out": [
+  [
+   1024,
+   1024
+  ]
+ ],
+ "decode_tokens": 1024,
+ "mean_context": 1536.0,
+ "attention_context": 1536,
+ "pre_reduce_dies": 8,
+ "max_adc_code": 6,
+ "J_per_token": 0.000661208711289854,
+ "J_breakdown": {
+  "wordline": 3.6273301853630155e-05,
+  "column": 7.570360909542865e-05,
+  "adc": 0.00027393604811154027,
+  "sample_hold": 1.3513680227163826e-05,
+  "shift_add": 6.39938483912942e-05,
+  "logic_L2_sched": 9.12047553871096e-07,
+  "logic_L1_reduce": 4.892264808000001e-06,
+  "tsv": 1.398055764892578e-05,
+  "kv_dram_attention": 0.0001780033536
+ },
+ "tpot_ms": 0.4313735833593749,
+ "tpot_ms_crossbar_only": 0.39902944335937496,
+ "t_attn_ms": 0.03234413999999999,
+ "tok_s": 2318.176259687431,
+ "per_token": {
+  "planes_per_group": 5.670193807126976,
+  "conv_skip_fraction": 0.14559663623204497,
+  "mean_adc_code": 4.02843173759524,
+  "conversions": 189895212.8486328,
+  "array_passes": 1736365.296875,
+  "tsv_bits": 27856715.297851562
+ },
+ "counts_total": {
+  "planes": 29379769,
+  "groups": 5181440,
+  "array_passes": 1778038064,
+  "conv_code": [
+   0,
+   15979238543,
+   14575609705,
+   10647893925,
+   62397995295,
+   88438463931,
+   2413496558,
+   0
+  ],
+  "conversions": 194452697957,
+  "skipped": 33136174235,
+  "psums_sent": 1101004800,
+  "dn_bits": 1681993009,
+  "up_bits": 26843283456,
+  "wl_pulses": 443450545
+ },
+ "static_s": 2.3897314071655273,
+ "wall_s": 10.711997270584106
+}

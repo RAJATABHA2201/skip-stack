@@ -1,0 +1,50 @@
+// SkipStack 65 nm testbenches: common definitions. No PDK content here: pdk.local.scs (lab machine only) maps
+// skip_nmos / skip_pmos to the foundry devices and sets VDD and LMIN.
+simulator lang=spectre
+global 0
+include "pdk.local.scs"
+ahdl_include "reram.va"
+parameters VREAD=0.2 TEMPC=27
+// ReRAM filament thickness per weight level (2 bits/cell, low-conductance cell): 3.26 MOhm, 582 k, 319 k, 220 k at 0.2 V
+parameters TF0=3.300000e-09 TF1=3.774392e-09 TF2=3.939393e-09 TF3=4.041813e-09
+
+// 1T1R cell: bitline (top electrode) - ReRAM - access NMOS (gate = wordline) - source line
+subckt cell1t1r (bl wl sl) parameters tf=3.3e-9 wacc=0.4u lacc=LMIN tempc=27
+    RR (bl mid) sky130_fd_pr_reram__reram_cell Tfilament_0=tf Temperature_0=273.15+tempc
+    MA (mid wl sl 0) skip_nmos w=wacc l=lacc
+ends cell1t1r
+
+// 5-transistor OTA, NMOS input pair, mirror load: out is INVERTING in inp, non-inverting in inn
+subckt ota5 (inp inn out vdd vbn) parameters win=2u lin=0.24u wld=2u lld=0.24u wt=2u lt=0.5u
+    M1 (n1 inn tail 0) skip_nmos w=win l=lin
+    M2 (out inp tail 0) skip_nmos w=win l=lin
+    M3 (n1 n1 vdd vdd) skip_pmos w=wld l=lld
+    M4 (out n1 vdd vdd) skip_pmos w=wld l=lld
+    MT (tail vbn 0 0) skip_nmos w=wt l=lt
+ends ota5
+
+// StrongARM latch comparator: clk high = evaluate, low = reset; outp high when inp > inn
+subckt strongarm (inp inn clk outp outn vdd) parameters win=1u lin=0.12u wl=0.5u wt=1u
+    MT  (tail clk 0 0)   skip_nmos w=wt l=LMIN
+    M1  (x1 inp tail 0)  skip_nmos w=win l=lin
+    M2  (x2 inn tail 0)  skip_nmos w=win l=lin
+    M3  (on op x1 0)     skip_nmos w=wl l=LMIN
+    M4  (op on x2 0)     skip_nmos w=wl l=LMIN
+    M5  (on op vdd vdd)  skip_pmos w=wl l=LMIN
+    M6  (op on vdd vdd)  skip_pmos w=wl l=LMIN
+    MR1 (on clk vdd vdd) skip_pmos w=wl l=LMIN
+    MR2 (op clk vdd vdd) skip_pmos w=wl l=LMIN
+    MR3 (x1 clk vdd vdd) skip_pmos w=wl l=LMIN
+    MR4 (x2 clk vdd vdd) skip_pmos w=wl l=LMIN
+    // output buffers (inverters): outp = NOT on
+    MBP1 (outp on vdd vdd) skip_pmos w=0.6u l=LMIN
+    MBN1 (outp on 0 0)     skip_nmos w=0.3u l=LMIN
+    MBP2 (outn op vdd vdd) skip_pmos w=0.6u l=LMIN
+    MBN2 (outn op 0 0)     skip_nmos w=0.3u l=LMIN
+ends strongarm
+
+// inverter used as a DAC bottom-plate driver (supply = the reference)
+subckt inv (in out vh) parameters wn=0.3u wp=0.6u
+    MP (out in vh vh) skip_pmos w=wp l=LMIN
+    MN (out in 0 0)   skip_nmos w=wn l=LMIN
+ends inv

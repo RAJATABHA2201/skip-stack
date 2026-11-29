@@ -1,0 +1,14 @@
+{
+ "model": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/tinyllama-1.1b_wanda_unstructured_s50",
+  "pruned_fraction": 0.5
+ },
+ "eval_tokens": 2048,
+ "windows_of": 512,
+ "ppl_float": 12.67939180875673,
+ "ppl_system_int8": 13.231536920891578,
+ "top1_agreement": 0.91259765625,
+ "float_forward_vs_hf_max_abs": 2.4765927059355874e-05,
+ "evidence": "MEASURED on the real checkpoint: whole model in the SkipStack integer numerics (W8 per channel, A8 per token, KV8 static, attention in double, ideal analog)"
+}

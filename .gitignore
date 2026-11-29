@@ -1,0 +1,20 @@
+# Foundry PDK settings are licensed: keep them on the lab machine only, never commit or share
+sim/spectre/pdk.local.scs
+**/pdk.local.scs
+sim/spectre/tb65/out/
+sim/spectre/pdk/
+# Simulation outputs (regenerate from the scripts)
+sim/**/out/
+sim/spectre/results/
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# Place-and-route runs, ORFS checkout and library copies (GBs; regenerate with sim/logic/*.py)
+sim/logic/flow/*/
+sim/logic/flow/*.log
+# Pruning masks (regenerate with skipstack/prune.py)
+runs/*/masks/
+# Office lock files
+~$*

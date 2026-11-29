@@ -1,0 +1,79 @@
+{
+ "evidence": "event counts EXACT per token from real int8 weights and activations (validated against the RTL system simulation); energies SIMULATED (SKY130 SPICE, ORFS/OpenSTA, AttAcc) and PUBLISHED (TSV); decode only, batch 1",
+ "mode": "sparse",
+ "mode_desc": "logic-die sparsity ON (L3 + weight-aware ADC code, L2 bit planes)",
+ "model": "NousResearch/Llama-2-7b-hf",
+ "pruning": null,
+ "workload": "mtbench",
+ "prompts_or_sequences": 4,
+ "lengths_in_out": [
+  [
+   28,
+   512
+  ],
+  [
+   55,
+   512
+  ],
+  [
+   60,
+   512
+  ],
+  [
+   50,
+   512
+  ]
+ ],
+ "decode_tokens": 2044,
+ "mean_context": 304.25,
+ "attention_context": 710,
+ "pre_reduce_dies": 8,
+ "max_adc_code": 6,
+ "J_per_token": 0.02307928203147536,
+ "J_breakdown": {
+  "wordline": 0.0015603921220300923,
+  "column": 0.0034322830561282006,
+  "adc": 0.01327942084958689,
+  "sample_hold": 0.0006126890940055792,
+  "shift_add": 0.0028935571227966723,
+  "logic_L2_sched": 6.436964870350105e-06,
+  "logic_L1_reduce": 0.00022067944916639927,
+  "tsv": 0.00014185049865117415,
+  "kv_dram_attention": 0.00093197287424
+ },
+ "tpot_ms": 0.5014865704390901,
+ "tpot_ms_crossbar_only": 0.46715841043909,
+ "t_attn_ms": 0.03432816,
+ "tok_s": 1994.0713449702614,
+ "per_token": {
+  "planes_per_group": 5.548530201823327,
+  "conv_skip_fraction": 0.115123667581279,
+  "mean_adc_code": 4.262862329586382,
+  "conversions": 8609551503.39824,
+  "array_passes": 76013018.60616438,
+  "tsv_bits": 281325317.3023483
+ },
+ "counts_total": {
+  "planes": 405016782,
+  "groups": 72995328,
+  "array_passes": 155370610031,
+  "conv_code": [
+   0,
+   1661020910688,
+   1021890206210,
+   353140688340,
+   3402295449064,
+   10313337097055,
+   846238921589,
+   0
+  ],
+  "conversions": 17597923272946,
+  "skipped": 2289514811022,
+  "psums_sent": 22759890944,
+  "dn_bits": 23101593174,
+  "up_bits": 551927355392,
+  "wl_pulses": 5928813447
+ },
+ "static_s": 0.026058435440063477,
+ "wall_s": 1335.7774379253387
+}

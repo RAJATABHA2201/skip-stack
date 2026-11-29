@@ -64,10 +64,14 @@ MODELS: dict[str, LLMConfig] = {
                   role="dev model: Llama-2 architecture, fast local sweeps"),
         LLMConfig("qwen2.5-1.5b", "Qwen/Qwen2.5-1.5B", 1536, 8960, 28, 12, 2, 151936,
                   tied_embeddings=True, role="dev model: aggressive GQA, rectangular FFN"),
+        LLMConfig("llama-3.2-1b", "unsloth/Llama-3.2-1B", 2048, 8192, 16, 32, 8, 128256, head_dim=64,
+                  tied_embeddings=True, role="PRIMAL's small model (ungated mirror of meta-llama/Llama-3.2-1B)"),
         LLMConfig("llama-2-7b", "NousResearch/Llama-2-7b-hf", 4096, 11008, 32, 32, 32, 32000,
                   role="PRIMARY: Wanda/SparseGPT reference model"),
         LLMConfig("llama-3.1-8b", "meta-llama/Llama-3.1-8B", 4096, 14336, 32, 32, 8, 128256,
                   role="stretch: GQA (4096x1024 K/V), gated repo"),
+        LLMConfig("llama-3.1-70b", "meta-llama/Llama-3.1-70B", 8192, 28672, 80, 64, 8, 128256,
+                  role="Raptor's dense evaluation model (architecture comparison only, not pruned here)"),
     ]
 }
 

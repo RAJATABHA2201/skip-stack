@@ -1,0 +1,57 @@
+// tb5: 6-bit charge-redistribution SAR. Sample: top plate at VCM, bottom plates at VIN. Then bottom plates
+// go to 0 (top = VCM - VIN) and each trial bit lifts its bottom plate to VREFA (top += VREFA*Ci/Ctot); the
+// comparator (StrongARM, evaluates in the second half of each cycle) tells the register to keep or clear.
+// Final code ~ 64 * VIN / VREFA. Swept over VIN: code transfer -> DNL/INL; energy from VDD and VREFA.
+include "common.scs"
+ahdl_include "sar6_logic.va"
+parameters VIN=0.25 VREFA=0.5 VCM=0.5 CU=10f TCLK=20n
+VSUP (vdd 0) vsource dc=VDD
+VRA (vrefa 0) vsource dc=VREFA
+VCMS (vcm 0) vsource dc=VCM
+VI (vin 0) vsource dc=VIN
+VCK (clk 0) vsource type=pulse val0=0 val1=VDD delay=1n rise=50p fall=50p width=TCLK/2-0.1n period=TCLK
+// comparator evaluates in the 2nd half of each cycle and stays latched 0.3 ns past the register edge
+VCKC (clkc 0) vsource type=pulse val0=0 val1=VDD delay=1n+TCLK/2 rise=50p fall=50p width=TCLK/2+0.3n period=TCLK
+XL (clk cmp b5 b4 b3 b2 b1 b0 smp done) sar6_logic vdd=VDD
+// top plate reset to VCM while sampling
+MTS (top smp vcm 0) skip_nmos w=1u l=LMIN
+XCMP (top vcm clkc cmp cmpn vdd) strongarm
+C0 (top bot0) capacitor c=32*CU
+MSW0 (bot0 smp vin 0) skip_nmos w=1u l=LMIN
+MGT0 (drv0 smpn bot0 0) skip_nmos w=1u l=LMIN
+XNB0 (b5 nb0 vdd) inv
+XDR0 (nb0 drv0 vrefa) inv
+C1 (top bot1) capacitor c=16*CU
+MSW1 (bot1 smp vin 0) skip_nmos w=1u l=LMIN
+MGT1 (drv1 smpn bot1 0) skip_nmos w=1u l=LMIN
+XNB1 (b4 nb1 vdd) inv
+XDR1 (nb1 drv1 vrefa) inv
+C2 (top bot2) capacitor c=8*CU
+MSW2 (bot2 smp vin 0) skip_nmos w=1u l=LMIN
+MGT2 (drv2 smpn bot2 0) skip_nmos w=1u l=LMIN
+XNB2 (b3 nb2 vdd) inv
+XDR2 (nb2 drv2 vrefa) inv
+C3 (top bot3) capacitor c=4*CU
+MSW3 (bot3 smp vin 0) skip_nmos w=1u l=LMIN
+MGT3 (drv3 smpn bot3 0) skip_nmos w=1u l=LMIN
+XNB3 (b2 nb3 vdd) inv
+XDR3 (nb3 drv3 vrefa) inv
+C4 (top bot4) capacitor c=2*CU
+MSW4 (bot4 smp vin 0) skip_nmos w=1u l=LMIN
+MGT4 (drv4 smpn bot4 0) skip_nmos w=1u l=LMIN
+XNB4 (b1 nb4 vdd) inv
+XDR4 (nb4 drv4 vrefa) inv
+C5 (top bot5) capacitor c=1*CU
+MSW5 (bot5 smp vin 0) skip_nmos w=1u l=LMIN
+MGT5 (drv5 smpn bot5 0) skip_nmos w=1u l=LMIN
+XNB5 (b0 nb5 vdd) inv
+XDR5 (nb5 drv5 vrefa) inv
+CDUM (top botd) capacitor c=CU
+MSWD (botd smp vin 0) skip_nmos w=1u l=LMIN
+MGTD (botd smpn 0 0) skip_nmos w=1u l=LMIN
+XSN (smp smpn vdd) inv
+save top cmp b5 b4 b3 b2 b1 b0 smp done VSUP:p VRA:p VI:p
+// one conversion = 8 cycles; run two conversions, read the code at the second 'done'
+sweepV sweep param=VIN start=0.004 stop=0.496 step=0.0039 {
+    tr tran stop=16*TCLK+2n maxstep=0.1n
+}

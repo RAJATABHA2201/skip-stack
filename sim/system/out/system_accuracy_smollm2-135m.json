@@ -1,0 +1,10 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M",
+ "eval_tokens": 4096,
+ "windows_of": 512,
+ "ppl_float": 20.846513566685022,
+ "ppl_system_int8": 22.372598313980983,
+ "top1_agreement": 0.884033203125,
+ "float_forward_vs_hf_max_abs": 0.00031546628283507516,
+ "evidence": "MEASURED on the real checkpoint: whole model in the SkipStack integer numerics (W8 per channel, A8 per token, KV8 static, attention in double, ideal analog)"
+}

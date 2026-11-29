@@ -1,0 +1,26 @@
+// Copy this file to pdk.local.scs ON THE LAB MACHINE and fill in your 65 nm PDK details.
+// pdk.local.scs is git-ignored: the PDK is licensed and must not leave the lab.
+// Every SkipStack testbench includes this file, so nothing else needs to know the PDK.
+
+simulator lang=spectre
+
+// 1. Model library and corner, e.g.  include "/path/to/pdk/models/spectre/toplevel.scs" section=tt
+include "/PATH/TO/YOUR/PDK/models.scs" section=tt
+
+// 2. Supply and core device names used by the testbenches
+parameters VDD=1.2 LMIN=60n
+// Map the testbench device names to your PDK's core NMOS/PMOS (edit the model names):
+//   the testbenches instantiate  skip_nmos  and  skip_pmos
+// e.g.  subckt skip_nmos (d g s b) parameters w=200n l=LMIN
+//         M0 (d g s b) nch w=w l=l
+//       ends skip_nmos
+
+// Example mapping (EDIT the model names to your kit's core devices; w and l arrive in metres):
+// subckt skip_nmos (d g s b) parameters w=200n l=LMIN
+//     M0 (d g s b) <your_core_nmos> w=w l=l
+// ends skip_nmos
+// subckt skip_pmos (d g s b) parameters w=200n l=LMIN
+//     M0 (d g s b) <your_core_pmos> w=w l=l
+// ends skip_pmos
+// 3. Monte Carlo (tb4): the model include must provide the mismatch statistics used by
+//    `montecarlo ... variations=mismatch` (often a separate section, e.g. section=mc or a statistics block).
