@@ -1,0 +1,231 @@
+\documentclass[conference]{IEEEtran}
+% Based on the IEEE conference template (version 6/27/2024). ICEdge 2026 Research Showcase: 1-2 page abstract,
+% double-blind (no author names or affiliations), AI use disclosed in the Acknowledgment.
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+% double-blind: the PDF metadata carries the title only
+\pdfinfo{/Title (SkipStack: Sparsity-Aware Analog ReRAM Compute-in-Memory in a 3D Memory Stack for Single-User LLM Decoding at the Edge) /Author () /Subject () /Keywords ()}
+\pdftrailerid{}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+
+% one die of the 3D stack drawn in oblique projection: #1 height of the top surface, #2 top, #3 front, #4 side colour,
+% #5 thickness
+\def\dieW{3.3}\def\dieDX{1.1}\def\dieDY{0.72}
+% block colors shared with the layout figure
+\definecolor{cLthree}{HTML}{D62728}\definecolor{cLtwo}{HTML}{1F77B4}\definecolor{cLone}{HTML}{2CA02C}
+\definecolor{cKV}{HTML}{FF7F0E}\definecolor{cBuf}{HTML}{FDD0A2}\definecolor{cTSV}{HTML}{9467BD}\definecolor{cAct}{HTML}{9ECAE1}
+\newcommand{\isodie}[5]{%
+  \begin{scope}[shift={(0,#1)}]
+    \fill[#2] (0,0) -- (\dieW,0) -- (\dieW+\dieDX,\dieDY) -- (\dieDX,\dieDY) -- cycle;
+    \fill[#3] (0,-#5) rectangle (\dieW,0);
+    \fill[#4] (\dieW,0) -- (\dieW,-#5) -- (\dieW+\dieDX,\dieDY-#5) -- (\dieW+\dieDX,\dieDY) -- cycle;
+    \draw[line width=0.35pt, line join=round] (0,-#5) -- (\dieW,-#5) -- (\dieW+\dieDX,\dieDY-#5)
+      -- (\dieW+\dieDX,\dieDY) -- (\dieDX,\dieDY) -- (0,0) -- cycle (0,0) -- (\dieW,0) -- (\dieW+\dieDX,\dieDY)
+      (\dieW,0) -- (\dieW,-#5);
+  \end{scope}}
+
+\begin{document}
+
+\title{SkipStack: Sparsity-Aware Analog ReRAM Compute-in-Memory in a 3D Memory Stack for Single-User LLM Decoding at the Edge}
+
+\author{}
+
+\maketitle
+
+\begin{abstract}
+Single-user decoding of a large language model reads every weight once per generated token, so on edge devices it
+is limited by memory bandwidth and energy, not arithmetic. SkipStack is a 3D memory stack: analog ReRAM crossbar
+dies store the weights and compute in place, DRAM dies hold the key-value cache and compute attention, and a logic
+die skips analog-to-digital conversions the data does not need. Simulated from transistors to whole models
+on unmodified checkpoints, skipping lowers decode energy by 1.6 to 1.9 times, and Llama-3-8B decodes at about 27 mJ
+and 0.52 ms per token at 130 nm.
+\end{abstract}
+
+\begin{IEEEkeywords}
+compute-in-memory, ReRAM, 3D stacking, LLM inference, sparsity, edge AI
+\end{IEEEkeywords}
+
+\section{Problem and Motivation}
+With one user, each generated token reads every weight of a large language model (LLM) once for about two
+operations per weight, and no batch shares that cost. GPUs and DRAM processing-in-memory designs depend on
+batching many users, which an edge device does not have. Analog compute-in-memory (CIM) removes weight movement, but
+its analog-to-digital converters (ADCs) then dominate: 58\% of tile power in ISAAC~\cite{b1}.
+
+\section{Architecture and Methodology}
+SkipStack (Fig.~\ref{fig:stack}) stacks ReRAM 1T1R crossbar dies for the weights, DRAM dies for the KV cache and
+attention, and a logic die that drives the crossbars and reduces their partial sums. The logic die skips work at three levels: (i)~each 32-row column segment is
+converted at the smallest ADC width its stored weights allow, (ii)~segments whose weights are all zero are never
+written or converted, and (iii)~each group of 32 activations is applied only for the bit planes its values use.
+Weight encoding and input slicing have lowered ADC resolution before~\cite{b1,b2}; SkipStack combines all three per
+segment.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+% ---- logic die and its blocks
+\isodie{0.22}{green!20}{green!38}{green!52}{0.22}
+\begin{scope}[cm={\dieW,0,\dieDX,\dieDY,(0,0.22)}]
+  \fill[cLthree!85] (0.04,0.08) rectangle (0.28,0.52);
+  \foreach \c in {0,1} \foreach \r in {0,1} \fill[cLtwo!85] (0.32+\c*0.135,0.08+\r*0.23) rectangle (0.445+\c*0.135,0.29+\r*0.23);
+  \fill[cAct!90] (0.32,0.58) rectangle (0.58,0.92);
+  \fill[cBuf] (0.04,0.58) rectangle (0.28,0.92);
+  \fill[cLone!85] (0.62,0.08) rectangle (0.8,0.52);
+  \fill[cKV!85] (0.62,0.58) rectangle (0.8,0.92);
+  \fill[cTSV!80] (0.84,0.08) rectangle (0.96,0.92);
+\end{scope}
+% ---- two DRAM dies; banks with a near-bank attention unit on the top face
+\isodie{1.35}{blue!12}{blue!26}{blue!38}{0.13}
+\isodie{1.56}{blue!12}{blue!26}{blue!38}{0.13}
+\begin{scope}[cm={\dieW,0,\dieDX,\dieDY,(0,1.56)}]
+  \foreach \c in {0,...,3} \foreach \r in {0,1} {
+    \fill[blue!20] (0.035+\c*0.24,0.08+\r*0.46) rectangle (0.245+\c*0.24,0.46+\r*0.46);
+    \foreach \k in {1,2,3} \draw[blue!45, line width=0.2pt]
+      (0.035+\c*0.24,0.14+\r*0.46+\k*0.08) -- (0.245+\c*0.24,0.14+\r*0.46+\k*0.08);
+    \fill[blue!60] (0.035+\c*0.24,0.08+\r*0.46) rectangle (0.245+\c*0.24,0.14+\r*0.46);
+    \draw[blue!55!black, line width=0.3pt] (0.035+\c*0.24,0.08+\r*0.46) rectangle (0.245+\c*0.24,0.46+\r*0.46);
+  }
+\end{scope}
+% ---- three ReRAM dies; 1T1R crossbar arrays with a row of per-column ADCs on the top face
+\isodie{2.69}{orange!14}{orange!38}{orange!52}{0.13}
+\isodie{2.90}{orange!14}{orange!38}{orange!52}{0.13}
+\isodie{3.11}{orange!14}{orange!38}{orange!52}{0.13}
+\begin{scope}[cm={\dieW,0,\dieDX,\dieDY,(0,3.11)}]
+  \foreach \c in {0,...,3} \foreach \r in {0,1} {
+    \fill[orange!5] (0.035+\c*0.24,0.07+\r*0.46) rectangle (0.245+\c*0.24,0.47+\r*0.46);
+    \foreach \k in {1,...,6} \draw[orange!70!black, line width=0.2pt]
+      (0.035+\c*0.24+\k*0.03,0.14+\r*0.46) -- (0.035+\c*0.24+\k*0.03,0.47+\r*0.46);
+    \foreach \k in {1,...,5} \draw[red!55!black, line width=0.2pt]
+      (0.035+\c*0.24,0.14+\r*0.46+\k*0.055) -- (0.245+\c*0.24,0.14+\r*0.46+\k*0.055);
+    \fill[orange!80!black] (0.035+\c*0.24,0.07+\r*0.46) rectangle (0.245+\c*0.24,0.13+\r*0.46);
+    \draw[orange!60!black, line width=0.3pt] (0.035+\c*0.24,0.07+\r*0.46) rectangle (0.245+\c*0.24,0.47+\r*0.46);
+  }
+\end{scope}
+% ---- TSV pillars between the groups, micro-bumps inside each group
+\foreach \u in {0.15,0.42,0.68,0.9} {
+  \draw[black!70, line width=1.1pt] (\u*\dieW+0.25*\dieDX,0.22+0.25*\dieDY) -- (\u*\dieW+0.25*\dieDX,1.22);
+  \fill[black!70] (\u*\dieW+0.25*\dieDX,0.22+0.25*\dieDY) circle (0.045);
+  \draw[black!70, line width=1.1pt] (\u*\dieW+0.25*\dieDX,1.56+0.25*\dieDY) -- (\u*\dieW+0.25*\dieDX,2.56);
+  \fill[black!70] (\u*\dieW+0.25*\dieDX,1.56+0.25*\dieDY) circle (0.045);
+}
+\foreach \y in {1.39,2.73,2.94} \foreach \x in {0.3,0.9,...,3.0} \fill[black!55] (\x,\y) circle (0.025);
+% ---- zoom into one crossbar array of the top ReRAM die
+\begin{scope}[cm={\dieW,0,\dieDX,\dieDY,(0,3.11)}]
+  \draw[black, line width=0.7pt] (0.755,0.53) rectangle (0.965,0.93);
+\end{scope}
+\def\ix{4.65}\def\iy{2.95}
+\draw[gray, dashed, line width=0.35pt] (3.51,3.78) -- (\ix,\iy+1.6) (3.77,3.49) -- (\ix,\iy);
+\draw[orange!60!black, fill=orange!5, rounded corners=1pt, line width=0.4pt] (\ix,\iy) rectangle (\ix+3.9,\iy+1.6);
+\foreach \w in {1.15,0.9,0.65} \draw[red!60!black, line width=0.5pt] (\ix+0.5,\iy+\w) -- (\ix+3.75,\iy+\w);
+\foreach \k in {0,...,3} {
+  \draw[orange!75!black, line width=0.5pt] (\ix+0.9+\k*0.8,\iy+1.3) -- (\ix+0.9+\k*0.8,\iy+0.36);
+  \foreach \w in {1.15,0.9,0.65}
+    \filldraw[fill=orange!55, draw=black!70, line width=0.25pt] (\ix+0.9+\k*0.8-0.09,\iy+\w-0.05) rectangle ++(0.18,0.1);
+  \node[fill=orange!80!black, text=white, font=\scriptsize, inner sep=1pt, minimum width=0.62cm, minimum height=0.24cm]
+    at (\ix+0.9+\k*0.8,\iy+0.2) {ADC};
+}
+\node[font=\scriptsize, anchor=west, inner sep=1pt] at (\ix+0.05,\iy+0.9) {WL};
+\node[font=\scriptsize, anchor=south, inner sep=1pt] at (\ix+0.9,\iy+1.3) {BL};
+\node[font=\scriptsize, anchor=north east, inner sep=1.5pt] at (\ix+3.9,\iy+1.6) {1T1R array, 128$\times$128};
+% ---- labels
+\def\lx{4.6}
+\node[anchor=north west, text width=4.05cm, align=left, inner sep=1pt] at (\lx,2.88)
+  {\textbf{ReRAM dies}: 2-bit cells, 32 rows read at once; each column's ADC starts at the segment's width~(i)};
+\draw[gray, line width=0.3pt] (\dieW+0.5*\dieDX,1.85) -- (\lx,1.45);
+\node[anchor=west, text width=4.05cm, align=left, inner sep=1pt] at (\lx,1.45)
+  {\textbf{DRAM dies}: KV cache; attention units next to the banks};
+\draw[gray, line width=0.3pt] (\dieW+0.5*\dieDX,0.47) -- (\lx,0.47);
+\node[anchor=north west, text width=4.05cm, align=left, inner sep=1pt] at (\lx,0.92)
+  {\textbf{Logic die}: L3 sets each segment's ADC width~(i) and skips all-zero segments~(ii); L2 skips unused bit
+   planes~(iii); L1 adds partial sums};
+\end{tikzpicture}
+\caption{SkipStack as an HBM-style stack, drawn exploded and not to scale. Each group stands for several dies, and its
+top face shows what it holds: crossbar arrays (one enlarged) with a row of per-column ADCs, DRAM banks with attention units, and the
+logic blocks in the colors of Fig.~\ref{fig:layout}. Pillars are TSVs and dots are micro-bumps; (i) to (iii) mark where
+each skipping level acts. Prefill and the normalization and activation operations run on the host.}
+\label{fig:stack}
+\end{figure}
+
+All results come from simulation or published energy figures, not hand-written estimates. The cell, column,
+sample-and-hold and SAR ADC are simulated at transistor level (ngspice, SkyWater 130\,nm). The logic die is Verilog
+RTL placed and routed with OpenROAD~\cite{b3} (Fig.~\ref{fig:layout}), with post-layout power. KV-cache traffic comes
+from Ramulator~2~\cite{b4} with published DRAM and TSV energies. An event-exact simulator, checked against the RTL
+counters, runs real checkpoints on real prompts and counts every conversion, bit plane and TSV transfer.
+
+\begin{table*}[t]
+\caption{Decode Energy and Latency per Generated Token, Batch 1, Unpruned Checkpoints}
+\label{tab:results}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}ll rrr rrr rr rr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Energy (mJ/token)} & \multicolumn{3}{c}{Latency (ms/token)} & \multicolumn{2}{c}{PRIMAL~\cite{b5}}
+ & \multicolumn{2}{c}{SkipStack vs.\ PRIMAL} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-10} \cmidrule(l){11-12}
+Model & Workload$^{\mathrm{a}}$ & Skip on & Skip off$^{\mathrm{b}}$ & Saving & Skip on & Skip off$^{\mathrm{b}}$ & Saving
+ & mJ & ms & Energy & Speed \\
+\midrule
+\inputrows{tab_results.tex}
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\parbox{\textwidth}{\scriptsize SkipStack: 130\,nm, simulated, decode only; leakage and the host-side normalization
+and activation operations are not included. Area for Llama-3-8B: 1.5 million mm$^2$ of 130\,nm ReRAM-die silicon (cells
+and column circuits), a footprint of 188,000 or 94,000 mm$^2$ with 8 or 16 stacked dies. PRIMAL: side-by-side 227.5 mm$^2$
+chiplets, at least 104 of them (23,700 mm$^2$) to hold the 8B weights (derived); energy derived from its
+published 7\,nm simulation (8B: power times inter-token latency, decode only).
+$^{\mathrm{a}}$Prompt/generated tokens; MT-Bench: four prompts with 512 generated tokens each.
+$^{\mathrm{b}}$Same hardware with skipping off: every array written, all 8 bit planes applied, every column converted
+at 6 bits. $^{\mathrm{c}}$For 1B, PRIMAL publishes only tokens per joule over input and output tokens, so this value
+includes prefill.}
+\end{table*}
+
+\section{Preliminary Findings}
+RTL simulation of the whole SmolLM2-135M model reproduces all 614,016 matrix-vector
+outputs of the reference model bit for bit. The SAR ADC has at most 0.13\,LSB INL and no missing codes, at 2.31\,pJ
+per 6-bit conversion; with weight-aware widths the average conversion is 4.3 bits. In all eight runs
+(Table~\ref{tab:results}), skipping lowers decode energy by 1.6 to 1.9 times and latency by 1.10 to 1.16 times
+against the same hardware with skipping off. On PRIMAL's Llama-3-8B workloads, SkipStack uses 2.0 to
+2.8 times less energy and is 11 to 15 times faster than that 7\,nm design~\cite{b5}, with a stacked footprint 4 to 8
+times its minimum. With the system's integer arithmetic,
+TinyLlama-1.1B keeps a WikiText-2 perplexity of 9.48 (9.27 in floating point). Transistor-level
+simulation of the column and ADC in a commercial 65\,nm process (Spectre) is in progress; noise and mismatch
+follow.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=0.9\columnwidth]{fig_layout.png}}
+\caption{Routed layout of the logic die from OpenROAD in SkyWater 130\,nm (configuration with four row tiles,
+1.63\,mm by 1.63\,mm). It is a place-and-route result, not a fabricated or measured chip. Flip-flops are colored by
+block; combinational cells take the color of the nearest flip-flop.}
+\label{fig:layout}
+\end{figure}
+
+\section*{Acknowledgment}
+Use of generative AI: Claude (Anthropic) was used to draft and edit the text of this abstract and as a coding
+assistant for the simulation and analysis scripts. All results come from the tools named in Section~II.
+
+\newpage\mbox{}\newpage
+\begin{thebibliography}{00}
+\bibitem{b1} A. Shafiee et al., ``ISAAC: A convolutional neural network accelerator with in-situ analog arithmetic in
+crossbars,'' in Proc. ACM/IEEE Int. Symp. Comput. Archit. (ISCA), 2016, pp. 14--26.
+\bibitem{b2} T. Andrulis, J. S. Emer, and V. Sze, ``RAELLA: Reforming the arithmetic for efficient, low-resolution,
+and low-loss analog PIM: No retraining required!,'' in Proc. ACM/IEEE Int. Symp. Comput. Archit. (ISCA), 2023.
+\bibitem{b3} T. Ajayi et al., ``Toward an open-source digital flow: First learnings from the OpenROAD project,'' in
+Proc. ACM/IEEE Design Autom. Conf. (DAC), 2019.
+\bibitem{b4} H. Luo et al., ``Ramulator 2.0: A modern, modular, and extensible DRAM simulator,'' IEEE Comput. Archit.
+Lett., 2024.
+\bibitem{b5} Y. J. Chong, Y. Wang, Z. Wu, and X. Fong, ``PRIMAL: Processing-in-memory based low-rank adaptation for
+LLM inference accelerator,'' 2026, arXiv:2601.13628. [Online]. Available: https://arxiv.org/abs/2601.13628
+\end{thebibliography}
+
+\end{document}
