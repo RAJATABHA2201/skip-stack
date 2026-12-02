@@ -1,0 +1,435 @@
+// tb3r: the tb3 column with RANDOM weights (2-bit levels, every row) and random input bits on the 32
+// OU rows: energy per column read for random data (the 130 nm E_col is the same measurement).
+// Generated with Python random.Random(0); one file per pattern.
+include "common.scs"
+parameters WACC=0.4u NACT=32 CINT=575f RSEG=2 CSEG=0.3f TPRE=3n TINT=10n TEDGE=0.2n WCL=4u CCOMP=30f
+parameters IB=4u THOLD=3n
+VSUP (vdd 0) vsource dc=VDD
+VREF (vref 0) vsource dc=VREAD
+IBIAS (vdd vbn) isource dc=IB
+MBD (vbn vbn 0 0) skip_nmos w=2u l=0.5u
+XO (bl0 vref gcl vdd vbn) ota5          // bitline on the inverting input: negative feedback
+CC (gcl 0) capacitor c=CCOMP
+MCL (int gcl bl0 0) skip_nmos w=WCL l=LMIN
+CI (int 0) capacitor c=CINT
+// precharge (active low): on until TPRE, off for the read + hold, on again to restore the node
+VPRE (pre 0) vsource type=pulse val0=0 val1=VDD delay=TPRE rise=0.1n fall=0.1n width=TINT+2*TEDGE+0.2n+THOLD period=2u
+MPRE (int pre vdd vdd) skip_pmos w=2u l=LMIN
+RW0 (bl0 bl1) resistor r=RSEG
+CW0 (bl1 0) capacitor c=CSEG
+VWL0 (wl0 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC0 (bl1 wl0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW1 (bl1 bl2) resistor r=RSEG
+CW1 (bl2 0) capacitor c=CSEG
+VWL1 (wl1 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC1 (bl2 wl1 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW2 (bl2 bl3) resistor r=RSEG
+CW2 (bl3 0) capacitor c=CSEG
+VWL2 (wl2 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC2 (bl3 wl2 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW3 (bl3 bl4) resistor r=RSEG
+CW3 (bl4 0) capacitor c=CSEG
+VWL3 (wl3 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC3 (bl4 wl3 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW4 (bl4 bl5) resistor r=RSEG
+CW4 (bl5 0) capacitor c=CSEG
+VWL4 (wl4 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC4 (bl5 wl4 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW5 (bl5 bl6) resistor r=RSEG
+CW5 (bl6 0) capacitor c=CSEG
+VWL5 (wl5 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC5 (bl6 wl5 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW6 (bl6 bl7) resistor r=RSEG
+CW6 (bl7 0) capacitor c=CSEG
+VWL6 (wl6 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC6 (bl7 wl6 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW7 (bl7 bl8) resistor r=RSEG
+CW7 (bl8 0) capacitor c=CSEG
+VWL7 (wl7 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC7 (bl8 wl7 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW8 (bl8 bl9) resistor r=RSEG
+CW8 (bl9 0) capacitor c=CSEG
+VWL8 (wl8 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC8 (bl9 wl8 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW9 (bl9 bl10) resistor r=RSEG
+CW9 (bl10 0) capacitor c=CSEG
+VWL9 (wl9 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC9 (bl10 wl9 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW10 (bl10 bl11) resistor r=RSEG
+CW10 (bl11 0) capacitor c=CSEG
+VWL10 (wl10 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC10 (bl11 wl10 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW11 (bl11 bl12) resistor r=RSEG
+CW11 (bl12 0) capacitor c=CSEG
+VWL11 (wl11 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC11 (bl12 wl11 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW12 (bl12 bl13) resistor r=RSEG
+CW12 (bl13 0) capacitor c=CSEG
+VWL12 (wl12 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC12 (bl13 wl12 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW13 (bl13 bl14) resistor r=RSEG
+CW13 (bl14 0) capacitor c=CSEG
+VWL13 (wl13 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC13 (bl14 wl13 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW14 (bl14 bl15) resistor r=RSEG
+CW14 (bl15 0) capacitor c=CSEG
+VWL14 (wl14 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC14 (bl15 wl14 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW15 (bl15 bl16) resistor r=RSEG
+CW15 (bl16 0) capacitor c=CSEG
+VWL15 (wl15 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC15 (bl16 wl15 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW16 (bl16 bl17) resistor r=RSEG
+CW16 (bl17 0) capacitor c=CSEG
+VWL16 (wl16 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC16 (bl17 wl16 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW17 (bl17 bl18) resistor r=RSEG
+CW17 (bl18 0) capacitor c=CSEG
+VWL17 (wl17 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC17 (bl18 wl17 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW18 (bl18 bl19) resistor r=RSEG
+CW18 (bl19 0) capacitor c=CSEG
+VWL18 (wl18 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC18 (bl19 wl18 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW19 (bl19 bl20) resistor r=RSEG
+CW19 (bl20 0) capacitor c=CSEG
+VWL19 (wl19 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC19 (bl20 wl19 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW20 (bl20 bl21) resistor r=RSEG
+CW20 (bl21 0) capacitor c=CSEG
+VWL20 (wl20 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC20 (bl21 wl20 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW21 (bl21 bl22) resistor r=RSEG
+CW21 (bl22 0) capacitor c=CSEG
+VWL21 (wl21 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC21 (bl22 wl21 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW22 (bl22 bl23) resistor r=RSEG
+CW22 (bl23 0) capacitor c=CSEG
+VWL22 (wl22 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC22 (bl23 wl22 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW23 (bl23 bl24) resistor r=RSEG
+CW23 (bl24 0) capacitor c=CSEG
+VWL23 (wl23 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC23 (bl24 wl23 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW24 (bl24 bl25) resistor r=RSEG
+CW24 (bl25 0) capacitor c=CSEG
+VWL24 (wl24 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC24 (bl25 wl24 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW25 (bl25 bl26) resistor r=RSEG
+CW25 (bl26 0) capacitor c=CSEG
+VWL25 (wl25 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC25 (bl26 wl25 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW26 (bl26 bl27) resistor r=RSEG
+CW26 (bl27 0) capacitor c=CSEG
+VWL26 (wl26 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC26 (bl27 wl26 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW27 (bl27 bl28) resistor r=RSEG
+CW27 (bl28 0) capacitor c=CSEG
+VWL27 (wl27 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC27 (bl28 wl27 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW28 (bl28 bl29) resistor r=RSEG
+CW28 (bl29 0) capacitor c=CSEG
+VWL28 (wl28 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC28 (bl29 wl28 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW29 (bl29 bl30) resistor r=RSEG
+CW29 (bl30 0) capacitor c=CSEG
+VWL29 (wl29 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC29 (bl30 wl29 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW30 (bl30 bl31) resistor r=RSEG
+CW30 (bl31 0) capacitor c=CSEG
+VWL30 (wl30 0) vsource type=pulse val0=0 val1=0 delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC30 (bl31 wl30 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW31 (bl31 bl32) resistor r=RSEG
+CW31 (bl32 0) capacitor c=CSEG
+VWL31 (wl31 0) vsource type=pulse val0=0 val1=VDD delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u
+XC31 (bl32 wl31 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW32 (bl32 bl33) resistor r=RSEG
+CW32 (bl33 0) capacitor c=CSEG
+XC32 (bl33 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW33 (bl33 bl34) resistor r=RSEG
+CW33 (bl34 0) capacitor c=CSEG
+XC33 (bl34 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW34 (bl34 bl35) resistor r=RSEG
+CW34 (bl35 0) capacitor c=CSEG
+XC34 (bl35 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW35 (bl35 bl36) resistor r=RSEG
+CW35 (bl36 0) capacitor c=CSEG
+XC35 (bl36 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW36 (bl36 bl37) resistor r=RSEG
+CW36 (bl37 0) capacitor c=CSEG
+XC36 (bl37 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW37 (bl37 bl38) resistor r=RSEG
+CW37 (bl38 0) capacitor c=CSEG
+XC37 (bl38 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW38 (bl38 bl39) resistor r=RSEG
+CW38 (bl39 0) capacitor c=CSEG
+XC38 (bl39 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW39 (bl39 bl40) resistor r=RSEG
+CW39 (bl40 0) capacitor c=CSEG
+XC39 (bl40 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW40 (bl40 bl41) resistor r=RSEG
+CW40 (bl41 0) capacitor c=CSEG
+XC40 (bl41 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW41 (bl41 bl42) resistor r=RSEG
+CW41 (bl42 0) capacitor c=CSEG
+XC41 (bl42 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW42 (bl42 bl43) resistor r=RSEG
+CW42 (bl43 0) capacitor c=CSEG
+XC42 (bl43 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW43 (bl43 bl44) resistor r=RSEG
+CW43 (bl44 0) capacitor c=CSEG
+XC43 (bl44 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW44 (bl44 bl45) resistor r=RSEG
+CW44 (bl45 0) capacitor c=CSEG
+XC44 (bl45 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW45 (bl45 bl46) resistor r=RSEG
+CW45 (bl46 0) capacitor c=CSEG
+XC45 (bl46 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW46 (bl46 bl47) resistor r=RSEG
+CW46 (bl47 0) capacitor c=CSEG
+XC46 (bl47 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW47 (bl47 bl48) resistor r=RSEG
+CW47 (bl48 0) capacitor c=CSEG
+XC47 (bl48 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW48 (bl48 bl49) resistor r=RSEG
+CW48 (bl49 0) capacitor c=CSEG
+XC48 (bl49 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW49 (bl49 bl50) resistor r=RSEG
+CW49 (bl50 0) capacitor c=CSEG
+XC49 (bl50 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW50 (bl50 bl51) resistor r=RSEG
+CW50 (bl51 0) capacitor c=CSEG
+XC50 (bl51 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW51 (bl51 bl52) resistor r=RSEG
+CW51 (bl52 0) capacitor c=CSEG
+XC51 (bl52 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW52 (bl52 bl53) resistor r=RSEG
+CW52 (bl53 0) capacitor c=CSEG
+XC52 (bl53 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW53 (bl53 bl54) resistor r=RSEG
+CW53 (bl54 0) capacitor c=CSEG
+XC53 (bl54 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW54 (bl54 bl55) resistor r=RSEG
+CW54 (bl55 0) capacitor c=CSEG
+XC54 (bl55 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW55 (bl55 bl56) resistor r=RSEG
+CW55 (bl56 0) capacitor c=CSEG
+XC55 (bl56 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW56 (bl56 bl57) resistor r=RSEG
+CW56 (bl57 0) capacitor c=CSEG
+XC56 (bl57 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW57 (bl57 bl58) resistor r=RSEG
+CW57 (bl58 0) capacitor c=CSEG
+XC57 (bl58 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW58 (bl58 bl59) resistor r=RSEG
+CW58 (bl59 0) capacitor c=CSEG
+XC58 (bl59 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW59 (bl59 bl60) resistor r=RSEG
+CW59 (bl60 0) capacitor c=CSEG
+XC59 (bl60 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW60 (bl60 bl61) resistor r=RSEG
+CW60 (bl61 0) capacitor c=CSEG
+XC60 (bl61 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW61 (bl61 bl62) resistor r=RSEG
+CW61 (bl62 0) capacitor c=CSEG
+XC61 (bl62 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW62 (bl62 bl63) resistor r=RSEG
+CW62 (bl63 0) capacitor c=CSEG
+XC62 (bl63 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW63 (bl63 bl64) resistor r=RSEG
+CW63 (bl64 0) capacitor c=CSEG
+XC63 (bl64 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW64 (bl64 bl65) resistor r=RSEG
+CW64 (bl65 0) capacitor c=CSEG
+XC64 (bl65 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW65 (bl65 bl66) resistor r=RSEG
+CW65 (bl66 0) capacitor c=CSEG
+XC65 (bl66 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW66 (bl66 bl67) resistor r=RSEG
+CW66 (bl67 0) capacitor c=CSEG
+XC66 (bl67 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW67 (bl67 bl68) resistor r=RSEG
+CW67 (bl68 0) capacitor c=CSEG
+XC67 (bl68 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW68 (bl68 bl69) resistor r=RSEG
+CW68 (bl69 0) capacitor c=CSEG
+XC68 (bl69 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW69 (bl69 bl70) resistor r=RSEG
+CW69 (bl70 0) capacitor c=CSEG
+XC69 (bl70 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW70 (bl70 bl71) resistor r=RSEG
+CW70 (bl71 0) capacitor c=CSEG
+XC70 (bl71 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW71 (bl71 bl72) resistor r=RSEG
+CW71 (bl72 0) capacitor c=CSEG
+XC71 (bl72 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW72 (bl72 bl73) resistor r=RSEG
+CW72 (bl73 0) capacitor c=CSEG
+XC72 (bl73 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW73 (bl73 bl74) resistor r=RSEG
+CW73 (bl74 0) capacitor c=CSEG
+XC73 (bl74 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW74 (bl74 bl75) resistor r=RSEG
+CW74 (bl75 0) capacitor c=CSEG
+XC74 (bl75 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW75 (bl75 bl76) resistor r=RSEG
+CW75 (bl76 0) capacitor c=CSEG
+XC75 (bl76 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW76 (bl76 bl77) resistor r=RSEG
+CW76 (bl77 0) capacitor c=CSEG
+XC76 (bl77 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW77 (bl77 bl78) resistor r=RSEG
+CW77 (bl78 0) capacitor c=CSEG
+XC77 (bl78 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW78 (bl78 bl79) resistor r=RSEG
+CW78 (bl79 0) capacitor c=CSEG
+XC78 (bl79 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW79 (bl79 bl80) resistor r=RSEG
+CW79 (bl80 0) capacitor c=CSEG
+XC79 (bl80 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW80 (bl80 bl81) resistor r=RSEG
+CW80 (bl81 0) capacitor c=CSEG
+XC80 (bl81 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW81 (bl81 bl82) resistor r=RSEG
+CW81 (bl82 0) capacitor c=CSEG
+XC81 (bl82 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW82 (bl82 bl83) resistor r=RSEG
+CW82 (bl83 0) capacitor c=CSEG
+XC82 (bl83 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW83 (bl83 bl84) resistor r=RSEG
+CW83 (bl84 0) capacitor c=CSEG
+XC83 (bl84 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW84 (bl84 bl85) resistor r=RSEG
+CW84 (bl85 0) capacitor c=CSEG
+XC84 (bl85 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW85 (bl85 bl86) resistor r=RSEG
+CW85 (bl86 0) capacitor c=CSEG
+XC85 (bl86 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW86 (bl86 bl87) resistor r=RSEG
+CW86 (bl87 0) capacitor c=CSEG
+XC86 (bl87 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW87 (bl87 bl88) resistor r=RSEG
+CW87 (bl88 0) capacitor c=CSEG
+XC87 (bl88 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW88 (bl88 bl89) resistor r=RSEG
+CW88 (bl89 0) capacitor c=CSEG
+XC88 (bl89 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW89 (bl89 bl90) resistor r=RSEG
+CW89 (bl90 0) capacitor c=CSEG
+XC89 (bl90 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW90 (bl90 bl91) resistor r=RSEG
+CW90 (bl91 0) capacitor c=CSEG
+XC90 (bl91 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW91 (bl91 bl92) resistor r=RSEG
+CW91 (bl92 0) capacitor c=CSEG
+XC91 (bl92 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW92 (bl92 bl93) resistor r=RSEG
+CW92 (bl93 0) capacitor c=CSEG
+XC92 (bl93 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW93 (bl93 bl94) resistor r=RSEG
+CW93 (bl94 0) capacitor c=CSEG
+XC93 (bl94 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW94 (bl94 bl95) resistor r=RSEG
+CW94 (bl95 0) capacitor c=CSEG
+XC94 (bl95 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW95 (bl95 bl96) resistor r=RSEG
+CW95 (bl96 0) capacitor c=CSEG
+XC95 (bl96 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW96 (bl96 bl97) resistor r=RSEG
+CW96 (bl97 0) capacitor c=CSEG
+XC96 (bl97 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW97 (bl97 bl98) resistor r=RSEG
+CW97 (bl98 0) capacitor c=CSEG
+XC97 (bl98 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW98 (bl98 bl99) resistor r=RSEG
+CW98 (bl99 0) capacitor c=CSEG
+XC98 (bl99 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW99 (bl99 bl100) resistor r=RSEG
+CW99 (bl100 0) capacitor c=CSEG
+XC99 (bl100 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW100 (bl100 bl101) resistor r=RSEG
+CW100 (bl101 0) capacitor c=CSEG
+XC100 (bl101 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW101 (bl101 bl102) resistor r=RSEG
+CW101 (bl102 0) capacitor c=CSEG
+XC101 (bl102 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW102 (bl102 bl103) resistor r=RSEG
+CW102 (bl103 0) capacitor c=CSEG
+XC102 (bl103 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW103 (bl103 bl104) resistor r=RSEG
+CW103 (bl104 0) capacitor c=CSEG
+XC103 (bl104 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW104 (bl104 bl105) resistor r=RSEG
+CW104 (bl105 0) capacitor c=CSEG
+XC104 (bl105 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW105 (bl105 bl106) resistor r=RSEG
+CW105 (bl106 0) capacitor c=CSEG
+XC105 (bl106 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW106 (bl106 bl107) resistor r=RSEG
+CW106 (bl107 0) capacitor c=CSEG
+XC106 (bl107 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW107 (bl107 bl108) resistor r=RSEG
+CW107 (bl108 0) capacitor c=CSEG
+XC107 (bl108 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW108 (bl108 bl109) resistor r=RSEG
+CW108 (bl109 0) capacitor c=CSEG
+XC108 (bl109 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW109 (bl109 bl110) resistor r=RSEG
+CW109 (bl110 0) capacitor c=CSEG
+XC109 (bl110 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW110 (bl110 bl111) resistor r=RSEG
+CW110 (bl111 0) capacitor c=CSEG
+XC110 (bl111 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW111 (bl111 bl112) resistor r=RSEG
+CW111 (bl112 0) capacitor c=CSEG
+XC111 (bl112 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW112 (bl112 bl113) resistor r=RSEG
+CW112 (bl113 0) capacitor c=CSEG
+XC112 (bl113 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW113 (bl113 bl114) resistor r=RSEG
+CW113 (bl114 0) capacitor c=CSEG
+XC113 (bl114 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW114 (bl114 bl115) resistor r=RSEG
+CW114 (bl115 0) capacitor c=CSEG
+XC114 (bl115 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW115 (bl115 bl116) resistor r=RSEG
+CW115 (bl116 0) capacitor c=CSEG
+XC115 (bl116 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW116 (bl116 bl117) resistor r=RSEG
+CW116 (bl117 0) capacitor c=CSEG
+XC116 (bl117 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW117 (bl117 bl118) resistor r=RSEG
+CW117 (bl118 0) capacitor c=CSEG
+XC117 (bl118 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW118 (bl118 bl119) resistor r=RSEG
+CW118 (bl119 0) capacitor c=CSEG
+XC118 (bl119 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW119 (bl119 bl120) resistor r=RSEG
+CW119 (bl120 0) capacitor c=CSEG
+XC119 (bl120 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW120 (bl120 bl121) resistor r=RSEG
+CW120 (bl121 0) capacitor c=CSEG
+XC120 (bl121 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW121 (bl121 bl122) resistor r=RSEG
+CW121 (bl122 0) capacitor c=CSEG
+XC121 (bl122 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW122 (bl122 bl123) resistor r=RSEG
+CW122 (bl123 0) capacitor c=CSEG
+XC122 (bl123 0 0) cell1t1r tf=TF2 wacc=WACC tempc=TEMPC
+RW123 (bl123 bl124) resistor r=RSEG
+CW123 (bl124 0) capacitor c=CSEG
+XC123 (bl124 0 0) cell1t1r tf=TF1 wacc=WACC tempc=TEMPC
+RW124 (bl124 bl125) resistor r=RSEG
+CW124 (bl125 0) capacitor c=CSEG
+XC124 (bl125 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
+RW125 (bl125 bl126) resistor r=RSEG
+CW125 (bl126 0) capacitor c=CSEG
+XC125 (bl126 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW126 (bl126 bl127) resistor r=RSEG
+CW126 (bl127 0) capacitor c=CSEG
+XC126 (bl127 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+RW127 (bl127 bl128) resistor r=RSEG
+CW127 (bl128 0) capacitor c=CSEG
+XC127 (bl128 0 0) cell1t1r tf=TF0 wacc=WACC tempc=TEMPC
+save int bl0 gcl vdd VSUP:p VREF:p
+tr tran stop=2*TPRE+TINT+2*TEDGE+0.2n+THOLD maxstep=50p

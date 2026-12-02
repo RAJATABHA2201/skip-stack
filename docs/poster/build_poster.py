@@ -77,6 +77,8 @@ steps = [  # (label, J/token at batch 1, pending accuracy check?)
      B1["BEST k=32 + weight-aware + 4-bit | banks"]["1"]["skipstack"]["J_per_token"], True),
 ]
 now = B1["BEST k=32 | KV in our HBM, attention at the banks"]["1"]["skipstack"]
+_fp = json.loads((REPO / "sim/system/out/footprint.json").read_text())      # sim/system/footprint.py
+FP8, FPP = _fp["models"]["llama-3.1-8b"], _fp["periphery"]
 breakdown = now["J_breakdown"]
 gain_total = steps[0][1] / steps[4][1]
 
@@ -554,7 +556,7 @@ tr.hl td{{font-weight:700;color:var(--mag)}}
     <ul>
       <li>130 nm SKY130 is a fallback node, with no device noise, mismatch or ReRAM variability yet: Cadence Spectre at 65 nm and aihwkit come next.</li>
       <li>Energy per token is a roll-up; NeuroSim and CiMLoop, calibrated on our tile, will replace it. Logic-die and static power are not yet counted.</li>
-      <li>Capacity: 8-bit Llama-3.1-70B needs {now['cells'] / 1e9:.0f} G cells.</li>
+      <li>Area: Llama-3-8B needs {FP8['silicon_mm2'] / 1e6:.1f} million mm² of 130 nm ReRAM-die silicon (column circuits are {FPP['periphery_per_array_um2'] / FPP['cell_array_per_array_um2']:.1f}× the cells), a {FP8['footprint_mm2']['8']:,.0f} mm² footprint with 8 stacked dies; 8-bit Llama-3.1-70B needs {now['cells'] / 1e9:.0f} G cells.</li>
       <li>The tile test reached column sums up to {max(test_S)}; sums near the 2:4 limit of 48 need tighter per-column gain matching.</li>
     </ul>
     <h3>Acknowledgements</h3>
