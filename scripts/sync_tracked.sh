@@ -73,7 +73,8 @@ fi
 
 # Pre-commit hook: block commits of files outside the list. Untracked files are hidden from `git status`.
 hook=$(git rev-parse --git-path hooks)/pre-commit
-printf '#!/usr/bin/env bash\nexec "$(git rev-parse --show-toplevel)/scripts/sync_tracked.sh" --check-staged\n' > "$hook"
+# Branches without the script (older ones) are not checked.
+printf '#!/usr/bin/env bash\ns="$(git rev-parse --show-toplevel)/scripts/sync_tracked.sh"\n[ -x "$s" ] || exit 0\nexec "$s" --check-staged\n' > "$hook"
 chmod +x "$hook"
 git config status.showUntrackedFiles no
 
