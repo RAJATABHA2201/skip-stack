@@ -1,8 +1,11 @@
-"""Post-processing of the SkipStack 65 nm Spectre runs (PSF ASCII). Prints and writes out/results65.json: NUMBERS
-ONLY (currents, energies, offsets, codes), nothing from the PDK. Tolerant: a missing testbench is skipped.
-Usage: python3 post65.py out        (out/tb1 ... out/tb5 = the -raw directories)
+"""Post-processing of the SkipStack 65 nm Spectre runs (PSF ASCII). Tolerant: a missing testbench is skipped.
+Writes two files:
+  out/results65.json          circuit-level numbers only (column read energy and linearity, comparator offset, ADC
+                              codes and energy per conversion): the file that leaves the lab
+  out/devices65_LAB_ONLY.json tb1/tb2 device and cell numbers (Ion, Vth, Ron, read currents): they characterise the
+                              foundry models directly, so they stay on the lab machine (for debugging the mapping)
+Usage: python3 post65.py out        (out/tb1 ... = the -raw directories)
 """
-from __future__ import annotations
 
 import glob
 import json
@@ -14,7 +17,6 @@ import sys
 VREAD, TF_LEVELS = 0.2, 4
 TPRE, TINT, TEDGE = 3e-9, 10e-9, 0.2e-9           # tb3 defaults
 TCLK4, TRAMP, VRAMP, VCM4 = 20e-9, 2e-6, 20e-3, 0.5  # tb4 defaults
-TCLK5, VREFA = 20e-9, 0.5                          # tb5 defaults
 
 
 def read_psf(path: str) -> dict:
@@ -38,11 +40,11 @@ def read_psf(path: str) -> dict:
     return data
 
 
-def find(d: str, pat: str) -> list[str]:
+def find(d: str, pat: str) -> list:
     return sorted(glob.glob(os.path.join(d, pat)))
 
 
-def cur(data: dict, src: str) -> list[float]:
+def cur(data: dict, src: str) -> list:
     for k in (f"{src}:p", src, f"{src}:1"):
         if k in data:
             return data[k]
@@ -118,20 +120,34 @@ def tb2(d):
     return out
 
 
+def nat_key(fp: str):
+    """Sort Spectre sweep files by their point index (sweepX-12 after sweepX-2)."""
+    m = re.search(r"-(\d+)_", os.path.basename(fp))
+    return (int(m.group(1)) if m else -1, fp)
+
+
+def col_read(x) -> dict:
+    """One column read: drop of the integration node over the integration, and the energy over [TPRE, end], which
+    includes restoring the node (precharge on again after the hold), as the 130 nm column energy (tb_column.py)."""
+    t, v = x["time"], x["int"]
+    vdd = sorted(x["vdd"])[len(x["vdd"]) // 2] if "vdd" in x else None
+    t0, t1 = TPRE + 0.1e-9, TPRE + 0.2e-9 + TINT + TEDGE
+    q_vdd = integ(t, [-i for i in cur(x, "VSUP")], TPRE, t[-1])
+    q_ref = integ(t, [-i for i in cur(x, "VREF")], TPRE, t[-1])
+    r = {"dV_mV": (at(t, v, t0) - at(t, v, t1)) * 1e3, "charge_vdd_fC": q_vdd * 1e15, "charge_vref_fC": q_ref * 1e15,
+         "cycle_ns": (t[-1] - TPRE) * 1e9}
+    if vdd is not None:
+        r["VDD"] = vdd
+        r["energy_pJ"] = (vdd * q_vdd + VREAD * q_ref) * 1e12
+    return r
+
+
 def tb3(d):
     out, pts = {}, []
     nacts = [0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32]
-    files = find(d, "sweepN*tr*.tran")
+    files = sorted(find(d, "sweepN*tr*.tran"), key=nat_key)
     for n, fp in zip(nacts, files):
-        x = read_psf(fp)
-        t, v = x["time"], x["int"]
-        t0, t1 = TPRE + 0.1e-9, TPRE + 0.2e-9 + TINT + TEDGE
-        dv = at(t, v, t0) - at(t, v, t1)
-        p_vdd = [-i for i in cur(x, "VSUP")]
-        p_ref = [-i for i in cur(x, "VREF")]
-        e_vdd = integ(t, p_vdd, TPRE, t1)          # charge; times VDD below
-        e_ref = integ(t, p_ref, TPRE, t1)
-        pts.append({"nact": n, "dV_mV": dv * 1e3, "charge_vdd_fC": e_vdd * 1e15, "charge_vref_fC": e_ref * 1e15})
+        pts.append({"nact": n, **col_read(read_psf(fp))})
     if pts:
         k, b = linfit([p["nact"] for p in pts], [p["dV_mV"] for p in pts])
         lsb = k
@@ -140,8 +156,23 @@ def tb3(d):
         out["points"] = pts
         out["lsb_mV_per_row"] = lsb
         out["inl_max_lsb"] = max(abs(p["inl_lsb"]) for p in pts)
-        out["note"] = "energy per read = charge_vdd x VDD + charge_vref x 0.2 V (VDD from your pdk.local.scs)"
+        if "energy_pJ" in pts[-1]:
+            out["energy_full_scale_pJ"] = pts[-1]["energy_pJ"]
     return out
+
+
+def tb3r(d):
+    """Random-data column reads (tb3r_pNN): mean energy per read = the 65 nm counterpart of the 130 nm E_col."""
+    reads = []
+    for sub in sorted(glob.glob(os.path.join(d, "tb3r_p*"))):
+        f = find(sub, "tr*.tran") if os.path.isdir(sub) else []
+        if f:
+            reads.append(col_read(read_psf(f[0])))
+    if not reads:
+        return {}
+    e = [r["energy_pJ"] for r in reads if "energy_pJ" in r]
+    return {"reads": reads, "patterns": len(reads), "energy_random_pJ": sum(e) / len(e) if e else None,
+            "cycle_ns": reads[0]["cycle_ns"]}
 
 
 def tb4(d):
@@ -175,48 +206,120 @@ def tb4(d):
     return out
 
 
+SAR_N = 6
+SAR_SUPPLIES = ("vcmp", "vlog", "vrp", "vtop")      # comparator core, logic, DAC reference, DAC reset
+
+
+def sar_conv(t, bits: dict, curs: dict, volts: dict, vth: float, t0: float, t1: float, n: int = SAR_N):
+    """One conversion in [t0, t1]: the code at its end (bit i = MSB-first index) and the energy per supply (J)."""
+    tr = t1 - 0.3e-9
+    code = sum(1 << (n - 1 - i) for i, w in bits.items() if at(t, w, tr) > vth)
+    e = {s: volts[s] * integ(t, [-v for v in curs[s]], t0, t1) for s in curs}
+    return code, e
+
+
+def sar_sweep(b: int, n: int = SAR_N):
+    """Input points X (LSB below V_top) of tb5_sar_b<b>: (start, step, count). Mirrors sim/spectre/sar65.py."""
+    return (0.125, 0.25, 4 * 2 ** n) if b == n else (0.5, 1.0, 2 ** b)
+
+
+def sar_transfer(xs: list, codes: list, b: int) -> dict:
+    """Transfer curve from a fine sweep: transition T_k = first X with code >= k (resolution = the step); straight-
+    line fit T_k = offset + gain * k; INL / DNL in LSB after that fit; missing codes."""
+    top = 2 ** b - 1
+    step = xs[1] - xs[0]
+    trans = {}
+    for k in range(1, top + 1):
+        hit = [x for x, c in zip(xs, codes) if c >= k]
+        if hit and min(hit) > xs[0]:
+            trans[k] = min(hit) - step / 2              # midway between the last point below and the first at/above
+    present = sorted(set(codes))
+    missing = [k for k in range(min(present), max(present) + 1) if k not in present]
+    if len(trans) < 3:
+        return {"missing_codes": missing, "transitions": len(trans)}
+    ks = sorted(trans)
+    g, off = linfit(ks, [trans[k] for k in ks])
+    inl = [(trans[k] - (off + g * k)) / g for k in ks]
+    dnl = [(trans[k2] - trans[k1]) / g - 1 for k1, k2 in zip(ks, ks[1:]) if k2 == k1 + 1]
+    return {"offset_lsb": off, "gain": g, "inl_max_lsb": max(abs(v) for v in inl),
+            "dnl_max_lsb": max(abs(v) for v in dnl) if dnl else None, "resolution_lsb": step,
+            "missing_codes": missing, "codes_seen": f"{min(present)}..{max(present)}", "transitions": len(ks)}
+
+
+def sar_summary(b: int, xs: list, codes: list, energies: list, t_conv: float) -> dict:
+    """Code check and mean energy per supply. Code centres (b < 6): offset = most common (code - ideal), wrong codes
+    after it (a fractional kickback offset near 0.5 LSB shows up as off-by-one codes here, not as an error of the
+    converter). Fine sweep (b = 6): the transfer curve (offset, gain, INL, DNL, missing codes)."""
+    top = 2 ** b - 1
+    ideals = [min(max(int(x // 1), 0), top) for x in xs]
+    diffs = [c - i for c, i in zip(codes, ideals)]
+    shift = max(set(diffs), key=diffs.count)
+    inside = [(c, i) for c, i in zip(codes, ideals) if 0 <= i + shift <= top]
+    by = {s: 1e12 * sum(e[s] for e in energies) / len(energies) for s in energies[0]}
+    r = {"bits_converted": b, "conversions_checked": len(codes), "inputs_lsb": xs, "codes": codes,
+         "offset_codes": shift, "codes_wrong_after_offset": sum(c - i != shift for c, i in inside),
+         "monotonic": all(y >= x for x, y in zip(codes, codes[1:])),
+         "energy_by_supply_pJ": by, "energy_pJ": sum(by.values()), "conversion_time_ns": t_conv * 1e9}
+    if len(xs) > 1 and xs[1] - xs[0] < 1:
+        r["transfer"] = sar_transfer(xs, codes, b)
+    return r
+
+
+def sweep_index(fp: str):
+    m = re.search(r"sweepC-(\d+)", os.path.basename(fp))
+    return int(m.group(1)) if m else None
+
+
 def tb5(d):
-    out, codes, vins = {}, [], []
-    files = find(d, "sweepV*tr*.tran")
-    for k, fp in enumerate(files):
-        x = read_psf(fp)
-        t = x["time"]
-        ts = 1e-9 + 15.5 * TCLK5                     # inside cycle 7 of the second conversion (done high)
-        vdd = max(x["done"]) or 1.0
-        code = sum((1 << (5 - j)) for j, b in enumerate(["b5", "b4", "b3", "b2", "b1", "b0"])
-                   if at(t, x[b], ts) > vdd / 2)
-        codes.append(code)
-        vins.append(0.004 + 0.0039 * k)
-        if k == len(files) // 2:
-            q_vdd = integ(t, [-i for i in cur(x, "VSUP")], 1e-9 + 8 * TCLK5, 1e-9 + 16 * TCLK5)
-            q_ref = integ(t, [-i for i in cur(x, "VRA")], 1e-9 + 8 * TCLK5, 1e-9 + 16 * TCLK5)
-            out["charge_per_conversion_fC"] = {"vdd": q_vdd * 1e15, "vrefa": q_ref * 1e15}
-    if codes:
-        ideal = [min(63, int(v / VREFA * 64)) for v in vins]
-        out["codes"] = codes
-        out["max_code_error"] = max(abs(a - b) for a, b in zip(codes, ideal))
-        out["monotonic"] = all(b >= a for a, b in zip(codes, codes[1:]))
-        out["missing_codes"] = sorted(set(range(64)) - set(codes))
+    """tb5_sar_b<b>: one sweep point per input X (sar_sweep), two conversions, the second measured."""
+    out = {}
+    for b in range(1, SAR_N + 1):
+        sub = os.path.join(d, f"tb5_b{b}")
+        files = sorted(find(sub, "sweepC*tr*.tran"), key=lambda f: (sweep_index(f) is None, sweep_index(f) or 0, f))
+        if not files:
+            continue
+        x0, dx, _ = sar_sweep(b)
+        codes, xs, energies, t_conv = [], [], [], None
+        for k, fp in enumerate(files):
+            x = read_psf(fp)
+            t = x["time"]
+            t_conv = t[-1] / 2
+            volts = {s: sorted(x[s])[len(x[s]) // 2] for s in SAR_SUPPLIES}
+            bits = {i: x[f"b{i}"] for i in range(SAR_N - b, SAR_N)}
+            curs = {s: cur(x, s.upper() + "S") for s in SAR_SUPPLIES}
+            code, e = sar_conv(t, bits, curs, volts, volts["vlog"] / 2, t_conv, 2 * t_conv)
+            codes.append(code)
+            xs.append(x0 + dx * (k if sweep_index(fp) is None else sweep_index(fp)))
+            energies.append(e)
+        out[f"b{b}"] = sar_summary(b, xs, codes, energies, t_conv)
+        out[f"b{b}"]["supply_V"] = volts
     return out
+
+
+LAB_ONLY = ("tb1_devices", "tb2_cell")
 
 
 def main() -> None:
     d = sys.argv[1] if len(sys.argv) > 1 else "out"
-    res = {"evidence": "SIMULATED: Spectre, TSMC 65 nm (lab), SkyWater ReRAM Verilog-A model; numbers only"}
-    for name, fn in (("tb1_devices", tb1), ("tb2_cell", tb2), ("tb3_column", tb3), ("tb4_comparator", tb4),
-                     ("tb5_sar6", tb5)):
-        sub = os.path.join(d, name.split("_")[0])
+    res = {"evidence": "SIMULATED: Spectre, 65 nm foundry PDK (lab), SkyWater ReRAM Verilog-A model; circuit-level "
+                       "numbers only"}
+    lab = {"note": "device-level numbers: keep on the lab machine"}
+    for name, fn in (("tb1_devices", tb1), ("tb2_cell", tb2), ("tb3_column", tb3), ("tb3r_column_random", tb3r),
+                     ("tb4_comparator", tb4), ("tb5_sar", tb5)):
+        sub = d if name in ("tb5_sar", "tb3r_column_random") else os.path.join(d, name.split("_")[0])
         if not os.path.isdir(sub):
             print(name, ": no raw directory", sub)
             continue
         try:
-            res[name] = fn(sub)
+            r = fn(sub)
         except Exception as ex:                     # keep going, report what failed
-            res[name] = {"error": repr(ex)[:300], "files": [os.path.basename(p) for p in find(sub, "*")][:20]}
-        print(name, json.dumps(res[name])[:600])
-    with open(os.path.join(d, "results65.json"), "w") as f:
-        json.dump(res, f, indent=1)
-    print("wrote", os.path.join(d, "results65.json"))
+            r = {"error": repr(ex)[:300], "files": [os.path.basename(p) for p in find(sub, "*")][:20]}
+        (lab if name in LAB_ONLY else res)[name] = r
+        print(name, json.dumps(r)[:600])
+    for fn_, obj in (("results65.json", res), ("devices65_LAB_ONLY.json", lab)):
+        with open(os.path.join(d, fn_), "w") as f:
+            json.dump(obj, f, indent=1)
+        print("wrote", os.path.join(d, fn_))
 
 
 if __name__ == "__main__":

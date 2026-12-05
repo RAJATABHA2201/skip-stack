@@ -216,7 +216,7 @@ tr.hl td{font-weight:700;color:var(--mag)}
     <ul>
       <li>130 nm SKY130 is a fallback node, with no device noise, mismatch or ReRAM variability yet: Cadence Spectre at 65 nm and aihwkit come next.</li>
       <li>Energy per token is a roll-up; NeuroSim and CiMLoop, calibrated on our tile, will replace it. Logic-die and static power are not yet counted.</li>
-      <li>Capacity: 8-bit Llama-3.1-70B needs 556 G cells.</li>
+      <li>Area: Llama-3-8B needs 1.5 million mm² of 130 nm ReRAM-die silicon (column circuits are 2.1× the cells), a 188,176 mm² footprint with 8 stacked dies; 8-bit Llama-3.1-70B needs 556 G cells.</li>
       <li>The tile test reached column sums up to 16; sums near the 2:4 limit of 48 need tighter per-column gain matching.</li>
     </ul>
     <h3>Acknowledgements</h3>

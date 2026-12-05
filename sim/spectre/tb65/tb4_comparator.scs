@@ -1,7 +1,7 @@
 // tb4: StrongARM comparator. inp - inn ramps from -VRAMP to +VRAMP over TRAMP while the comparator is clocked;
 // the offset is the differential input at the first high decision (post65.py). Then Monte Carlo of the mismatch.
 include "common.scs"
-parameters VCM=0.5 VRAMP=20m TRAMP=2u TCLK=20n
+parameters VCM=VDD-0.22 VRAMP=20m TRAMP=2u TCLK=20n   // VCM = the SAR inputs' mid-range (V_top - V_RP/2)
 VSUP (vdd 0) vsource dc=VDD
 VP (inp 0) vsource type=pwl wave=[0 VCM-VRAMP/2 TRAMP VCM+VRAMP/2]
 VN (inn 0) vsource type=pwl wave=[0 VCM+VRAMP/2 TRAMP VCM-VRAMP/2]

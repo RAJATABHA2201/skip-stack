@@ -725,25 +725,37 @@ table([["File", "Content"],
        ["`common.scs`", "includes pdk.local.scs and the ReRAM Verilog-A model; subcircuits: 1T1R cell, 5-transistor OTA, StrongARM comparator, inverter"],
        ["`tb1_devices.scs`", "device check: Id-Vg, on-resistance (verifies the device mapping)"],
        ["`tb2_cell.scs`", "1T1R read currents per level, leakage, access-width sweep, 105 C"],
-       ["`tb3_column.scs`", "128-row column, 32 active rows, OTA clamp + integrator; sweep of active rows -> linearity, energy"],
-       ["`tb4_comparator.scs`", "StrongARM offset (ramp) + 50-run Monte Carlo (mismatch)"],
-       ["`tb5_sar6.scs` + `sar6_logic.va`", "6-bit SAR ADC: codes, monotonicity, missing codes, energy"],
+       ["`tb3_column.scs`", "128-row column, 32 active rows, OTA clamp + integrator; sweep of active rows -> linearity"],
+       ["`tb3r_p00..11.scs`", "the same column with random weights and inputs: energy per column read, including restoring the integration node (the 130 nm E_col is measured the same way)"],
+       ["`tb4_comparator.scs`", "StrongARM offset (ramp, at the ADC's input common mode) + 50-run Monte Carlo (mismatch)"],
+       ["`tb5_sar_b1..6.scs` + `sar65_cells.scs`", "6-bit SAR ADC at each weight-aware width b: transistor-level SAR logic (no standard cells needed); codes, offset, energy per conversion by supply"],
+       ["`run65.sh`", "runs all of them (or the ones named), then post65.py"],
        ["`reram.va`, `LICENSE.reram_model`", "SkyWater ReRAM Verilog-A model (Apache-2.0)"],
-       ["`post65.py`", "reads the PSF-ASCII results and writes out/results65.json (numbers only)"]],
+       ["`post65.py`", "reads the PSF-ASCII results; writes out/results65.json (circuit-level numbers, leaves the lab) and out/devices65_LAB_ONLY.json (device numbers, stays)"]],
       [44, 126])
+p("The ADC netlists come from `sim/spectre/sar65.py`, which writes ONE circuit description in two dialects: Spectre "
+  "for the lab and ngspice with SKY130 devices. `sim/spectre/validate_sar65.py` runs the ngspice version at the "
+  "operating point of the validated 130 nm ADC and compares it with the SkyWater standard-cell version "
+  "(out/sar65_sky130_check.json), so the transistor-level cells are checked before the lab run. The earlier kit used "
+  "an ideal Verilog-A SAR register, which draws no supply current: at 130 nm the SAR logic is 80 % of the ADC energy, "
+  "so that version would have under-reported the 65 nm ADC energy.")
 code("""
 cd sim/spectre/tb65
 cp ../pdk.local.scs.example pdk.local.scs
 # edit pdk.local.scs: model include + corner, VDD, LMIN, skip_nmos/skip_pmos -> core devices
-spectre tb1_devices.scs    +escchars -format psfascii -raw out/tb1 =log out/tb1.log
-spectre tb2_cell.scs       +escchars -format psfascii -raw out/tb2 =log out/tb2.log
-spectre tb3_column.scs     +escchars -format psfascii -raw out/tb3 =log out/tb3.log
-spectre tb4_comparator.scs +escchars -format psfascii -raw out/tb4 =log out/tb4.log
-spectre tb5_sar6.scs       +escchars -format psfascii -raw out/tb5 =log out/tb5.log
-python3 post65.py out      # -> out/results65.json : the ONLY file that leaves the lab
+./run65.sh                 # all of them; or only some: ./run65.sh tb1 tb2
+# (each one is: spectre X.scs +escchars -format psfascii -raw out/X =log out/X.log)
+# -> out/results65.json : the ONLY file that leaves the lab
+
+# back on the workstation: re-price every workload with the 65 nm column + ADC energies
+$PY sim/system/reprice65.py path/to/results65.json     # -> sim/system/out/reprice65.json / .md
 """)
+p("`reprice65.py` is exact for energy: the workload files store every event count (conversions per ADC code, column "
+  "reads), and energy is linear in the per-event energies. Only the column read and the ADC change (65 nm); the "
+  "wordline driver, sample-and-hold, shift-add, logic die, TSV and DRAM keep their 130 nm / published prices, so the "
+  "result is labelled mixed. Time per token is unchanged at the same 15 ns ADC clock.")
 note("The kit has not been run in Spectre yet; expect a syntax fix or two. The README in tb65 has a troubleshooting "
-     "table (wrong subckt names, model section, OTA bias, comparator common mode, SAR polarity). pdk.local.scs is "
+     "table (wrong subckt names, model section, OTA bias, comparator common mode, SAR input range). pdk.local.scs is "
      "git-ignored everywhere (`**/pdk.local.scs`).")
 
 # ===================================================================================================== 16 docs

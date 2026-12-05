@@ -12,13 +12,20 @@ to re-size in the lab (W/L are parameters at the top of each file).
   tb3_column.scs      one 128-cell column, 32-row OU: OTA clamp holds the bitline at V_read, the cell currents
                       discharge an integration capacitor; transfer vs number of active rows (linearity), energy
   tb4_comparator.scs  StrongARM latch: decision vs a slow differential ramp -> offset; Monte Carlo (mismatch)
-  tb5_sar6.scs        6-bit charge-redistribution SAR: binary cap DAC (ideal caps unless mapped), transistor
-                      switches and comparator, Verilog-A SAR register (sar6_logic.va); code vs input, energy
+  tb3r_p00..11.scs    the tb3 column with random weights and inputs: energy per column read (= the 130 nm E_col)
+  tb5_sar_b1..6.scs   6-bit SAR ADC at each weight-aware width b (sar65.py): StrongARM + SR latch, binary DAC,
+                      transistor-level SAR logic (sar65_cells.scs, no standard cells needed); code check and energy
+                      per conversion split by supply. The same circuit is checked locally in ngspice/SKY130
+                      against the 130 nm standard-cell ADC (validate_sar65.py).
+  run65.sh            runs everything above, then post65.py
 Run:  python sim/spectre/make_tb65.py          then on the lab machine see tb65/README.md
 """
 from __future__ import annotations
 
+import random
 from pathlib import Path
+
+import sar65
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "tb65"
@@ -112,44 +119,64 @@ def tb2() -> str:
     return "\n".join(lines) + "\n"
 
 
-def tb3(rows: int = 128, k: int = 32) -> str:
+def tb3(rows: int = 128, k: int = 32, pattern: tuple | None = None) -> str:
     """32-row OU of a 128-row column. Active rows 0..NACT-1 (level LEV) pulse their wordlines for T_INT; rows k..127
     are LRS with wordlines off (leakage). Clamp: OTA(+ = VREAD, - = bitline) drives the NMOS clamp between the
-    integration node (precharged to VDD) and the bitline."""
-    lines = ["// tb3: one 128-cell column, 32-row OU read. Output: drop of the integration node after T_INT, vs the",
-             "// number of active rows NACT (all at level 3 = 220 kOhm): linearity of the clamp + integrator; energy",
-             "// from the VDD and VREF supply currents. Bitline wire: RSEG/CSEG per cell (set from your metal stack).",
-             'include "common.scs"',
+    integration node (precharged to VDD) and the bitline. After the hold the precharge turns on again, so the energy
+    window [TPRE, end] includes restoring the integration node, as the 130 nm column energy does (tb_column.py).
+    pattern = (levels[rows], inputs[k]): one random-data read (tb3r_pNN.scs) instead of the NACT sweep."""
+    if pattern is None:
+        head = ["// tb3: one 128-cell column, 32-row OU read. Output: drop of the integration node after T_INT, vs the",
+                "// number of active rows NACT (all at level 3 = 220 kOhm): linearity of the clamp + integrator; energy",
+                "// from the VDD and VREF supply currents. Bitline wire: RSEG/CSEG per cell (set from your metal stack)."]
+    else:
+        head = ["// tb3r: the tb3 column with RANDOM weights (2-bit levels, every row) and random input bits on the 32",
+                "// OU rows: energy per column read for random data (the 130 nm E_col is the same measurement).",
+                "// Generated with Python random.Random(0); one file per pattern."]
+    lines = head + ['include "common.scs"',
              "parameters WACC=0.4u NACT=32 CINT=575f RSEG=2 CSEG=0.3f TPRE=3n TINT=10n TEDGE=0.2n WCL=4u CCOMP=30f",
-             "parameters IB=4u",
+             "parameters IB=4u THOLD=3n",
              "VSUP (vdd 0) vsource dc=VDD", "VREF (vref 0) vsource dc=VREAD",
              "IBIAS (vdd vbn) isource dc=IB", "MBD (vbn vbn 0 0) skip_nmos w=2u l=0.5u",
              "XO (bl0 vref gcl vdd vbn) ota5          // bitline on the inverting input: negative feedback",
              "CC (gcl 0) capacitor c=CCOMP",
              "MCL (int gcl bl0 0) skip_nmos w=WCL l=LMIN",
              "CI (int 0) capacitor c=CINT",
-             "VPRE (pre 0) vsource type=pulse val0=0 val1=VDD delay=TPRE rise=0.1n fall=0.1n width=1u period=2u",
+             "// precharge (active low): on until TPRE, off for the read + hold, on again to restore the node",
+             "VPRE (pre 0) vsource type=pulse val0=0 val1=VDD delay=TPRE rise=0.1n fall=0.1n "
+             "width=TINT+2*TEDGE+0.2n+THOLD period=2u",
              "MPRE (int pre vdd vdd) skip_pmos w=2u l=LMIN"]
     for i in range(rows):
         a, b = f"bl{i}", f"bl{i + 1}"
+        tf = "TF3" if pattern is None else f"TF{pattern[0][i]}"
         lines.append(f"RW{i} ({a} {b}) resistor r=RSEG")
         lines.append(f"CW{i} ({b} 0) capacitor c=CSEG")
         if i < k:
-            lines.append(f"VWL{i} (wl{i} 0) vsource type=pulse val0=0 val1=(({i} < NACT) ? VDD : 0) "
+            on = f"(({i} < NACT) ? VDD : 0)" if pattern is None else ("VDD" if pattern[1][i] else "0")
+            lines.append(f"VWL{i} (wl{i} 0) vsource type=pulse val0=0 val1={on} "
                          f"delay=TPRE+0.2n rise=TEDGE fall=TEDGE width=TINT period=2u")
-            lines.append(f"XC{i} ({b} wl{i} 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC")
+            lines.append(f"XC{i} ({b} wl{i} 0) cell1t1r tf={tf} wacc=WACC tempc=TEMPC")
         else:
-            lines.append(f"XC{i} ({b} 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC")
-    lines += ["save int bl0 gcl VSUP:p VREF:p",
-              "sweepN sweep param=NACT values=[0 1 2 4 8 12 16 20 24 28 32] {",
-              "    tr tran stop=TPRE+TINT+3n maxstep=50p", "}"]
+            lines.append(f"XC{i} ({b} 0 0) cell1t1r tf={tf} wacc=WACC tempc=TEMPC")
+    lines.append("save int bl0 gcl vdd VSUP:p VREF:p")
+    stop = "2*TPRE+TINT+2*TEDGE+0.2n+THOLD"
+    if pattern is None:
+        lines += ["sweepN sweep param=NACT values=[0 1 2 4 8 12 16 20 24 28 32] {",
+                  f"    tr tran stop={stop} maxstep=50p", "}"]
+    else:
+        lines.append(f"tr tran stop={stop} maxstep=50p")
     return "\n".join(lines) + "\n"
+
+
+def tb3_patterns(n: int = 12, rows: int = 128, k: int = 32) -> list:
+    rng = random.Random(0)
+    return [([rng.randrange(4) for _ in range(rows)], [rng.randrange(2) for _ in range(k)]) for _ in range(n)]
 
 
 TB4 = """// tb4: StrongARM comparator. inp - inn ramps from -VRAMP to +VRAMP over TRAMP while the comparator is clocked;
 // the offset is the differential input at the first high decision (post65.py). Then Monte Carlo of the mismatch.
 include "common.scs"
-parameters VCM=0.5 VRAMP=20m TRAMP=2u TCLK=20n
+parameters VCM=VDD-0.22 VRAMP=20m TRAMP=2u TCLK=20n   // VCM = the SAR inputs' mid-range (V_top - V_RP/2)
 VSUP (vdd 0) vsource dc=VDD
 VP (inp 0) vsource type=pwl wave=[0 VCM-VRAMP/2 TRAMP VCM+VRAMP/2]
 VN (inn 0) vsource type=pwl wave=[0 VCM+VRAMP/2 TRAMP VCM-VRAMP/2]
@@ -164,87 +191,11 @@ mc1 montecarlo numruns=50 seed=12345 variations=mismatch savefamilyplots=yes {
 }
 """
 
-SARVA = """// 6-bit SAR register (behavioral). Conversion = 8 clock cycles: cycle 0 samples (sample high), cycles 1..6 try bits
-// 5..0 (MSB first): at each rising clock edge the previous trial bit keeps or clears from the comparator decision
-// (cmp high = DAC above the input = clear), the next trial bit is set; done marks the end. Outputs swing 0..vdd.
-`include "constants.vams"
-`include "disciplines.vams"
-module sar6_logic(clk, cmp, b5, b4, b3, b2, b1, b0, sample, done);
-    input clk, cmp;
-    output b5, b4, b3, b2, b1, b0, sample, done;
-    electrical clk, cmp, b5, b4, b3, b2, b1, b0, sample, done;
-    parameter real vdd = 1.2;
-    parameter real tr = 50p;
-    integer cyc, i;
-    integer b[0:5];
-    real vb[0:5];
-    real vs, vd;
-    analog begin
-        @(initial_step) begin
-            cyc = 0; vs = vdd; vd = 0;
-            for (i = 0; i < 6; i = i + 1) b[i] = 0;
-        end
-        @(cross(V(clk) - vdd/2, +1)) begin
-            // cycle c = 2..7 decides the bit tried in cycle c-1 (bit 7-c): comparator high = DAC above input = clear
-            if (cyc >= 2 && cyc <= 7 && V(cmp) > vdd/2) b[7 - cyc] = 0;
-            if (cyc == 0) begin vs = vdd; vd = 0; for (i = 0; i < 6; i = i + 1) b[i] = 0; end
-            if (cyc == 1) vs = 0;
-            if (cyc >= 1 && cyc <= 6) b[6 - cyc] = 1;       // trial of bit 5, 4, ..., 0
-            if (cyc == 7) vd = vdd;
-            cyc = (cyc == 7) ? 0 : cyc + 1;
-        end
-        for (i = 0; i < 6; i = i + 1) vb[i] = b[i] * vdd;
-        V(b5) <+ transition(vb[5], 0, tr);
-        V(b4) <+ transition(vb[4], 0, tr);
-        V(b3) <+ transition(vb[3], 0, tr);
-        V(b2) <+ transition(vb[2], 0, tr);
-        V(b1) <+ transition(vb[1], 0, tr);
-        V(b0) <+ transition(vb[0], 0, tr);
-        V(sample) <+ transition(vs, 0, tr);
-        V(done) <+ transition(vd, 0, tr);
-    end
-endmodule
-"""
-
-
-def tb5() -> str:
-    caps = [32, 16, 8, 4, 2, 1]
-    lines = ["// tb5: 6-bit charge-redistribution SAR. Sample: top plate at VCM, bottom plates at VIN. Then bottom plates",
-             "// go to 0 (top = VCM - VIN) and each trial bit lifts its bottom plate to VREFA (top += VREFA*Ci/Ctot); the",
-             "// comparator (StrongARM, evaluates in the second half of each cycle) tells the register to keep or clear.",
-             "// Final code ~ 64 * VIN / VREFA. Swept over VIN: code transfer -> DNL/INL; energy from VDD and VREFA.",
-             'include "common.scs"', 'ahdl_include "sar6_logic.va"',
-             "parameters VIN=0.25 VREFA=0.5 VCM=0.5 CU=10f TCLK=20n",
-             "VSUP (vdd 0) vsource dc=VDD", "VRA (vrefa 0) vsource dc=VREFA", "VCMS (vcm 0) vsource dc=VCM",
-             "VI (vin 0) vsource dc=VIN",
-             "VCK (clk 0) vsource type=pulse val0=0 val1=VDD delay=1n rise=50p fall=50p width=TCLK/2-0.1n period=TCLK",
-             "// comparator evaluates in the 2nd half of each cycle and stays latched 0.3 ns past the register edge",
-             "VCKC (clkc 0) vsource type=pulse val0=0 val1=VDD delay=1n+TCLK/2 rise=50p fall=50p width=TCLK/2+0.3n period=TCLK",
-             "XL (clk cmp b5 b4 b3 b2 b1 b0 smp done) sar6_logic vdd=VDD",
-             "// top plate reset to VCM while sampling",
-             "MTS (top smp vcm 0) skip_nmos w=1u l=LMIN",
-             "XCMP (top vcm clkc cmp cmpn vdd) strongarm"]
-    for i, (c, b) in enumerate(zip(caps, ["b5", "b4", "b3", "b2", "b1", "b0"])):
-        # bottom plate: VIN while sampling (NMOS switch), else the inverter output (= VREFA when bit = 1)
-        lines += [f"C{i} (top bot{i}) capacitor c={c}*CU",
-                  f"MSW{i} (bot{i} smp vin 0) skip_nmos w=1u l=LMIN",
-                  f"MGT{i} (drv{i} smpn bot{i} 0) skip_nmos w=1u l=LMIN",
-                  f"XNB{i} ({b} nb{i} vdd) inv", f"XDR{i} (nb{i} drv{i} vrefa) inv"]
-    lines += ["CDUM (top botd) capacitor c=CU", "MSWD (botd smp vin 0) skip_nmos w=1u l=LMIN",
-              "MGTD (botd smpn 0 0) skip_nmos w=1u l=LMIN",
-              "XSN (smp smpn vdd) inv",
-              "save top cmp b5 b4 b3 b2 b1 b0 smp done VSUP:p VRA:p VI:p",
-              "// one conversion = 8 cycles; run two conversions, read the code at the second 'done'",
-              "sweepV sweep param=VIN start=0.004 stop=0.496 step=0.0039 {",
-              "    tr tran stop=16*TCLK+2n maxstep=0.1n", "}"]
-    return "\n".join(lines) + "\n"
-
-
 README = """# SkipStack 65 nm Spectre kit (lab machine)
 
 PDK-agnostic testbenches: they instantiate `skip_nmos` / `skip_pmos` and include `pdk.local.scs`, which you create
 on the lab machine from `../pdk.local.scs.example`. **Do not copy pdk.local.scs or any PDK file off the lab machine,
-and do not commit it** (it is git-ignored). Bring back only the numbers that `post65.py` prints (results65.json).
+and do not commit it** (it is git-ignored). Bring back only `out/results65.json` (circuit-level numbers). `out/devices65_LAB_ONLY.json` (device Ion/Vth/Ron and cell currents) stays on the lab machine.
 
 ## 0. Setup (5 min)
 ```
@@ -254,17 +205,14 @@ cp ../pdk.local.scs.example pdk.local.scs        # then edit: model include + co
 `skip_nmos` and `skip_pmos` take `w` and `l` in metres (e.g. `w=0.4u l=60n`), terminals (d g s b).
 Use the core (1.0 / 1.2 V) devices. Keep `VDD` = the core supply.
 
-## 1. Run, in this order
+## 1. Run
 ```
-spectre tb1_devices.scs    +escchars -format psfascii -raw out/tb1 =log out/tb1.log
-spectre tb2_cell.scs       +escchars -format psfascii -raw out/tb2 =log out/tb2.log
-spectre tb3_column.scs     +escchars -format psfascii -raw out/tb3 =log out/tb3.log
-spectre tb4_comparator.scs +escchars -format psfascii -raw out/tb4 =log out/tb4.log
-spectre tb5_sar6.scs       +escchars -format psfascii -raw out/tb5 =log out/tb5.log
-python3 post65.py out      # -> out/results65.json (numbers only)
+./run65.sh            # all testbenches in order, logs in out/*.log, then post65.py -> out/results65.json
+./run65.sh tb1 tb2    # or only some of them (tb1 tb2 tb3 tb3r tb4 tb5), e.g. to debug one
 ```
-tb4 includes a 50-run Monte Carlo (needs the PDK's mismatch statistics: `variations=mismatch`; if your kit names
-the statistical section differently, adjust the `include ... section=` line in pdk.local.scs).
+Each one is a plain `spectre <file>.scs +escchars +lqtimeout 10800 -format psfascii -raw out/<name> =log out/<name>.log`.
+Order: tb1 (devices: proves the mapping) -> tb2 (cell currents) -> tb3 / tb3r (column) -> tb4 (comparator, with a
+50-run Monte Carlo) -> tb5 (ADC, six files, one per bit width). tb5 needs only transistors and capacitors.
 
 ## 2. What to look at if something fails
 | Symptom | Likely fix |
@@ -273,10 +221,39 @@ the statistical section differently, adjust the `include ... section=` line in p
 | tb1 Id tiny / zero | wrong model section/corner, or w/l units (metres) |
 | tb2 currents far from 61 / 344 / 627 / 909 nA (levels 0-3 at 0.2 V, SKY130 values) | access device too weak: raise WACC |
 | tb3 int node does not drop linearly | clamp OTA bias (IB), clamp width WCL, CINT |
-| tb4 offset huge / no decisions | VCM inside the input pair's range (VCM ~ 0.5-0.6 V at 1.2 V), clock levels |
-| tb5 codes stuck | comparator polarity (cmp high must mean top > VCM), CU, timing |
+| tb4 offset huge / no decisions | VCM inside the input pair's range, clock levels; MC needs the mismatch section |
+| tb5 codes all 0 or all max | V_top / V_RP (the input range is V_top - V_RP .. V_top); comparator sizes |
+| tb5 codes off by a constant | comparator kickback offset: fine (post65 reports it; the 130 nm design trims V_top) |
+| tb5 convergence | add `options1 options method=gear2only` after the includes |
 
+What post65.py reports for tb5, per bit width b = 1..6: codes at every code centre, the constant offset, wrong codes
+after that offset, monotonicity, energy per conversion by supply (vcmp comparator, vlog logic, vrp / vtop DAC).
 First-pass sizes are scaled from the SKY130 designs; re-size freely (the W/L parameters sit at the top of each file).
+"""
+
+RUN = """#!/bin/bash
+# SkipStack 65 nm kit: run the testbenches (all, or those named: tb1 tb2 tb3 tb3r tb4 tb5), then post65.py.
+cd "$(dirname "$0")" || exit 1
+[ -f pdk.local.scs ] || { echo "pdk.local.scs missing: cp ../pdk.local.scs.example pdk.local.scs and edit it"; exit 1; }
+mkdir -p out
+want=" ${*:-tb1 tb2 tb3 tb3r tb4 tb5} "
+fail=0
+sim() {   # sim <netlist> <name>
+    echo "== $1"
+    if spectre "$1" +escchars +lqtimeout 10800 -format psfascii -raw "out/$2" =log "out/$2.log" > /dev/null 2>&1; then
+        echo "   ok"
+    else
+        echo "   FAILED: see out/$2.log"; grep -m5 -iE "error|fatal" "out/$2.log" | sed 's/^/   /'; fail=1
+    fi
+}
+[[ $want == *" tb1 "* ]] && sim tb1_devices.scs tb1
+[[ $want == *" tb2 "* ]] && sim tb2_cell.scs tb2
+[[ $want == *" tb3 "* ]] && sim tb3_column.scs tb3
+if [[ $want == *" tb3r "* ]]; then for f in tb3r_p*.scs; do sim "$f" "${f%.scs}"; done; fi
+[[ $want == *" tb4 "* ]] && sim tb4_comparator.scs tb4
+if [[ $want == *" tb5 "* ]]; then for b in 1 2 3 4 5 6; do sim "tb5_sar_b$b.scs" "tb5_b$b"; done; fi
+python3 post65.py out
+[ $fail = 0 ] || echo "some testbenches failed (see above); results65.json has what ran"
 """
 
 
@@ -284,9 +261,16 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "out").mkdir(exist_ok=True)
     files = {"common.scs": COMMON, "tb1_devices.scs": TB1, "tb2_cell.scs": tb2(), "tb3_column.scs": tb3(),
-             "tb4_comparator.scs": TB4, "sar6_logic.va": SARVA, "tb5_sar6.scs": tb5(), "README.md": README}
+             "tb4_comparator.scs": TB4, "sar65_cells.scs": sar65.cells_file(), "README.md": README, "run65.sh": RUN}
+    for j, pat in enumerate(tb3_patterns()):
+        files[f"tb3r_p{j:02d}.scs"] = tb3(pattern=pat)
+    for b in range(1, sar65.N_BITS + 1):
+        files[f"tb5_sar_b{b}.scs"] = sar65.spectre_tb(b)
     for n, t in files.items():
         (OUT / n).write_text(t)
+    (OUT / "run65.sh").chmod(0o755)
+    for old in ("tb5_sar6.scs", "sar6_logic.va"):          # replaced by tb5_sar_b*.scs + sar65_cells.scs
+        (OUT / old).unlink(missing_ok=True)
     print("wrote", ", ".join(files))
 
 

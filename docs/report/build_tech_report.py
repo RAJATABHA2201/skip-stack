@@ -57,6 +57,7 @@ L = roll["levers_batch32"]
 B1 = roll["best_batch_sweep"]
 dense = J(SKY / "compare_dense.json")
 papers = J(SKY / "compare_papers.json")
+fp = J(REPO / "sim/system/out/footprint.json")          # silicon and stack footprint (sim/system/footprint.py)
 wab24 = J(SKY / "weight_aware_bits_smollm2-135m_wanda_2-4_k32.json")
 wabd = J(SKY / "weight_aware_bits_smollm2-135m_dense_k32.json")
 bp_s = J(SKY / "act_bitplanes_smollm2-135m_k32.json")
@@ -470,7 +471,9 @@ for r in papers["rows"]:
     s = next(v for k, v in r["skipstack"].items() if "weight-aware" in k)
     pap_rows.append([p["work"].split(" (")[0].split(",")[0], f"{p['model_paper'].split(',')[0]} {p['io'].split(' ')[0]}",
                      f"{p['tpot_ms']:.2f} ms, {p['J_gen_decode'] * 1e3:.0f} mJ", f"{s['tpot_ms']:.2f} ms, {s['J_per_token'] * 1e3:.0f} mJ",
-                     f"{p['tpot_ms'] / s['tpot_ms']:.0f}&times; faster, {p['J_gen_decode'] / s['J_per_token']:.1f}&times; less", f"{s['cell_array_mm2']:,.0f} mm&sup2; vs ~224"])
+                     f"{p['tpot_ms'] / s['tpot_ms']:.0f}&times; faster, {p['J_gen_decode'] / s['J_per_token']:.1f}&times; less",
+                     (lambda m: f"{m['footprint_mm2']['8']:,.0f} / {m['footprint_mm2']['16']:,.0f} mm&sup2; vs "
+                      + (f"&ge; {m['primal_min_mm2']:,.0f}" if p["work"].startswith("PRIMAL") else "224 + LPDDR3"))(fp["models"][p["model"]])])
 S(f"""<section><h2>11. System numbers (roll-up) and comparisons</h2>
 <h3>11.1 How the roll-up works</h3>
 <p>Per 128 &times; 128 array and token: passes = 8 input bits &times; 128/k row groups. Per pass: wordline energy k &middot; p<sub>1</sub> &middot; E<sub>WL</sub>
@@ -485,10 +488,24 @@ replicas/t<sub>GEMV</sub>). Not included yet: the logic die, static power, TSV e
 <p>Raptor wins on every measure at 70B. The two energy columns are both partial: Raptor's leaves out its N4P logic and static power, ours leaves out the
 logic die and static power. 70B needs {dense['hardware']['cells'] / 1e9:.0f} G cells ({dense['hardware']['cell_array_m2_130nm']:.2f} m&sup2; of 130 nm array). {ev("ROLL-UP")}{ev("PUBLISHED")}</p>
 <h3>11.4 Against the closest analog-ReRAM LLM accelerators (batch 1, per generated token)</h3>
-{table(["Paper", "Model, in/out", "Theirs", "SkipStack dense + WA", "Ratio", "Array area"], pap_rows, "small")}
+{table(["Paper", "Model, in/out", "Theirs", "SkipStack dense + WA", "Ratio", "Footprint, 8 / 16 dies vs theirs"], pap_rows, "small")}
 <p>PRIMAL is simulated at 7 nm; Dong ISSCC'26 is measured silicon at 55 nm (with 4-bit weights streamed from LPDDR3 and speculative decoding). Their
-energies are converted to decode-only per generated token {ev("DERIVED")}. SkipStack is fast because every weight has its own cell and ADC, using
-about 2,000&times; their silicon area; per area it loses badly. {ev("ROLL-UP")}</p></section>""")
+energies are converted to decode-only per generated token {ev("DERIVED")}. SkipStack is fast because every weight has its own cell and ADC.</p>
+<p><b>Area.</b> SkipStack is a stack, so its footprint is its ReRAM-die silicon divided by the dies per stack. For Llama-3-8B the silicon is
+{fp['models']['llama-3.1-8b']['silicon_mm2'] / 1e6:.2f} million mm&sup2; at 130 nm: {fp['models']['llama-3.1-8b']['cell_array_mm2']:,.0f} mm&sup2; of cells
+and {fp['models']['llama-3.1-8b']['periphery_mm2']:,.0f} mm&sup2; of column circuits (the periphery is
+{fp['periphery']['periphery_per_array_um2'] / fp['periphery']['cell_array_per_array_um2']:.2f}&times; the cells; the 18-bit shift-add accumulator
+alone, {fp['periphery']['per_column_blocks']['shift_add_18bit']['total_um2']:,.0f} &micro;m&sup2; per column, is larger than the column's 128 cells).
+That is a footprint of {fp['models']['llama-3.1-8b']['footprint_mm2']['8']:,.0f} mm&sup2; with 8 ReRAM dies per stack, the design point, or
+{fp['models']['llama-3.1-8b']['footprint_mm2']['16']:,.0f} mm&sup2; with 16, and at least {fp['models']['llama-3.1-8b']['min_stacks']['8']} reticle-sized
+8-high stacks. {ev("SIMULATED")} cell count exact; periphery summed from the validated netlists (capacitors at drawn size, standard cells at
+library area, analog transistors at gate area only, so a lower bound). PRIMAL's 227.5 mm&sup2; is <i>one</i> 2D chiplet of 67 M RRAM cells, and its
+weights stay in place, so the 8B needs at least {fp['models']['llama-3.1-8b']['primal_min_chiplets']} chiplets,
+{fp['models']['llama-3.1-8b']['primal_min_mm2']:,.0f} mm&sup2; side by side {ev("DERIVED")} (one cell per weight; the paper doesn't state the count).
+SkipStack's footprint is therefore {fp['models']['llama-3.1-8b']['footprint_mm2']['16'] / fp['models']['llama-3.1-8b']['primal_min_mm2']:.0f} to
+{fp['models']['llama-3.1-8b']['footprint_mm2']['8'] / fp['models']['llama-3.1-8b']['primal_min_mm2']:.0f}&times; that lower bound, at 130 nm against
+7 nm. Dong ISSCC'26 is also stacked (4 ReRAM dies on each 55.98 mm&sup2; logic die), but its stacked ReRAM holds only the draft model; the 7B/8B
+weights are in external LPDDR3, which its 224 mm&sup2; leaves out. {ev("PUBLISHED")}</p></section>""")
 
 S(f"""<section><h2>12. What did not work (and what we learned)</h2>
 {table(["Attempt", "Result", "Lesson"], [

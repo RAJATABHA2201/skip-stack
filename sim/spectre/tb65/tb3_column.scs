@@ -3,7 +3,7 @@
 // from the VDD and VREF supply currents. Bitline wire: RSEG/CSEG per cell (set from your metal stack).
 include "common.scs"
 parameters WACC=0.4u NACT=32 CINT=575f RSEG=2 CSEG=0.3f TPRE=3n TINT=10n TEDGE=0.2n WCL=4u CCOMP=30f
-parameters IB=4u
+parameters IB=4u THOLD=3n
 VSUP (vdd 0) vsource dc=VDD
 VREF (vref 0) vsource dc=VREAD
 IBIAS (vdd vbn) isource dc=IB
@@ -12,7 +12,8 @@ XO (bl0 vref gcl vdd vbn) ota5          // bitline on the inverting input: negat
 CC (gcl 0) capacitor c=CCOMP
 MCL (int gcl bl0 0) skip_nmos w=WCL l=LMIN
 CI (int 0) capacitor c=CINT
-VPRE (pre 0) vsource type=pulse val0=0 val1=VDD delay=TPRE rise=0.1n fall=0.1n width=1u period=2u
+// precharge (active low): on until TPRE, off for the read + hold, on again to restore the node
+VPRE (pre 0) vsource type=pulse val0=0 val1=VDD delay=TPRE rise=0.1n fall=0.1n width=TINT+2*TEDGE+0.2n+THOLD period=2u
 MPRE (int pre vdd vdd) skip_pmos w=2u l=LMIN
 RW0 (bl0 bl1) resistor r=RSEG
 CW0 (bl1 0) capacitor c=CSEG
@@ -430,7 +431,7 @@ XC126 (bl127 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
 RW127 (bl127 bl128) resistor r=RSEG
 CW127 (bl128 0) capacitor c=CSEG
 XC127 (bl128 0 0) cell1t1r tf=TF3 wacc=WACC tempc=TEMPC
-save int bl0 gcl VSUP:p VREF:p
+save int bl0 gcl vdd VSUP:p VREF:p
 sweepN sweep param=NACT values=[0 1 2 4 8 12 16 20 24 28 32] {
-    tr tran stop=TPRE+TINT+3n maxstep=50p
+    tr tran stop=2*TPRE+TINT+2*TEDGE+0.2n+THOLD maxstep=50p
 }
