@@ -1,0 +1,161 @@
+{
+ "evidence": "SkipStack: cell count EXACT (mapping), cell pitch from the SkyWater 1T1R layout, periphery summed from the validated 130 nm netlists (MIM drawn area, standard-cell library area, analog transistors at gate area = LOWER bound); footprint = silicon / ReRAM dies per stack. PRIMAL: 227.5 mm2 per chiplet PUBLISHED, chiplet count DERIVED lower bound. Dong: PUBLISHED.",
+ "periphery": {
+  "per_column_blocks": {
+   "column_sense": {
+    "mim_um2": 280.864081,
+    "stdcell_um2": 0.0,
+    "transistor_gate_um2": 29.9,
+    "n": 10,
+    "cells": {},
+    "total_um2": 310.764081
+   },
+   "sample_hold": {
+    "mim_um2": 47.389456,
+    "stdcell_um2": 0.0,
+    "transistor_gate_um2": 0.504,
+    "n": 4,
+    "cells": {},
+    "total_um2": 47.893456
+   },
+   "adc_6bit": {
+    "mim_um2": 255.4882560000002,
+    "stdcell_um2": 502.9824,
+    "transistor_gate_um2": 17.676000000000002,
+    "n": 132,
+    "cells": {
+     "sky130_fd_sc_hd__buf_2": 1,
+     "sky130_fd_sc_hd__inv_1": 9,
+     "sky130_fd_sc_hd__nor2_1": 2,
+     "sky130_fd_sc_hd__dfstp_1": 1,
+     "sky130_fd_sc_hd__dfrtp_1": 13,
+     "sky130_fd_sc_hd__mux2_1": 6,
+     "sky130_fd_sc_hd__or2_1": 6
+    },
+    "total_um2": 776.1466560000002
+   },
+   "shift_add_18bit": {
+    "mim_um2": 0.0,
+    "stdcell_um2": 1020.9791999999999,
+    "transistor_gate_um2": 0.0,
+    "n": 55,
+    "cells": {
+     "sky130_fd_sc_hd__buf_4": 1,
+     "sky130_fd_sc_hd__mux2_1": 18,
+     "sky130_fd_sc_hd__fa_1": 18,
+     "sky130_fd_sc_hd__dfrtp_1": 18
+    },
+    "total_um2": 1020.9791999999999
+   }
+  },
+  "sample_control_inv_per_8_columns": {
+   "mim_um2": 0.0,
+   "stdcell_um2": 6.256,
+   "transistor_gate_um2": 0.0,
+   "n": 1,
+   "cells": {
+    "sky130_fd_sc_hd__inv_4": 1
+   },
+   "total_um2": 6.256
+  },
+  "per_column_um2": 2156.5653930000003,
+  "wordline_driver_per_row": {
+   "mim_um2": 0.0,
+   "stdcell_um2": 33.7824,
+   "transistor_gate_um2": 0.0,
+   "n": 4,
+   "cells": {
+    "sky130_fd_sc_hd__inv_1": 1,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__inv_4": 1,
+    "sky130_fd_sc_hd__inv_16": 1
+   },
+   "total_um2": 33.7824
+  },
+  "bias_per_array": {
+   "mim_um2": 0.0,
+   "stdcell_um2": 0.0,
+   "transistor_gate_um2": 2.5,
+   "n": 3,
+   "cells": {},
+   "total_um2": 2.5
+  },
+  "periphery_per_array_um2": 280367.01750400005,
+  "cell_array_per_array_um2": 130455.1424,
+  "lower_bound_note": "analog transistors at drawn gate area W x L (no layout); MIM and standard cells at drawn / library area"
+ },
+ "models": {
+  "llama-3.2-1b": {
+   "model": "Llama-3.2-1B",
+   "arrays": 603392,
+   "cells": 9885974528,
+   "cell_array_mm2": 78715.58928302079,
+   "periphery_mm2": 169171.21542577358,
+   "silicon_mm2": 247886.80470879437,
+   "footprint_mm2": {
+    "8": 30985.850588599296,
+    "16": 15492.925294299648
+   },
+   "min_stacks": {
+    "8": 37,
+    "16": 19
+   },
+   "layer_weights": 973078528,
+   "primal_min_chiplets": 15,
+   "primal_min_mm2": 3412.5
+  },
+  "llama-3.1-8b": {
+   "model": "Llama-3-8B",
+   "arrays": 3664384,
+   "cells": 60037267456,
+   "cell_array_mm2": 478037.7365282816,
+   "periphery_mm2": 1027372.4130693777,
+   "silicon_mm2": 1505410.1495976592,
+   "footprint_mm2": {
+    "8": 188176.2686997074,
+    "16": 94088.1343498537
+   },
+   "min_stacks": {
+    "8": 220,
+    "16": 110
+   },
+   "layer_weights": 6979321856,
+   "primal_min_chiplets": 104,
+   "primal_min_mm2": 23660.0
+  },
+  "llama-2-7b": {
+   "model": "Llama-2-7B",
+   "arrays": 3226112,
+   "cells": 52856619008,
+   "cell_array_mm2": 420862.9003583488,
+   "periphery_mm2": 904495.3995738645,
+   "silicon_mm2": 1325358.2999322133,
+   "footprint_mm2": {
+    "8": 165669.78749152666,
+    "16": 82834.89374576333
+   },
+   "min_stacks": {
+    "8": 194,
+    "16": 97
+   },
+   "layer_weights": 6476005376,
+   "primal_min_chiplets": 97,
+   "primal_min_mm2": 22067.5
+  }
+ },
+ "dies_per_stack": [
+  8,
+  16
+ ],
+ "reticle_mm2": 858,
+ "primal": {
+  "chiplet_mm2": 227.5,
+  "cells_per_chiplet": 67108864,
+  "stacked": false
+ },
+ "dong": {
+  "footprint_mm2": 223.92,
+  "stacked": true,
+  "note": "target-model weights in external LPDDR3 (area not given)"
+ }
+}

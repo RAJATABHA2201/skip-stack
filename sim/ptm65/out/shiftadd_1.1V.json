@@ -1,0 +1,16 @@
+{
+ "evidence": "SIMULATED (ngspice 41, SKY130 tt 27 C, fallback node 130 nm)",
+ "VDD": 1.1,
+ "bits": 18,
+ "code_bits": 6,
+ "T_clk_ns": 10.0,
+ "cycles_checked": 40,
+ "cycles_wrong": 0,
+ "energy_per_accumulate_pJ": 0.29164499425851564,
+ "cells": {
+  "mux2_1": 18,
+  "fa_1": 18,
+  "dfrtp_1": 18,
+  "buf_4": 1
+ }
+}

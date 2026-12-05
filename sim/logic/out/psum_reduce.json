@@ -1,0 +1,40 @@
+{
+ "evidence": "SIMULATED: Yosys + OpenROAD (ORFS, sky130hd, tt 25 C 1.8 V), routed + extracted; Icarus gate-level simulation with real tile partial sums (zero-delay: no glitch power); OpenSTA power from the VCD",
+ "design": {
+  "lanes": 16,
+  "w_in": 22,
+  "w_acc": 32,
+  "tiles_per_output": 64,
+  "clk_ns": 5.0
+ },
+ "stimulus": {
+  "beats": 1024,
+  "outputs": 256,
+  "scale": 17228,
+  "shift": 24,
+  "psum_abs_mean": 820.3809204101562,
+  "psum_abs_max": 5218
+ },
+ "rtl_check": {
+  "outputs": 256,
+  "errors": 0,
+  "beats": 1024
+ },
+ "gate_check": {
+  "outputs": 256,
+  "errors": 0,
+  "beats": 1024
+ },
+ "power_W": {
+  "internal": 0.008572842,
+  "switching": 0.005107958,
+  "leakage": 2.636149e-08,
+  "total": 0.01368083
+ },
+ "timing_slack_ns": 3.184,
+ "meets_timing": true,
+ "cell_area_um2": 59682.0,
+ "energy_per_partial_sum_pJ": 4.275259375,
+ "energy_per_output_pJ": 273.6166,
+ "leakage_W": 2.636149e-08
+}

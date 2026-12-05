@@ -1,5 +1,5 @@
 // Copy this file to pdk.local.scs ON THE LAB MACHINE and fill in your 65 nm PDK details.
-// pdk.local.scs is git-ignored: the PDK is licensed and must not leave the lab.
+// pdk.local.scs is never tracked (scripts/sync_tracked.sh refuses it): the PDK is licensed and must not leave the lab.
 // Every SkipStack testbench includes this file, so nothing else needs to know the PDK.
 
 simulator lang=spectre

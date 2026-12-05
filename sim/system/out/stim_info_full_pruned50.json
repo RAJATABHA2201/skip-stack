@@ -1,0 +1,27 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M",
+ "layers": 30,
+ "segments": 4202496,
+ "commands": 816,
+ "vec_chunks": 16794,
+ "gold_words": 614016,
+ "reals": 90,
+ "nkvh": 3,
+ "nqh": 9,
+ "nch": 2,
+ "att_div": 8.0,
+ "arrays_max": 75360,
+ "omax": 32768,
+ "lm_head_chunks": 2,
+ "next_tokens": [
+  21733,
+  198,
+  198
+ ],
+ "tokens": 3,
+ "float_vs_hf": 6.338240616265978e-05,
+ "pruning": {
+  "masks": "/home/rajatabha/SkipStack/SkipStack/runs/smollm2-135m_wanda_unstructured_s50",
+  "pruned_fraction": 0.5
+ }
+}

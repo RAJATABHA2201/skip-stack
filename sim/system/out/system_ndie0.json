@@ -1,0 +1,591 @@
+{
+ "evidence": "SIMULATED: Icarus Verilog; logic die = synthesizable RTL (sim/logic/rtl), crossbar and DRAM dies = bit-true behavioral models, TSV links with credit flow control; real SmolLM2-135M weights and WikiText-2 tokens; golden = sim/system/ref_model.py",
+ "config": {
+  "NT": 12,
+  "T_OU": 24,
+  "NDIE": 0,
+  "NL": 2,
+  "CLK_NS": 5.0
+ },
+ "stimulus": {
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "layers": 2,
+  "segments": 221184,
+  "commands": 108,
+  "vec_chunks": 2232,
+  "gold_words": 62208,
+  "reals": 12,
+  "nkvh": 3,
+  "nqh": 9,
+  "nch": 2,
+  "att_div": 8.0,
+  "tokens": 6,
+  "float_vs_hf": 0.00031546628283507516
+ },
+ "result": {
+  "gemv_outputs": 62208,
+  "errors": 0,
+  "attn_mismatch": 0,
+  "bound_errors": 0,
+  "overflow": 0
+ },
+ "prog": {
+  "segments": 221184,
+  "written": 1632147,
+  "alloc": 4000,
+  "xbar_alloc": 4000,
+  "cycles": 1853337
+ },
+ "stats": {
+  "prog_cycles": 1853337,
+  "gemv_cycles": 119762,
+  "gemvs": 84,
+  "kv_store_cycles": 156,
+  "attn_cycles": 504,
+  "load_cycles": 1884,
+  "planes": 11104,
+  "groups": 2016,
+  "array_passes": 544240,
+  "conv_skipped": 9255959,
+  "conv_code0": 0,
+  "conv_code1": 5067161,
+  "conv_code2": 5309351,
+  "conv_code3": 2074830,
+  "conv_code4": 10400765,
+  "conv_code5": 34682929,
+  "conv_code6": 2871725,
+  "conv_code7": 0,
+  "conv_over6": 0,
+  "bound_errors": 0,
+  "lane_overflow": 0,
+  "psums_sent": 359424,
+  "arrays_alloc": 4000,
+  "prog_packets": 1632147,
+  "dn_beats": 1643335,
+  "dn_bits": 198125571,
+  "dn_toggles": 34583919,
+  "dn_plane": 11104,
+  "dn_prog": 1632147,
+  "dn_read": 84,
+  "up_beats": 62208,
+  "up_toggles": 4271423,
+  "up_bits": 8750592,
+  "kd_beats": 372,
+  "kd_bits": 105576,
+  "kd_toggles": 48452,
+  "ku_beats": 216,
+  "ku_bits": 56808,
+  "ku_toggles": 28821,
+  "kv_wr_packets": 144,
+  "kv_bytes_read_attn": 16128,
+  "attn_bytes": 6912,
+  "attn_mismatch": 0
+ },
+ "gemvs": [
+  {
+   "proj": 0,
+   "in": 576,
+   "out": 576,
+   "cycles": 1341
+  },
+  {
+   "proj": 1,
+   "in": 576,
+   "out": 192,
+   "cycles": 957
+  },
+  {
+   "proj": 2,
+   "in": 576,
+   "out": 192,
+   "cycles": 957
+  },
+  {
+   "proj": 3,
+   "in": 576,
+   "out": 576,
+   "cycles": 1341
+  },
+  {
+   "proj": 4,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2275
+  },
+  {
+   "proj": 5,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2275
+  },
+  {
+   "proj": 6,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1214
+  },
+  {
+   "proj": 7,
+   "in": 576,
+   "out": 576,
+   "cycles": 1166
+  },
+  {
+   "proj": 8,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 9,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 10,
+   "in": 576,
+   "out": 576,
+   "cycles": 1340
+  },
+  {
+   "proj": 11,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2250
+  },
+  {
+   "proj": 12,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2250
+  },
+  {
+   "proj": 13,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1163
+  },
+  {
+   "proj": 0,
+   "in": 576,
+   "out": 576,
+   "cycles": 1315
+  },
+  {
+   "proj": 1,
+   "in": 576,
+   "out": 192,
+   "cycles": 931
+  },
+  {
+   "proj": 2,
+   "in": 576,
+   "out": 192,
+   "cycles": 931
+  },
+  {
+   "proj": 3,
+   "in": 576,
+   "out": 576,
+   "cycles": 1339
+  },
+  {
+   "proj": 4,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2250
+  },
+  {
+   "proj": 5,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2250
+  },
+  {
+   "proj": 6,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1173
+  },
+  {
+   "proj": 7,
+   "in": 576,
+   "out": 576,
+   "cycles": 1166
+  },
+  {
+   "proj": 8,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 9,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 10,
+   "in": 576,
+   "out": 576,
+   "cycles": 1264
+  },
+  {
+   "proj": 11,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2225
+  },
+  {
+   "proj": 12,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2225
+  },
+  {
+   "proj": 13,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1246
+  },
+  {
+   "proj": 0,
+   "in": 576,
+   "out": 576,
+   "cycles": 1216
+  },
+  {
+   "proj": 1,
+   "in": 576,
+   "out": 192,
+   "cycles": 832
+  },
+  {
+   "proj": 2,
+   "in": 576,
+   "out": 192,
+   "cycles": 832
+  },
+  {
+   "proj": 3,
+   "in": 576,
+   "out": 576,
+   "cycles": 1316
+  },
+  {
+   "proj": 4,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2200
+  },
+  {
+   "proj": 5,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2200
+  },
+  {
+   "proj": 6,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1223
+  },
+  {
+   "proj": 7,
+   "in": 576,
+   "out": 576,
+   "cycles": 1116
+  },
+  {
+   "proj": 8,
+   "in": 576,
+   "out": 192,
+   "cycles": 732
+  },
+  {
+   "proj": 9,
+   "in": 576,
+   "out": 192,
+   "cycles": 732
+  },
+  {
+   "proj": 10,
+   "in": 576,
+   "out": 576,
+   "cycles": 1265
+  },
+  {
+   "proj": 11,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2298
+  },
+  {
+   "proj": 12,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2298
+  },
+  {
+   "proj": 13,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1295
+  },
+  {
+   "proj": 0,
+   "in": 576,
+   "out": 576,
+   "cycles": 1366
+  },
+  {
+   "proj": 1,
+   "in": 576,
+   "out": 192,
+   "cycles": 982
+  },
+  {
+   "proj": 2,
+   "in": 576,
+   "out": 192,
+   "cycles": 982
+  },
+  {
+   "proj": 3,
+   "in": 576,
+   "out": 576,
+   "cycles": 1291
+  },
+  {
+   "proj": 4,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2275
+  },
+  {
+   "proj": 5,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2275
+  },
+  {
+   "proj": 6,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1238
+  },
+  {
+   "proj": 7,
+   "in": 576,
+   "out": 576,
+   "cycles": 1166
+  },
+  {
+   "proj": 8,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 9,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 10,
+   "in": 576,
+   "out": 576,
+   "cycles": 1265
+  },
+  {
+   "proj": 11,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2251
+  },
+  {
+   "proj": 12,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2251
+  },
+  {
+   "proj": 13,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1298
+  },
+  {
+   "proj": 0,
+   "in": 576,
+   "out": 576,
+   "cycles": 1266
+  },
+  {
+   "proj": 1,
+   "in": 576,
+   "out": 192,
+   "cycles": 882
+  },
+  {
+   "proj": 2,
+   "in": 576,
+   "out": 192,
+   "cycles": 882
+  },
+  {
+   "proj": 3,
+   "in": 576,
+   "out": 576,
+   "cycles": 1266
+  },
+  {
+   "proj": 4,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2225
+  },
+  {
+   "proj": 5,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2225
+  },
+  {
+   "proj": 6,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1299
+  },
+  {
+   "proj": 7,
+   "in": 576,
+   "out": 576,
+   "cycles": 1216
+  },
+  {
+   "proj": 8,
+   "in": 576,
+   "out": 192,
+   "cycles": 832
+  },
+  {
+   "proj": 9,
+   "in": 576,
+   "out": 192,
+   "cycles": 832
+  },
+  {
+   "proj": 10,
+   "in": 576,
+   "out": 576,
+   "cycles": 1290
+  },
+  {
+   "proj": 11,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2325
+  },
+  {
+   "proj": 12,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2325
+  },
+  {
+   "proj": 13,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1270
+  },
+  {
+   "proj": 0,
+   "in": 576,
+   "out": 576,
+   "cycles": 1265
+  },
+  {
+   "proj": 1,
+   "in": 576,
+   "out": 192,
+   "cycles": 881
+  },
+  {
+   "proj": 2,
+   "in": 576,
+   "out": 192,
+   "cycles": 881
+  },
+  {
+   "proj": 3,
+   "in": 576,
+   "out": 576,
+   "cycles": 1266
+  },
+  {
+   "proj": 4,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2200
+  },
+  {
+   "proj": 5,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2200
+  },
+  {
+   "proj": 6,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1222
+  },
+  {
+   "proj": 7,
+   "in": 576,
+   "out": 576,
+   "cycles": 1166
+  },
+  {
+   "proj": 8,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 9,
+   "in": 576,
+   "out": 192,
+   "cycles": 782
+  },
+  {
+   "proj": 10,
+   "in": 576,
+   "out": 576,
+   "cycles": 1290
+  },
+  {
+   "proj": 11,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2299
+  },
+  {
+   "proj": 12,
+   "in": 576,
+   "out": 1536,
+   "cycles": 2299
+  },
+  {
+   "proj": 13,
+   "in": 1536,
+   "out": 576,
+   "cycles": 1363
+  }
+ ],
+ "wall_s": 575.4408228397369
+}

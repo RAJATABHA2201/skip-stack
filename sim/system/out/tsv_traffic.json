@@ -1,0 +1,74 @@
+{
+ "evidence": "traffic counted with the packet formats of the SIMULATED connected system (validated against its TSV link counters); TSV energy 0.5 pJ/bit (Chatterjee et al., MICRO 2017) and HBM3 stack bandwidth 1024 x 6.4 Gb/s (JEDEC JESD238) PUBLISHED",
+ "validation": {
+  "ndie4": {
+   "down_bits_measured": 198125571,
+   "down_bits_formula": 198125571,
+   "up_bits_measured": 6096384,
+   "up_bits_formula": 6096384,
+   "kv_down_bits_measured": 105576,
+   "kv_down_bits_formula": 105576,
+   "kv_up_bits_measured": 56808,
+   "kv_up_bits_formula": 56808,
+   "match": true
+  },
+  "ndie0": {
+   "down_bits_measured": 198125571,
+   "down_bits_formula": 198125571,
+   "up_bits_measured": 8750592,
+   "up_bits_formula": 8750592,
+   "kv_down_bits_measured": 105576,
+   "kv_down_bits_formula": 105576,
+   "kv_up_bits_measured": 56808,
+   "kv_up_bits_formula": 56808,
+   "match": true
+  }
+ },
+ "llama-3.1-70b": {
+  "without_tsv": {
+   "J_per_token": 0.14954672060482746,
+   "tpot_ms": 0.9225249598028926
+  },
+  "pre_reduce_0": {
+   "bits_down_M": 41.17471560148171,
+   "bits_up_M": 13099.444224,
+   "bits_kv_store_M": 1.4848,
+   "E_tsv_mJ": 6.571051869800741,
+   "t_readout_ms": 1.9988165625000003,
+   "J_per_token": 0.1561177724746282,
+   "tpot_ms": 2.921341522302893
+  },
+  "pre_reduce_4": {
+   "bits_down_M": 41.17471560148171,
+   "bits_up_M": 670.878208,
+   "bits_kv_store_M": 1.4848,
+   "E_tsv_mJ": 0.35676886180074086,
+   "t_readout_ms": 0.102367890625,
+   "J_per_token": 0.1499034894666282,
+   "tpot_ms": 1.0248928504278927
+  },
+  "pre_reduce_8": {
+   "bits_down_M": 41.17471560148171,
+   "bits_up_M": 1328.065024,
+   "bits_kv_store_M": 1.4848,
+   "E_tsv_mJ": 0.6853622698007408,
+   "t_readout_ms": 0.20264664062499999,
+   "J_per_token": 0.1502320828746282,
+   "tpot_ms": 1.1251716004278927
+  },
+  "pre_reduce_16": {
+   "bits_down_M": 41.17471560148171,
+   "bits_up_M": 2642.438656,
+   "bits_kv_store_M": 1.4848,
+   "E_tsv_mJ": 1.342549085800741,
+   "t_readout_ms": 0.403204140625,
+   "J_per_token": 0.1508892696906282,
+   "tpot_ms": 1.3257291004278926
+  }
+ },
+ "design": {
+  "pattern": "wa:llama-2-7b-hf_dense",
+  "act": "llama-2-7b-hf",
+  "kv": "pim_bank"
+ }
+}

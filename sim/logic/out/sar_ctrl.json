@@ -1,0 +1,118 @@
+{
+ "evidence": "SIMULATED: ngspice transistor-level reference (SKY130 cells); OpenROAD/ORFS + Icarus gate-level VCD + OpenSTA on sky130hd and asap7 (7 nm predictive PDK, TT 0.70 V)",
+ "N": 6,
+ "conversions": 48,
+ "clk_ns": 10.0,
+ "rtl_check": {
+  "outputs": 48,
+  "errors": 0,
+  "beats": 384
+ },
+ "reference_sky130_transistor": {
+  "energy_per_conversion_pJ": 2.9825502623830946,
+  "conversions": 48,
+  "codes_wrong": 0,
+  "vdd": 1.8,
+  "clk_ns": 10.0
+ },
+ "sky130hd": {
+  "gate_check": {
+   "outputs": 48,
+   "errors": 0,
+   "beats": 384
+  },
+  "power_W": {
+   "Sequential": {
+    "internal": 6.384395e-05,
+    "switching": 4.639383e-06,
+    "leakage": 1.744345e-10,
+    "total": 6.84835e-05
+   },
+   "Combinational": {
+    "internal": 1.137141e-05,
+    "switching": 5.505382e-06,
+    "leakage": 9.997347e-11,
+    "total": 1.687689e-05
+   },
+   "Clock": {
+    "internal": 2.20978e-05,
+    "switching": 1.554209e-05,
+    "leakage": 2.099215e-11,
+    "total": 3.76399e-05
+   },
+   "Macro": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Pad": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Total": {
+    "internal": 9.731314e-05,
+    "switching": 2.568685e-05,
+    "leakage": 2.954001e-10,
+    "total": 0.0001230003
+   }
+  },
+  "slack_ns": 7.52,
+  "cell_area_um2": 606.0,
+  "vdd": 1.8,
+  "energy_per_conversion_pJ": 9.8451490125,
+  "energy_per_conversion_no_clock_tree_pJ": 6.832388683333336
+ },
+ "asap7": {
+  "gate_check": {
+   "outputs": 48,
+   "errors": 0,
+   "beats": 384
+  },
+  "power_W": {
+   "Sequential": {
+    "internal": 2.119811e-06,
+    "switching": 1.775889e-07,
+    "leakage": 4.068192e-09,
+    "total": 2.301468e-06
+   },
+   "Combinational": {
+    "internal": 3.370241e-07,
+    "switching": 2.649898e-07,
+    "leakage": 3.136617e-09,
+    "total": 6.051505e-07
+   },
+   "Clock": {
+    "internal": 6.40499e-07,
+    "switching": 4.950762e-07,
+    "leakage": 4.433822e-10,
+    "total": 1.136019e-06
+   },
+   "Macro": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Pad": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Total": {
+    "internal": 3.097334e-06,
+    "switching": 9.376549e-07,
+    "leakage": 7.648189e-09,
+    "total": 4.042637e-06
+   }
+  },
+  "slack_ns": 8.002816,
+  "cell_area_um2": 11.0,
+  "vdd": 0.7,
+  "energy_per_conversion_pJ": 0.32357940320833334,
+  "energy_per_conversion_no_clock_tree_pJ": 0.23265054908333332
+ }
+}

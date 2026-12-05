@@ -1,0 +1,78 @@
+{
+ "evidence": "MEASURED activations (dense checkpoint, WikiText-2 test tokens); int8 per-tensor symmetric",
+ "model": "NousResearch/Llama-2-7b-hf",
+ "k": 32,
+ "tokens": 2048,
+ "forward_dtype": "bfloat16",
+ "baseline_passes": 8,
+ "mean_passes": {
+  "dyn": 3.731473428739918,
+  "dyn_zero": 3.706208935744471,
+  "sm_zero": 5.132363820247513
+ },
+ "speedup_vs_8": {
+  "dyn": 2.143925222241639,
+  "dyn_zero": 2.1585399362793964,
+  "sm_zero": 1.558735950954894
+ },
+ "popcount_mean_driven": 10.71399148800047,
+ "time_speedup_slowest_array": 1.5646162928497027,
+ "per_projection": {
+  "q_proj": {
+   "dyn": 4.3973424434661865,
+   "dyn_zero": 4.38584291934967,
+   "sm_zero": 6.262001395225525,
+   "popcount_mean_driven": 13.66101956824496,
+   "array_passes_mean": 17.589369773864746,
+   "array_passes_slowest": 21.274642944335938
+  },
+  "k_proj": {
+   "dyn": 4.3973424434661865,
+   "dyn_zero": 4.38584291934967,
+   "sm_zero": 6.262001395225525,
+   "popcount_mean_driven": 13.66101956824496,
+   "array_passes_mean": 17.589369773864746,
+   "array_passes_slowest": 21.274642944335938
+  },
+  "v_proj": {
+   "dyn": 4.3973424434661865,
+   "dyn_zero": 4.38584291934967,
+   "sm_zero": 6.262001395225525,
+   "popcount_mean_driven": 13.66101956824496,
+   "array_passes_mean": 17.589369773864746,
+   "array_passes_slowest": 21.274642944335938
+  },
+  "o_proj": {
+   "dyn": 3.3974415063858032,
+   "dyn_zero": 3.3538713455200195,
+   "sm_zero": 4.522095561027527,
+   "popcount_mean_driven": 10.115676332599794,
+   "array_passes_mean": 13.589766025543213,
+   "array_passes_slowest": 23.901260375976562
+  },
+  "gate_proj": {
+   "dyn": 4.696488976478577,
+   "dyn_zero": 4.695348501205444,
+   "sm_zero": 7.079579949378967,
+   "popcount_mean_driven": 14.829035478823183,
+   "array_passes_mean": 18.785955905914307,
+   "array_passes_slowest": 20.893585205078125
+  },
+  "up_proj": {
+   "dyn": 4.696488976478577,
+   "dyn_zero": 4.695348501205444,
+   "sm_zero": 7.079579949378967,
+   "popcount_mean_driven": 14.829035478823183,
+   "array_passes_mean": 18.785955905914307,
+   "array_passes_slowest": 20.893585205078125
+  },
+  "down_proj": {
+   "dyn": 2.394317626953125,
+   "dyn_zero": 2.3425462412279705,
+   "sm_zero": 2.6493585276049236,
+   "popcount_mean_driven": 4.584556300287647,
+   "array_passes_mean": 9.5772705078125,
+   "array_passes_slowest": 13.653732299804688
+  }
+ }
+}

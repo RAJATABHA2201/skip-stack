@@ -1,0 +1,358 @@
+{
+ "evidence": "INTERNAL ROLL-UP of SIMULATED SKY130 (130 nm) blocks vs PUBLISHED numbers (DERIVED to per generated decode token)",
+ "designs": {
+  "SkipStack dense + weight-aware bits (llama stats)": {
+   "k": 32,
+   "cols_per_adc": 1,
+   "in_bits": 8,
+   "wbits": 8,
+   "bc": 2,
+   "differential": true,
+   "p1": 0.5,
+   "pattern": "wa:llama-2-7b-hf_dense",
+   "replicate": 1,
+   "cell": "vwl_1.8_lowG_v2",
+   "bitline": "met4:1.0",
+   "adc_n": 6,
+   "adc": "k32",
+   "shmux": "k32",
+   "kv": "pim_bank",
+   "shift_add": "1.2",
+   "act": "",
+   "logic_die": true,
+   "tsv": 8
+  },
+  "SkipStack dense + weight-aware bits + bit-planes (llama-2-7b-hf acts)": {
+   "k": 32,
+   "cols_per_adc": 1,
+   "in_bits": 8,
+   "wbits": 8,
+   "bc": 2,
+   "differential": true,
+   "p1": 0.5,
+   "pattern": "wa:llama-2-7b-hf_dense",
+   "replicate": 1,
+   "cell": "vwl_1.8_lowG_v2",
+   "bitline": "met4:1.0",
+   "adc_n": 6,
+   "adc": "k32",
+   "shmux": "k32",
+   "kv": "pim_bank",
+   "shift_add": "1.2",
+   "act": "llama-2-7b-hf",
+   "logic_die": true,
+   "tsv": 8
+  },
+  "SkipStack 2:4 pruned (accuracy loss not measured on this model)": {
+   "k": 32,
+   "cols_per_adc": 1,
+   "in_bits": 8,
+   "wbits": 8,
+   "bc": 2,
+   "differential": true,
+   "p1": 0.5,
+   "pattern": "2:4",
+   "replicate": 1,
+   "cell": "vwl_1.8_lowG_v2",
+   "bitline": "met4:1.0",
+   "adc_n": 6,
+   "adc": "k32",
+   "shmux": "k32",
+   "kv": "pim_bank",
+   "shift_add": "1.2",
+   "act": "",
+   "logic_die": true,
+   "tsv": 8
+  }
+ },
+ "rows": [
+  {
+   "paper": {
+    "work": "PRIMAL (arXiv 2601.13628)",
+    "evidence": "SIM, 7 nm; macros from 130/22 nm chips",
+    "model": "llama-3.1-8b",
+    "model_paper": "Llama-3-8B (+LoRA r8 on Q)",
+    "io": "1024/1024",
+    "ctx": 1536,
+    "precision": "not stated",
+    "tpot_ms": 5.726,
+    "J_gen_decode": 0.05485508,
+    "area_mm2": "227.5 per compute-tile chiplet (count not stated)",
+    "src": "Table III ITL (L128-152); Table II power 9.58 W (L99-126); J = P x ITL DERIVED"
+   },
+   "skipstack": {
+    "SkipStack dense + weight-aware bits (llama stats)": {
+     "tpot_ms": 0.5120250879660784,
+     "J_per_token": 0.03401731768150923,
+     "J_breakdown": {
+      "wordline": 0.0025591869148815435,
+      "column": 0.005284943337094888,
+      "adc": 0.01983519755186398,
+      "sample_hold": 0.0009434032951606402,
+      "mux": 0.0,
+      "shift_add": 0.0044019366536745775,
+      "kv_dram": 0.00058685128704,
+      "logic_L1_reduce": 0.0002506590727936,
+      "tsv": 0.000155139569
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.034500416000000006
+    },
+    "SkipStack dense + weight-aware bits + bit-planes (llama-2-7b-hf acts)": {
+     "tpot_ms": 0.35577457579812505,
+     "J_per_token": 0.016372970349343527,
+     "J_breakdown": {
+      "wordline": 0.0011856101765217878,
+      "column": 0.002448388027605534,
+      "adc": 0.009189173301121891,
+      "sample_hold": 0.0004370562153168929,
+      "mux": 0.0,
+      "shift_add": 0.0021200481878704794,
+      "kv_dram": 0.00058685128704,
+      "logic_L1_reduce": 0.0002506590727936,
+      "logic_L2_sched": 4.821955763075001e-06,
+      "tsv": 0.00015036212531026674
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.034500416000000006
+    },
+    "SkipStack 2:4 pruned (accuracy loss not measured on this model)": {
+     "tpot_ms": 0.574397056625,
+     "J_per_token": 0.050194284906283235,
+     "J_breakdown": {
+      "wordline": 0.0025591869148815435,
+      "column": 0.005983612960098175,
+      "adc": 0.03462672713222325,
+      "sample_hold": 0.0010681212311020808,
+      "mux": 0.0,
+      "shift_add": 0.004963986739144586,
+      "kv_dram": 0.00058685128704,
+      "logic_L1_reduce": 0.0002506590727936,
+      "tsv": 0.000155139569
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.034500416000000006
+    }
+   }
+  },
+  {
+   "paper": {
+    "work": "PRIMAL (arXiv 2601.13628)",
+    "evidence": "SIM, 7 nm; macros from 130/22 nm chips",
+    "model": "llama-3.1-8b",
+    "model_paper": "Llama-3-8B (+LoRA r8 on Q)",
+    "io": "2048/2048",
+    "ctx": 3072,
+    "precision": "not stated",
+    "tpot_ms": 8.052,
+    "J_gen_decode": 0.07713816,
+    "area_mm2": "227.5 per compute-tile chiplet (count not stated)",
+    "src": "Table III ITL; Table II power; J = P x ITL DERIVED"
+   },
+   "skipstack": {
+    "SkipStack dense + weight-aware bits (llama stats)": {
+     "tpot_ms": 0.5474606079660783,
+     "J_per_token": 0.03460201414486923,
+     "J_breakdown": {
+      "wordline": 0.0025591869148815435,
+      "column": 0.005284943337094888,
+      "adc": 0.01983519755186398,
+      "sample_hold": 0.0009434032951606402,
+      "mux": 0.0,
+      "shift_add": 0.0044019366536745775,
+      "kv_dram": 0.0011715477504000002,
+      "logic_L1_reduce": 0.0002506590727936,
+      "tsv": 0.000155139569
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.069935936
+    },
+    "SkipStack dense + weight-aware bits + bit-planes (llama-2-7b-hf acts)": {
+     "tpot_ms": 0.39121009579812505,
+     "J_per_token": 0.016957666812703526,
+     "J_breakdown": {
+      "wordline": 0.0011856101765217878,
+      "column": 0.002448388027605534,
+      "adc": 0.009189173301121891,
+      "sample_hold": 0.0004370562153168929,
+      "mux": 0.0,
+      "shift_add": 0.0021200481878704794,
+      "kv_dram": 0.0011715477504000002,
+      "logic_L1_reduce": 0.0002506590727936,
+      "logic_L2_sched": 4.821955763075001e-06,
+      "tsv": 0.00015036212531026674
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.069935936
+    },
+    "SkipStack 2:4 pruned (accuracy loss not measured on this model)": {
+     "tpot_ms": 0.609832576625,
+     "J_per_token": 0.050778981369643234,
+     "J_breakdown": {
+      "wordline": 0.0025591869148815435,
+      "column": 0.005983612960098175,
+      "adc": 0.03462672713222325,
+      "sample_hold": 0.0010681212311020808,
+      "mux": 0.0,
+      "shift_add": 0.004963986739144586,
+      "kv_dram": 0.0011715477504000002,
+      "logic_L1_reduce": 0.0002506590727936,
+      "tsv": 0.000155139569
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.069935936
+    }
+   }
+  },
+  {
+   "paper": {
+    "work": "Dong et al., ISSCC'26 31.1",
+    "evidence": "SILICON 55 nm chip + modelled LPDDR3",
+    "model": "llama-2-7b",
+    "model_paper": "LLaMA2-7B, speculative decoding (LLaMA-160M draft)",
+    "io": "454/512 (MT-Bench means)",
+    "ctx": 710,
+    "precision": "W4A8",
+    "tpot_ms": 56.11672278338945,
+    "J_gen_decode": 0.2328399609375,
+    "area_mm2": "223.9 (4 x 55.98 logic dies)",
+    "src": "Fig 31.1.6: 17.82 tok/s, 123.41 mJ per (prefill + decode) token; per generated token DERIVED"
+   },
+   "skipstack": {
+    "SkipStack dense + weight-aware bits (llama stats)": {
+     "tpot_ms": 0.5085184569660783,
+     "J_per_token": 0.030371810191429687,
+     "J_breakdown": {
+      "wordline": 0.0022531000070795874,
+      "column": 0.00465284727777489,
+      "adc": 0.017462844735824355,
+      "sample_hold": 0.000830569255666787,
+      "mux": 0.0,
+      "shift_add": 0.0038754510066792668,
+      "kv_dram": 0.00093197287424,
+      "logic_L1_reduce": 0.00022067944916480002,
+      "tsv": 0.000144345585
+     },
+     "cells": 52856619008,
+     "cell_array_mm2": 420862.9003583488,
+     "t_attn_ms": 0.03432816
+    },
+    "SkipStack dense + weight-aware bits + bit-planes (llama-2-7b-hf acts)": {
+     "tpot_ms": 0.352267944798125,
+     "J_per_token": 0.014837595730408042,
+     "J_breakdown": {
+      "wordline": 0.0010438074224205372,
+      "column": 0.002155553019692954,
+      "adc": 0.008090118900428815,
+      "sample_hold": 0.00038478289963835997,
+      "mux": 0.0,
+      "shift_add": 0.0018664836707799203,
+      "kv_dram": 0.00093197287424,
+      "logic_L1_reduce": 0.00022067944916480002,
+      "logic_L2_sched": 4.222095237525001e-06,
+      "tsv": 0.00013997539880512922
+     },
+     "cells": 52856619008,
+     "cell_array_mm2": 420862.9003583488,
+     "t_attn_ms": 0.03432816
+    },
+    "SkipStack 2:4 pruned (accuracy loss not measured on this model)": {
+     "tpot_ms": 0.5708904256250001,
+     "J_per_token": 0.04461396060128033,
+     "J_breakdown": {
+      "wordline": 0.0022531000070795874,
+      "column": 0.005267953788120525,
+      "adc": 0.03048526025711034,
+      "sample_hold": 0.0009403705291566595,
+      "mux": 0.0,
+      "shift_add": 0.004370278111408417,
+      "kv_dram": 0.00093197287424,
+      "logic_L1_reduce": 0.00022067944916480002,
+      "tsv": 0.000144345585
+     },
+     "cells": 52856619008,
+     "cell_array_mm2": 420862.9003583488,
+     "t_attn_ms": 0.03432816
+    }
+   }
+  },
+  {
+   "paper": {
+    "work": "Dong et al., ISSCC'26 31.1",
+    "evidence": "SILICON 55 nm chip + modelled LPDDR3",
+    "model": "llama-3.1-8b",
+    "model_paper": "LLaMA3-8B, speculative decoding (LLaMA-296M draft)",
+    "io": "454/512 (MT-Bench means)",
+    "ctx": 710,
+    "precision": "W4A8",
+    "tpot_ms": 71.02272727272727,
+    "J_gen_decode": 0.28600769531250003,
+    "area_mm2": "223.9 (4 x 55.98 logic dies)",
+    "src": "Fig 31.1.6: 14.08 tok/s, 151.59 mJ per (prefill + decode) token; per generated token DERIVED"
+   },
+   "skipstack": {
+    "SkipStack dense + weight-aware bits (llama stats)": {
+     "tpot_ms": 0.49455340796607833,
+     "J_per_token": 0.03370698112854923,
+     "J_breakdown": {
+      "wordline": 0.0025591869148815435,
+      "column": 0.005284943337094888,
+      "adc": 0.01983519755186398,
+      "sample_hold": 0.0009434032951606402,
+      "mux": 0.0,
+      "shift_add": 0.0044019366536745775,
+      "kv_dram": 0.00027651473408,
+      "logic_L1_reduce": 0.0002506590727936,
+      "tsv": 0.000155139569
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.017028736
+    },
+    "SkipStack dense + weight-aware bits + bit-planes (llama-2-7b-hf acts)": {
+     "tpot_ms": 0.33830289579812506,
+     "J_per_token": 0.01606263379638353,
+     "J_breakdown": {
+      "wordline": 0.0011856101765217878,
+      "column": 0.002448388027605534,
+      "adc": 0.009189173301121891,
+      "sample_hold": 0.0004370562153168929,
+      "mux": 0.0,
+      "shift_add": 0.0021200481878704794,
+      "kv_dram": 0.00027651473408,
+      "logic_L1_reduce": 0.0002506590727936,
+      "logic_L2_sched": 4.821955763075001e-06,
+      "tsv": 0.00015036212531026674
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.017028736
+    },
+    "SkipStack 2:4 pruned (accuracy loss not measured on this model)": {
+     "tpot_ms": 0.556925376625,
+     "J_per_token": 0.049883948353323236,
+     "J_breakdown": {
+      "wordline": 0.0025591869148815435,
+      "column": 0.005983612960098175,
+      "adc": 0.03462672713222325,
+      "sample_hold": 0.0010681212311020808,
+      "mux": 0.0,
+      "shift_add": 0.004963986739144586,
+      "kv_dram": 0.00027651473408,
+      "logic_L1_reduce": 0.0002506590727936,
+      "tsv": 0.000155139569
+     },
+     "cells": 60037267456,
+     "cell_array_mm2": 478037.7365282816,
+     "t_attn_ms": 0.017028736
+    }
+   }
+  }
+ ]
+}

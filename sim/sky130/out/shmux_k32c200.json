@@ -1,0 +1,17 @@
+{
+ "evidence": "SIMULATED (ngspice 41, SKY130 tt 27 C, fallback node 130 nm)",
+ "C_int_fF": 574.5,
+ "C_sh_fF": 200.0,
+ "T_sample_ns": 2.0,
+ "sample_gain": 0.7305306405913667,
+ "sample_gain_ideal": 0.7417688831504197,
+ "sample_offset_lsb": 1.979611871379437,
+ "sample_inl_max_lsb": 2.4539564260327316,
+ "through_mux_gain": 0.6531022410612204,
+ "through_mux_gain_ideal": 0.6900175657213206,
+ "through_mux_inl_max_lsb": 2.654010284430003,
+ "mux_settle_to_0.1lsb_ns_max": 0.8150000000000507,
+ "energy_per_column_sample_pJ": 0.1043111547601466,
+ "energy_per_mux_select_pJ": 0.057813099888568066,
+ "note": "ADC input node modelled as 15 fF (comparator input ~2 fF + 8 TG junctions + wire); the column signal reaches the ADC scaled by the sample gain, so the ADC reference range is set to match."
+}

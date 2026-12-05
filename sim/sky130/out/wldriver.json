@@ -1,0 +1,25 @@
+{
+ "evidence": "SIMULATED (ngspice 41, SKY130 tt, fallback node 130 nm)",
+ "columns": 128,
+ "cell_area_um2": 7.96235,
+ "designs": {
+  "vwl_1.8": {
+   "V_WL": 1.8,
+   "energy_per_pulse_pJ": 1.3640524418641755,
+   "energy_per_cell_fJ": 10.656659702063871,
+   "far_end_rise_10_90_ns": 0.3750000000000017,
+   "delay_to_99pct_ns": 0.8675000000000043,
+   "idle_leakage_nW": 0.105032857499995,
+   "effective_C_fF": 421.0038400815356
+  },
+  "vwl_3.3": {
+   "V_WL": 3.3,
+   "energy_per_pulse_pJ": 5.888804521100891,
+   "energy_per_cell_fJ": 46.00628532110071,
+   "far_end_rise_10_90_ns": 0.37000000000000266,
+   "delay_to_99pct_ns": 1.177500000000005,
+   "idle_leakage_nW": 0.0624054167249973,
+   "effective_C_fF": null
+  }
+ }
+}

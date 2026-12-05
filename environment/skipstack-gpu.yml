@@ -1,0 +1,19 @@
+# GPU environment: real-model runs (sim/system/ref_model.py, workload_sim.py, skipstack/prune.py on CUDA).
+#   conda env create -f environment/skipstack-gpu.yml
+# Built for CUDA 12.x drivers (torch cu126 wheel). On a CPU-only machine drop the --extra-index-url line.
+name: skipstack-gpu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.14.1
+      - transformers==5.24.1
+      - accelerate==1.16.0
+      - datasets==5.2.0
+      - numpy==2.5.5
+      - scipy==1.18.1
+      - matplotlib==3.11.2
+      - nvidia-ml-py

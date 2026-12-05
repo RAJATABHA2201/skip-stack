@@ -1,0 +1,139 @@
+{
+ "evidence": "MEASURED weight statistics (real checkpoint, unpruned); circuit energy per bit width comes from Block 5",
+ "model": "NousResearch/Llama-2-7b-hf",
+ "run": "dense (no pruning)",
+ "k": 32,
+ "conversions": 1619001344,
+ "mask_only_bits": 7,
+ "hist_bits_0_to_7": [
+  189040813,
+  134861930,
+  82269058,
+  29048017,
+  277385130,
+  837651447,
+  68744949,
+  0
+ ],
+ "skip_fraction": 0.11676383944990722,
+ "mean_bits_incl_skips": 3.7657853519360636,
+ "max_bits": 6,
+ "pass_max_bits_hist_0_to_7": [
+  6067,
+  17306,
+  618116,
+  2518568,
+  22668,
+  2544336,
+  6921387,
+  0
+ ],
+ "mean_pass_max_bits": 4.992700764552299,
+ "per_projection": {
+  "down_proj": {
+   "hist_bits_0_to_7": [
+    46776939,
+    29858287,
+    13676826,
+    5396106,
+    65172081,
+    184643619,
+    15186286,
+    0
+   ],
+   "skip_fraction": 0.12968013175698215,
+   "mean_bits_incl_skips": 3.7382491577503294,
+   "max_bits": 6
+  },
+  "gate_proj": {
+   "hist_bits_0_to_7": [
+    37015553,
+    31281973,
+    20584321,
+    5646632,
+    60098018,
+    190502370,
+    15581277,
+    0
+   ],
+   "skip_fraction": 0.1026185529176579,
+   "mean_bits_incl_skips": 3.8140931656194286,
+   "max_bits": 6
+  },
+  "up_proj": {
+   "hist_bits_0_to_7": [
+    36872281,
+    31372281,
+    20591280,
+    5589939,
+    60347569,
+    190438882,
+    15497912,
+    0
+   ],
+   "skip_fraction": 0.10222135865411093,
+   "mean_bits_incl_skips": 3.814411207687023,
+   "max_bits": 6
+  },
+  "k_proj": {
+   "hist_bits_0_to_7": [
+    18163395,
+    10253849,
+    6687348,
+    3530577,
+    22975078,
+    67056126,
+    5551355,
+    0
+   ],
+   "skip_fraction": 0.13532783836126328,
+   "mean_bits_incl_skips": 3.685871869325638,
+   "max_bits": 6
+  },
+  "o_proj": {
+   "hist_bits_0_to_7": [
+    16828373,
+    10412871,
+    6544165,
+    2935148,
+    23250741,
+    68562053,
+    5684377,
+    0
+   ],
+   "skip_fraction": 0.12538114935159683,
+   "mean_bits_incl_skips": 3.7418763041496277,
+   "max_bits": 6
+  },
+  "q_proj": {
+   "hist_bits_0_to_7": [
+    19245582,
+    10066230,
+    6816590,
+    3820198,
+    22648449,
+    66161639,
+    5459040,
+    0
+   ],
+   "skip_fraction": 0.14339075982570648,
+   "mean_bits_incl_skips": 3.64569004625082,
+   "max_bits": 6
+  },
+  "v_proj": {
+   "hist_bits_0_to_7": [
+    14138690,
+    11616439,
+    7368528,
+    2129417,
+    22893194,
+    70286758,
+    5784702,
+    0
+   ],
+   "skip_fraction": 0.10534144937992096,
+   "mean_bits_incl_skips": 3.8031974732875824,
+   "max_bits": 6
+  }
+ }
+}

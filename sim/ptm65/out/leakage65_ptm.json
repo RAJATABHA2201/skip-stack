@@ -1,0 +1,7 @@
+{
+ "evidence": "SIMULATED: ngspice + PTM 65 nm bulk (Predictive Technology Model, BSIM4; a predictive model, not a foundry PDK: no corners, no mismatch statistics), 27 C; SkyWater ReRAM model; 130 nm circuits ported by one sizing rule (x 65/150, VDD 1.1 V)",
+ "sar_b6_static_uW": 3.34402453,
+ "sar_b6_static_pJ_per_conversion": 0.4012829436,
+ "shiftadd_static_uW": 4.422418,
+ "shiftadd_static_pJ_per_accumulate": 0.04422418
+}

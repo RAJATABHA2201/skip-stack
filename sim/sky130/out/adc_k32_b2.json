@@ -1,0 +1,38 @@
+{
+ "evidence": "SIMULATED (ngspice 41, SKY130 tt 27 C, fallback node 130 nm; no device noise, no mismatch)",
+ "VDD": 1.8,
+ "VRP": 0.2659,
+ "V_top": 1.712,
+ "LSB_mV": 4.1546875000000005,
+ "C_unit_fF": 9.5,
+ "T_clk_ns": 15.0,
+ "V_logic": 1.2,
+ "pmos_x": 2.0,
+ "input": "hold",
+ "C_sh_fF": 100.0,
+ "C_hold_fF": 103.0,
+ "comparator": {},
+ "designs": {
+  "N6_b2": {
+   "N_dac": 6,
+   "bits_converted": 2,
+   "conversions_checked": 4,
+   "energy_pJ": 0.721874767474174,
+   "energy_by_supply_pJ": {
+    "logic": 0.5086275478855153,
+    "comparator": 0.21191011349999345,
+    "dac_reference": 0.002018843557526679,
+    "dac_reset": -0.0006817374688614334
+   },
+   "conversion_time_ns": 60.0,
+   "dac_units": 64,
+   "codes_wrong": 3,
+   "max_code_error": 3,
+   "input_kick_mV": {
+    "mean": 14.472375,
+    "min": 14.417,
+    "max": 14.528
+   }
+  }
+ }
+}

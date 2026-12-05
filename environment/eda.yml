@@ -1,0 +1,9 @@
+# Digital simulation: Icarus Verilog for the logic-die and connected-system testbenches (sim/logic, sim/system).
+#   conda env create -f environment/eda.yml
+# Synthesis and place-and-route run in the OpenROAD-flow-scripts container:
+#   podman pull docker.io/openroad/orfs:26Q4-229-g64939f371
+name: eda
+channels:
+  - conda-forge
+dependencies:
+  - iverilog=13

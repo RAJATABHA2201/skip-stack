@@ -1,0 +1,1054 @@
+% =====================================================================================================
+%  SkipStack -- group presentation (Beamer, Madrid theme, 16:9)
+%
+%  Compile with pdfLaTeX (TeXstudio: Options > Configure > Build > Default Compiler = PdfLaTeX, then F5).
+%  Compile twice so the outline and the "n / N" page numbers are right.
+%  Needs: beamer, tikz, pgfplots, booktabs, colortbl, lmodern (all in TeX Live / MiKTeX).
+%  Picture files: figures/logic_die_layout.png, figures/iiith_logo.png, figures/iiith_emblem_white.png.
+%  All other figures are TikZ / pgfplots and can be edited here.
+%
+%  The "Dataflow of One Token" slide is a click-through animation (10 steps): press the arrow key or click.
+%  Speaker notes: \note{...} after each frame. To show them on a second screen uncomment the pgfpages lines.
+% =====================================================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs,array,colortbl}
+\usepackage{graphicx}
+%\usepackage{pgfpages}
+%\setbeameroption{show notes on second screen=right}
+
+% ------------------------------------------------------------------------------------- colour scheme
+% Madrid layout, one heading colour: the earlier navy (RGB 0,45,98) with 10% less saturation.
+\definecolor{headblue}{HTML}{0A3262}   % frame-title bar, title box, footline (white text)
+\definecolor{navy}{HTML}{0E488C}       % same hue, a little brighter: bold subheadings, bullets, numbers
+\definecolor{hilite}{HTML}{FCE38A}     % yellow: every highlighted table cell or row
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{palette primary}{bg=headblue,fg=white}
+\setbeamercolor{palette secondary}{bg=headblue!85!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=headblue!70!black,fg=white}
+\setbeamercolor{palette quaternary}{bg=headblue!55!black,fg=white}
+\setbeamercolor{title}{bg=headblue,fg=white}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{frametitle}{bg=headblue,fg=white}
+\setbeamercolor{item projected}{bg=navy,fg=white}
+\setbeamercolor{alerted text}{fg=navy}
+\setbeamercolor{example text}{fg=navy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamertemplate{sections/subsections in toc}[circle]
+% subheadings (block titles): bold coloured text, no background box
+\setbeamercolor{block title}{fg=navy}
+\setbeamercolor{block title alerted}{fg=navy}
+\setbeamercolor{block title example}{fg=navy}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\newcommand{\subhead}[1]{{\usebeamerfont{block title}\color{navy}#1}}
+\setbeamertemplate{block begin}{\par\vskip0.6\medskipamount\subhead{\insertblocktitle}\par\vskip2pt
+  \usebeamerfont{block body}}
+\setbeamertemplate{block end}{\par\vskip0.4\medskipamount}
+\setbeamertemplate{block alerted begin}{\par\vskip0.6\medskipamount\subhead{\insertblocktitle}\par\vskip2pt
+  \usebeamerfont{block body}}
+\setbeamertemplate{block alerted end}{\par\vskip0.4\medskipamount}
+\setbeamertemplate{block example begin}{\par\vskip0.6\medskipamount\subhead{\insertblocktitle}\par\vskip2pt
+  \usebeamerfont{block body}}
+\setbeamertemplate{block example end}{\par\vskip0.4\medskipamount}
+
+% diagram colours, solid: one family per die type (edge, front face, top, side, highlighted)
+\definecolor{reram}{HTML}{4E7D63}  \definecolor{reramT}{HTML}{A9D1B6}  \definecolor{reramTop}{HTML}{C4E0CE}
+\definecolor{reramSide}{HTML}{8EC19F}  \definecolor{reramM}{HTML}{6FAE85}
+\definecolor{dram}{HTML}{9A6E3E}   \definecolor{dramT}{HTML}{EBC79F}   \definecolor{dramTop}{HTML}{F3DCC1}
+\definecolor{dramSide}{HTML}{DDAF7E}   \definecolor{dramM}{HTML}{D49A5E}
+\definecolor{logic}{HTML}{65588F}  \definecolor{logicT}{HTML}{C3B9E2}  \definecolor{logicTop}{HTML}{D7D0EB}
+\definecolor{logicSide}{HTML}{A99CD5}  \definecolor{logicM}{HTML}{9284C9}
+\definecolor{host}{HTML}{77736D}   \definecolor{hostT}{HTML}{D6D3CE}
+\definecolor{blueT}{HTML}{B9CCE6}
+\definecolor{ink}{HTML}{222326}    \definecolor{muted}{HTML}{55514C}   \definecolor{gridc}{HTML}{DAD7D3}
+\definecolor{rulec}{HTML}{C9C3BB}
+\definecolor{wl}{HTML}{D06A5F}     \definecolor{wlD}{HTML}{A4554C}     \definecolor{wloff}{HTML}{EFCFCA}
+\definecolor{band}{HTML}{F7E8BA}   \definecolor{bandE}{HTML}{D3B868}   \definecolor{bandT}{HTML}{7A6424}
+\definecolor{lv0}{HTML}{FFFFFF}    \definecolor{lv1}{HTML}{C8E3D1}     \definecolor{lv2}{HTML}{8DC29F}
+\definecolor{lv3}{HTML}{4F8F67}
+\definecolor{greyA}{HTML}{CFCAC2}  \definecolor{greyB}{HTML}{EFEDEA}
+% chart colours (muted; checked for colour-blind separation): other paper, SkipStack 130 nm, SkipStack 65 nm
+\definecolor{cbase}{HTML}{B8B8B8}  \definecolor{c130}{HTML}{55966D}    \definecolor{c65}{HTML}{4A70B3}
+\definecolor{yesc}{HTML}{E1F0E5}   \definecolor{noc}{HTML}{F6ECD0}   % cream: "no" cells in the related-work table
+\definecolor{footbrown}{HTML}{5C3A1E}   % footnote (evidence line) text
+
+% ------------------------------------------------------------------------------------- helpers
+\newlength{\Fslead}
+\newlength{\qwidth}
+\newcommand{\Fs}[1]{\setlength{\Fslead}{#1pt}\setlength{\Fslead}{1.2\Fslead}\fontsize{#1}{\Fslead}\selectfont}
+\newcommand{\x}{\ensuremath{\times}}
+% footnote: 6 pt; the negative 1.5fill cancels beamer's bottom glue of a centred frame, so the note sits at the
+% bottom and the slide content stays centred above it
+\newcommand{\evid}[1]{\par\vfill{\raggedright\Fs{6}\color{footbrown}#1\par}\vskip0pt plus -1.5fill}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\tikzset{
+  onslide/.code args={<#1>#2}{\only<#1>{\pgfkeysalso{#2}}},
+  arr/.style={-{Latex[length=1.6mm,width=1.3mm]},line width=0.7pt},
+  darr/.style={{Latex[length=1.6mm,width=1.3mm]}-{Latex[length=1.6mm,width=1.3mm]},line width=0.7pt},
+}
+% \slab{x0}{ytop}{w}{h}{dx}{dy}{colour prefix}{edge} -- one die in 3D, y axis pointing down
+\newcommand{\slab}[8]{%
+  \filldraw[fill=#7Top,draw=#8,line width=0.4pt] (#1,#2) -- ++(#5,-#6) -- ++(#3,0) -- ++(-#5,#6) -- cycle;
+  \filldraw[fill=#7Side,draw=#8,line width=0.4pt] (#1+#3,#2) -- ++(#5,-#6) -- ++(0,#4) -- ++(-#5,#6) -- cycle;
+  \filldraw[fill=#7T,draw=#8,line width=0.45pt] (#1,#2) rectangle ++(#3,#4);}
+\pgfplotsset{ss/.style={
+  set layers, axis on top=false, axis lines*=left, ymin=0, ymajorgrids, grid style={draw=black,line width=0.25pt},
+  axis line style={draw=black}, y axis line style={draw=none}, tick style={draw=none},
+  tick label style={font=\scriptsize}, nodes near coords,
+  every node near coord/.append style={font=\tiny,fill=white,inner sep=0.6pt,outer sep=1.6pt},
+  legend style={draw=none,font=\scriptsize,at={(0,1.03)},anchor=south west,legend columns=-1,
+    /tikz/every even column/.append style={column sep=2mm}},
+  legend image code/.code={\fill[##1] (0cm,-0.09cm) rectangle (0.22cm,0.09cm);}}}
+
+% ------------------------------------------------------------------------------------- title page
+\title[Sparsity Support in CIM Arrays (SkipStack)]{Hardware-Aware Sparsity Support in Compute-in-Memory Arrays\\
+  for Pruned/Sparse LLMs}
+\subtitle{SkipStack: sparsity skipping in a 3D ReRAM-crossbar and DRAM stack for batch-1 LLM decode}
+\author[R. Chakraborty, L. Singh]{Rajatabha Chakraborty \,(2025702009) \and Lokendra Singh \,(2025702008)}
+\institute[IIIT Hyderabad]{\textbf{Course: Advanced Memory Circuits and Systems}\\
+  \textbf{Instructor: Prof.\ Priyesh Shukla}\\[1.5mm]
+  International Institute of Information Technology, Hyderabad}
+\date[4 December 2026]{4 December 2026\\[1mm]{\footnotesize Code and results: \href{https://github.com/RAJATABHA2201/skip-stack/tree/course-project}{github.com/RAJATABHA2201/skip-stack/tree/course-project}}}
+\titlegraphic{\includegraphics[height=1.1cm]{figures/iiith_logo.png}}
+% Madrid's frame title bar, with the IIITH emblem at its right end
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
+  \@tempdima=\textwidth\advance\@tempdima by\beamer@leftmargin\advance\@tempdima by\beamer@rightmargin
+  \begin{beamercolorbox}[sep=0.3cm,left,wd=\the\@tempdima]{frametitle}
+    \usebeamerfont{frametitle}\vbox{}\vskip-1ex
+    \strut\insertframetitle\strut\hskip0pt plus1filll
+    \smash{\raisebox{-0.17cm}{\includegraphics[height=0.62cm]{figures/iiith_emblem_white.png}}}\par
+    \vskip-1ex
+  \end{beamercolorbox}}
+\makeatother
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\note{Introduce the group and the problem statement: how a compute-in-memory array can turn the zeros of a pruned or
+sparse LLM into work it does not do. Our answer is SkipStack: weights in analog ReRAM crossbars, the KV cache in DRAM,
+both in one 3D stack with a logic die that skips only work that is provably zero.}
+\end{frame}
+
+\begin{frame}{Outline}
+\tableofcontents
+\note{Walk through the order: the problem, the state of the art, our architecture layer by layer, how a token flows
+through it, how we built and checked it, the results against the two closest papers, and what is new.}
+\end{frame}
+
+% =====================================================================================================
+\section{Introduction}
+% =====================================================================================================
+\begin{frame}{Problem Statement}
+\centering
+{\Fs{11}\color{black}Pruned and sparse LLMs are full of zeros, but a compute-in-memory (CIM) array\\[1mm]
+cannot skip them: it still stores, drives and ADC-converts every one.\par}
+\vspace{7mm}
+\raggedright
+\begin{columns}[T]
+\column{0.46\textwidth}
+\begin{exampleblock}{Workload}
+Llama-family LLMs (135M--8B), dense and pruned; batch-1 decode; 8-bit.
+\end{exampleblock}
+\column{0.012\textwidth}\textcolor{black}{\rule[-2.55cm]{0.6pt}{2.8cm}}
+\column{0.46\textwidth}
+\begin{alertblock}{Questions we answer}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item Which sparse work can a CIM array skip?
+  \item How much energy does that save?
+  \item What does pruning add?
+\end{enumerate}
+\end{alertblock}
+\end{columns}
+\note{Pruned and quantised LLMs are full of zeros, but a CIM array computes whole rows and columns, so the zeros still
+cost cells, wordline pulses and ADC conversions. Pruning masks are not shaped like the array, so the hardware has to
+find the zeros itself, at its own granularity, and skip them exactly. Workload: Llama-family decoders from 135M to 8B,
+dense and Wanda-pruned (30, 50 percent, 2:4), batch-1 decode, 8-bit weights, activations and KV cache. Keep numbers for
+the results section.}
+\end{frame}
+
+% =====================================================================================================
+\section{State of the Art}
+% =====================================================================================================
+\begin{frame}{Related Work: Three Families}
+\begin{columns}[T]
+\column{0.31\textwidth}
+\begin{block}{A. Compute next to DRAM}
+\small
+\begin{itemize}
+  \item \textbf{HBM-PIM}, \textbf{AttAcc}
+  \item \textbf{Raptor} (ISCA'26)
+\end{itemize}
+\textbf{Gap:} weights move every token.
+\end{block}
+\column{0.012\textwidth}\textcolor{black}{\rule[-3.0cm]{0.6pt}{3.25cm}}
+\column{0.31\textwidth}
+\begin{block}{B. Weights in NVM}
+\small
+\begin{itemize}
+  \item \textbf{PRIMAL}: analog RRAM
+  \item \textbf{Dong}: ReRAM-on-logic chip
+  \item \textbf{CHIME}: RRAM + DRAM, digital
+\end{itemize}
+\textbf{Gap:} no analog + DRAM stack.
+\end{block}
+\column{0.012\textwidth}\textcolor{black}{\rule[-3.0cm]{0.6pt}{3.25cm}}
+\column{0.31\textwidth}
+\begin{block}{C. Crossbar sparsity}
+\small
+\begin{itemize}
+  \item \textbf{SRE}: skips zero rows, inputs
+  \item \textbf{TinyADC}: mask sets ADC bits
+\end{itemize}
+\textbf{Gap:} CNNs; needs retraining.
+\end{block}
+\end{columns}
+\vspace{4mm}
+\begin{alertblock}{Our comparison points}
+Only PRIMAL and Dong report batch-1 Llama energy per token.
+\end{alertblock}
+\note{Family A moves compute into or next to DRAM: Samsung HBM-PIM (ISCA'21), AttAcc and NeuPIMs (ASPLOS'24), H2-LLM
+(ISCA'25), Raptor (ISCA'26, a logic die on 3D DRAM). The weights still stream every token and the compute is digital.
+Family B keeps weights in non-volatile memory: PRIMAL (arXiv'26) is the closest analog design, with RRAM CIM chiplets
+and the KV cache in SRAM; Dong et al. (ISSCC'26) is the closest measured chip, ReRAM on logic but holding only the draft
+model; CHIME (DATE'26) puts RRAM and DRAM chiplets together but computes digitally. Family C is crossbar compute and
+crossbar sparsity: ISAAC, NeuRRAM, RAELLA; SRE skips zero rows and inputs, TinyADC lowers ADC bits from the pruning
+mask, but these were built for CNNs and TinyADC needs retraining. Of the 18 closest works only PRIMAL and Dong print
+batch-1 Llama energy per token, so they are the two we compare with, each on its own models and workloads.}
+\end{frame}
+
+\begin{frame}{Where SkipStack Sits}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{L{2.7cm}L{2.35cm}L{1.55cm}L{2.6cm}L{2.4cm}L{2.2cm}}
+\toprule
+& \textbf{Weights stay in memory cells} & \textbf{Analog compute} & \textbf{KV cache + attention in DRAM}
+  & \textbf{One 3D stack} & \textbf{Batch-1 Llama energy/token}\\
+\midrule
+Raptor (ISCA'26) & no, streamed & no & KV in DRAM & yes & not printed\\
+AttAcc (ASPLOS'24) & no & no & yes & HBM-PIM + GPU & no\\
+PRIMAL (arXiv'26) & yes, RRAM & yes & no, SRAM &
+  no, 2D chiplets & yes\\
+Dong (ISSCC'26) & draft model only & not stated & not stated & yes & yes\\
+CHIME (DATE'26) & yes, RRAM & no, digital & yes &
+  no, 2.5D & no, VLMs\\
+\midrule
+\rowcolor{hilite}\textbf{SkipStack (ours)} & \textbf{yes, ReRAM} & \textbf{yes} & \textbf{yes} & \textbf{yes} &
+  \textbf{yes}\\
+\bottomrule
+\end{tabular}
+\vspace{4mm}
+\raggedright
+\begin{block}{The gap we address}
+\small No paper or patent found with this combination; every ingredient has prior art.
+\end{block}
+\note{Read the table by column. Only the last row has all five. We found no paper or patent (search, Nov 2026) that
+puts stationary-weight analog ReRAM dies and DRAM dies with the KV cache and attention in one stack on a shared logic
+die for LLM decode. Be careful with the word new: never say first. Say we found no prior work with this combination.}
+\end{frame}
+
+% =====================================================================================================
+\section{Proposed Architecture}
+% =====================================================================================================
+\begin{frame}{SkipStack: System Overview}
+\centering
+\begin{tikzpicture}[x=1.35cm,y=-1.35cm]
+\def\xo{7.75}\def\sw{4.6}
+\slab{\xo}{5.3}{\sw}{0.95}{0.5}{0.3}{logic}{black}
+\slab{\xo}{4.5}{\sw}{0.5}{0.5}{0.3}{dram}{black}
+\slab{\xo}{3.85}{\sw}{0.5}{0.5}{0.3}{dram}{black}
+\slab{\xo}{3.05}{\sw}{0.5}{0.5}{0.3}{reram}{black}
+\slab{\xo}{2.4}{\sw}{0.5}{0.5}{0.3}{reram}{black}
+\slab{\xo}{1.75}{\sw}{0.5}{0.5}{0.3}{reram}{black}
+\foreach \y/\levels in {1.75/{3,2,0,2,1,3,1,0,2,3,1}, 2.4/{2,0,2,1,3,1,0,2,3,1,1}, 3.05/{0,2,1,3,1,0,2,3,1,1,3}}
+  \foreach \l [count=\i from 0] in \levels
+    \filldraw[fill=lv\l,draw=reram,line width=0.3pt] (\xo+0.72+\i*0.33,\y+0.13) rectangle ++(0.24,0.24);
+\foreach \y in {3.85,4.5} \foreach \i in {0,...,6}
+  \filldraw[fill=white,draw=dram,line width=0.3pt] (\xo+0.72+\i*0.47,\y+0.12) rectangle ++(0.38,0.26);
+\node[anchor=north west,font=\bfseries\Fs{9},text=ink,inner sep=0pt] at (\xo+0.68,5.37) {Base logic die};
+\foreach \lab [count=\i from 0] in {L1 sum,L2 planes,L3 prog,KV ctrl}
+  \node[draw=black,fill=white,line width=0.4pt,minimum width=1.0*1.35cm,minimum height=0.4*1.35cm,inner sep=0pt,
+        font=\Fs{8}] at (\xo+0.9+\i*1.05,5.9) {\lab};
+\foreach \xx in {0.3,0.44} \draw[reram,line width=0.6mm,opacity=0.55] (\xo+\xx+0.025,2.25) -- (\xo+\xx+0.025,5.3);
+\draw[dram,line width=0.6mm,opacity=0.7] (\xo+\sw-0.175,4.35) -- (\xo+\sw-0.175,5.3);
+\draw[reram,line width=0.8pt] (7.5,1.78) -- (7.5,3.52);
+\node[anchor=north east,align=flush right,text width=3.6cm,inner sep=0pt] at (7.4,1.95)
+  {{\Fs{9.5}\bfseries\color{ink}8 ReRAM crossbar dies}\\[0.8mm]{\Fs{9}\color{muted}weights written once;\\analog multiply-add}};
+\draw[dram,line width=0.8pt] (7.5,3.88) -- (7.5,4.97);
+\node[anchor=north east,align=flush right,text width=3.6cm,inner sep=0pt] at (7.4,3.92)
+  {{\Fs{9.5}\bfseries\color{ink}DRAM dies}\\[0.8mm]{\Fs{9}\color{muted}KV cache + attention}};
+\filldraw[fill=hostT,draw=black,line width=0.45pt] (5.45,5.42) rectangle ++(1.75,0.82);
+\node[align=center,font=\Fs{8.5}] at (6.325,5.83) {{\bfseries Host CPU}\\{prefill, norms}};
+\draw[darr,host] (7.2,5.83) -- (\xo,5.83);
+% TSV legend, right of the base die
+\draw[reram,line width=1.4pt] (13.05,5.55) -- ++(0.3,0);
+\node[anchor=west,font=\Fs{8.5},text=muted] at (13.38,5.55) {TSVs to ReRAM};
+\draw[dram,line width=1.4pt] (13.05,5.95) -- ++(0.3,0);
+\node[anchor=west,font=\Fs{8.5},text=muted] at (13.38,5.95) {TSVs to DRAM};
+\end{tikzpicture}
+\par\vspace{3mm}
+{\small\color{navy}\textbf{Weights never move per token; the logic die skips work that is provably zero.}}
+\note{Point to each die from top to bottom. The green dies hold the weights and do the matrix-vector products in analog.
+The peach dies hold the KV cache and compute attention at the banks. The lavender base die is digital: it schedules,
+sums and skips. The vertical lines are the TSVs. The host still runs prefill and the small non-linear operations.}
+\end{frame}
+
+\begin{frame}{Workload Mapping: Is Everything on the Crossbars?}
+\centering
+\begin{tikzpicture}
+\fill[reramM] (0,0) rectangle (0.949*12,0.7);
+\fill[dramM] (0.949*12,0) rectangle (12,0.7);
+\node[anchor=north west,font=\small\bfseries,text=ink] at (0,-0.1) {ReRAM crossbars: 95\%};
+\node[anchor=north east,font=\small\bfseries,text=ink] at (12,-0.1) {DRAM: 5\%};
+\node[anchor=south west,font=\small] at (0,0.75) {Share of the multiply-adds per Llama-3-8B token};
+\end{tikzpicture}
+\vspace{6mm}
+
+\small\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{L{6.2cm}L{3.6cm}}
+\toprule
+\textbf{Work} & \textbf{Runs on}\\
+\midrule
+all weight GEMVs (q, k, v, o, MLP, lm\_head) & \cellcolor{reramT}ReRAM crossbars\\
+attention: q$\cdot$K, softmax, \x{} V & \cellcolor{dramT}DRAM dies\\
+norms, RoPE, SiLU, prefill & \cellcolor{hostT}host CPU (for now)\\
+\bottomrule
+\end{tabular}
+\note{This answers whether the whole workload is on the crossbars. No, but every weight matrix is: the q, k, v, o, gate,
+up and down GEMVs of all 32 layers (6.98 G multiply-adds) and the lm\_head (0.53 G), so 95 percent of the
+multiply-adds. Attention (0.40 G at 1,536 tokens of context) is in DRAM because K and V change every token; the new K
+and V (64 KiB per token) are stored through the logic die. RMSNorm, RoPE, SiLU, residuals, int8 scaling, prefill,
+embedding and choosing the next token are on the host for now; a vector unit on the logic die is future work.}
+\end{frame}
+
+\begin{frame}{Layer 1: ReRAM Crossbar Die}
+\begin{columns}[c]
+\column{0.65\textwidth}
+\centering
+\begin{tikzpicture}[x=1.34cm,y=-1.34cm]
+\node[anchor=north west,font=\Fs{7.8},text=muted,inner sep=0pt] at (0.6,1.7) {one array: 128 wordlines \x{} 128 bitlines (8 \x{} 8 drawn)};
+\filldraw[fill=band,draw=bandE,line width=0.4pt] (1.73,2.25) rectangle ++(4.2,1.44);
+\node[anchor=north west,align=left,font=\Fs{7.8},text=bandT,inner sep=0pt] at (6.0,2.31) {row group:\\32 rows\\on at once};
+\foreach \b [count=\r from 0] in {1,0,1,1,0,0,1,0} {
+  \pgfmathsetmacro{\y}{2.43+\r*0.36}
+  \pgfmathtruncatemacro{\on}{(\b==1 && \r<4) ? 1 : 0}
+  \ifnum\on=1
+    \draw[wl,line width=1pt] (1.75,\y) -- (5.85,\y);
+    \filldraw[fill=wl,draw=wl,line width=0.35pt] (1.44,\y-0.1) -- (1.44,\y+0.1) -- (1.64,\y) -- cycle;
+  \else
+    \draw[wloff,line width=0.4pt] (1.75,\y) -- (5.85,\y);
+    \filldraw[fill=white,draw=wl,line width=0.35pt] (1.44,\y-0.1) -- (1.44,\y+0.1) -- (1.64,\y) -- cycle;
+  \fi
+  \ifnum\r<4 \node[font=\Fs{7.2},text=wlD] at (1.24,\y) {\b}; \else \node[font=\Fs{7.2},text=muted] at (1.24,\y) {$\cdot$}; \fi}
+\node[anchor=north west,align=left,font=\Fs{7.8},text=wlD,inner sep=0pt] at (0.6,2.29) {input\\bits};
+\foreach \c in {0,...,7} \draw[reram,line width=0.5pt] (2.1+\c*0.5,2.13) -- (2.1+\c*0.5,5.75);
+\foreach \row [count=\r from 0] in {{3,1,0,2,1,0,2,0},{0,2,1,3,0,1,1,0},{1,0,3,1,2,0,0,0},{2,1,1,0,3,2,1,0},
+                                     {0,3,2,1,1,0,2,0},{1,1,0,2,0,3,1,0},{3,0,1,1,2,1,0,0},{0,2,2,0,1,1,3,0}}
+  \foreach \l [count=\c from 0] in \row
+    \filldraw[fill=lv\l,draw=reram,line width=0.3pt] (1.95+\c*0.5,2.33+\r*0.36) rectangle ++(0.3,0.2);
+\foreach \c in {0,...,7} {
+  \filldraw[fill=white,draw=reram,line width=0.4pt] (1.9+\c*0.5,5.32) rectangle ++(0.4,0.3);
+  \filldraw[fill=white,draw=reram,line width=0.4pt] (1.9+\c*0.5,5.75) rectangle ++(0.4,0.3);}
+\node[anchor=west,font=\Fs{7.2}] at (6.0,5.47) {6-bit ADC};
+\node[anchor=west,font=\Fs{7.2}] at (6.0,5.9) {shift-add};
+\node[anchor=north west,align=left,font=\Fs{7.8},text=muted,inner sep=0pt] at (0.6,5.32) {one per\\bitline};
+\draw[arr,ink] (3.85,6.08) -- (3.85,6.38);
+\node[anchor=north west,font=\Fs{7.2},text=muted,inner sep=0pt] at (3.97,6.14) {partial sums to the logic die};
+\end{tikzpicture}
+\column{0.33\textwidth}
+\begin{itemize}\setlength{\itemsep}{7pt}\small
+  \item \textbf{Cell:} 1T1R, 2 bits.
+  \item \textbf{Multiply:} input bit \x{} conductance.
+  \item \textbf{Add:} currents sum on the bitline.
+\end{itemize}
+\end{columns}
+\note{One cell is one transistor and one ReRAM resistor with four resistance levels, so two bits. An input bit on a
+wordline pulses the row; each cell passes a current equal to the read voltage over its resistance: that is the
+multiply. All cells on a bitline share the wire, so their currents add: that is the add. 32 rows are on at once. Every
+bitline has its own 6-bit SAR ADC and a shift-add that weights each input bit-plane. Details if asked: resistances 3.26 M,
+582 k, 319 k, 220 k ohm at 0.2 V; 128 by 128 = 16,384 cells, 4 row groups of 32; read-out is an integrator (574 fF),
+sample-and-hold, 6-bit SAR ADC (2.31 pJ, 120 ns) and an 18-bit shift-add. Typical corner, 27 C; device noise and
+mismatch are not simulated yet.}
+\end{frame}
+
+\begin{frame}{Weight Mapping and Crossbar Sizing (Llama-3-8B)}
+\centering
+\begin{tikzpicture}[x=1.75cm,y=-1.75cm]
+\node[anchor=north west,align=left,inner sep=0pt,font=\Fs{10}] at (0.6,1.75) {\textbf{W of q\_proj}\\{\color{muted}4,096 \x{} 4,096}};
+\filldraw[fill=gray!8,draw=ink,line width=0.45pt] (0.6,2.25) rectangle ++(1.35,1.35);
+\foreach \k in {1,...,7} {
+  \draw[rulec,line width=0.3pt] (0.6+\k*0.16875,2.25) -- ++(0,1.35);
+  \draw[rulec,line width=0.3pt] (0.6,2.25+\k*0.16875) -- ++(1.35,0);}
+\fill[reramM] (0.6+2*0.16875,2.25+0.16875) rectangle ++(0.16875,0.16875);
+\node[anchor=north west,font=\Fs{10},text=muted,inner sep=0pt] at (0.6,3.68) {1,024 tiles};
+\draw[arr,reram] (2.15,2.9) -- (2.85,2.9);
+\node[anchor=north west,font=\bfseries\Fs{10},inner sep=0pt] at (3.0,1.75) {one tile $\rightarrow$ 8 arrays};
+\foreach \sg/\yy in {+/2.2,-/2.9} {
+  \node[font=\bfseries\Fs{14},text=ink] at (3.22,\yy+0.31) {$\sg$};
+  \foreach \bits [count=\k from 0] in {1--0,3--2,5--4,7--6} {
+    \filldraw[fill=reramT,draw=black,line width=0.4pt] (3.5+\k*0.93,\yy) rectangle ++(0.87,0.62);
+    \node[align=center,font=\Fs{9}] at (3.935+\k*0.93,\yy+0.31) {{\bfseries slice \k}\\[0.3mm]{bits \bits}};}}
+\node[anchor=north west,font=\Fs{10},text=muted,inner sep=0pt] at (3.0,3.68) {sign (+/$-$) \x{} four 2-bit slices};
+\end{tikzpicture}
+\par\vspace{8mm}
+\subhead{Whole model}\par\vspace{1.5mm}
+\setlength{\tabcolsep}{16pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c}
+{\Large\bfseries\color{navy}3,664,384} & {\Large\bfseries\color{navy}60 G}\\
+\small arrays & \small ReRAM cells
+\end{tabular}
+\evid{DERIVED from the model shapes and the mapping.}
+\note{Every weight matrix is cut into 128 by 128 tiles. One int8 weight needs 8 cells: positive and negative weights
+go to separate arrays, and each magnitude is split into four 2-bit slices. So one tile becomes 8 arrays. Per layer:
+q and o 8,192 arrays each, k and v 2,048 each, gate, up and down 28,672 each, so 106,496 per layer; times 32 layers is
+3,407,872, plus the lm\_head (4,096 by 128,256) 256,512: 3,664,384 arrays. That is 60 G cells for 7.50 G weights,
+469 million wordlines and the same number of bitlines and 6-bit ADCs.}
+\end{frame}
+
+\begin{frame}{Layer 2: DRAM Dies (KV Cache and Attention)}
+\begin{columns}[c]
+\column{0.6\textwidth}
+\centering
+\begin{tikzpicture}[x=1.35cm,y=-1.35cm]
+\filldraw[fill=dramT,draw=black,line width=0.6pt] (0.6,1.8) rectangle ++(6.0,2.55);
+\node[anchor=north west,font=\bfseries\footnotesize,text=ink,inner sep=0pt] at (0.8,1.92) {DRAM die: KV cache + attention units};
+\foreach \i in {0,...,7} {
+  \pgfmathsetmacro{\bx}{0.85+mod(\i,4)*1.42}\pgfmathsetmacro{\by}{2.4+floor(\i/4)*0.95}
+  \filldraw[fill=white,draw=black,line width=0.4pt] (\bx,\by) rectangle ++(1.25,0.45);
+  \node[font=\Fs{7.6}] at (\bx+0.625,\by+0.225) {K, V rows};
+  \filldraw[fill=dramM,draw=black,line width=0.4pt] (\bx,\by+0.45) rectangle ++(1.25,0.32);
+  \node[font=\Fs{7.5},text=ink] at (\bx+0.625,\by+0.61) {attention};}
+\filldraw[fill=logicT,draw=black,line width=0.6pt] (0.6,5.35) rectangle ++(6.0,1.2);
+\node[anchor=north west,font=\bfseries\footnotesize,text=ink,inner sep=0pt] at (0.8,5.45) {Base logic die};
+\filldraw[fill=white,draw=black,line width=0.4pt] (2.45,5.85) rectangle ++(2.3,0.5);
+\node[font=\footnotesize] at (3.6,6.1) {KV controller};
+\draw[arr,dram,line width=1pt] (1.4,5.33) -- (1.4,4.37);
+\draw[arr,dram,line width=1pt] (3.4,5.33) -- (3.4,4.37);
+\draw[arr,dram,line width=1pt] (5.4,4.37) -- (5.4,5.33);
+\node[anchor=north west,font=\bfseries\Fs{8},text=ink,inner sep=0pt] at (1.52,4.62) {new K, V};
+\node[anchor=north west,font=\bfseries\Fs{8},text=ink,inner sep=0pt] at (3.52,4.62) {q};
+\node[anchor=north west,font=\bfseries\Fs{8},text=ink,inner sep=0pt] at (5.5,4.62) {result};
+\end{tikzpicture}
+\column{0.37\textwidth}
+\begin{itemize}\setlength{\itemsep}{7pt}\small
+  \item \textbf{Why DRAM:} K and V change every token; ReRAM writes are slow and wear out.
+  \item \textbf{K and V never leave DRAM:} attention runs next to the banks.
+\end{itemize}
+\end{columns}
+\note{K and V are new for every token and layer, and ReRAM writes are slow and wear out, so the KV cache goes to DRAM.
+The logic die's KV controller writes them. For attention only q goes up to the DRAM die; q dot K, softmax and the sum
+over V happen next to the banks, and only a 32-byte result comes back. We did not design DRAM circuits: the numbers
+come from Ramulator and AttAcc with published energies (Fine-Grained DRAM, MICRO'17), and in our Verilog system the
+DRAM die is behavioural. Details if asked: int8 K and V of every past token, 64 KiB per token for Llama-3-8B; q is a
+290-bit packet, the result 263 bits; attention is 0.40 G of 7.91 G multiply-adds per token at 1,536 context.}
+\end{frame}
+
+\begin{frame}{Layer 3: Base Logic Die}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+    blk/.style={draw=black,fill=white,line width=0.45pt,align=center,inner sep=1.5mm,font=\Fs{8}},
+    lab/.style={font=\Fs{7.5},text=ink,inner sep=1pt}]
+% host, base logic die, the dies above it
+\filldraw[fill=hostT,draw=black,line width=0.45pt] (0,0.25) rectangle (1.3,5.5);
+\node[rotate=90,font=\bfseries\Fs{9}] at (0.65,2.875) {Host CPU};
+\filldraw[fill=logicT,draw=black,line width=0.6pt] (1.8,0) rectangle (10.8,5.75);
+\node[anchor=north west,font=\bfseries\Fs{9},text=ink,inner sep=0pt] at (1.95,5.62) {Base logic die};
+\filldraw[fill=reramT,draw=black,line width=0.6pt] (12.4,1.55) rectangle (14.2,5.1);
+\node[align=center,font=\bfseries\Fs{8.5}] at (13.3,3.3) {ReRAM\\crossbar\\dies};
+\filldraw[fill=dramT,draw=black,line width=0.6pt] (12.4,0.25) rectangle (14.2,1.15);
+\node[font=\bfseries\Fs{8.5}] at (13.3,0.7) {DRAM dies};
+% the blocks
+\node[blk,anchor=east,text width=6.4cm] (l3) at (10.6,4.6) {\textbf{L3 sparse programmer} (once, at load)\\
+  {\color{muted}never writes all-zero segments; sets each segment's ADC bits}};
+\node[blk,anchor=west,text width=1.9cm] (xb) at (2.1,3.3) {activation\\buffer};
+\node[blk,anchor=east,text width=5.3cm] (l2) at (10.6,3.3) {\textbf{L2 bit-plane scheduler} (every token)\\
+  {\color{muted}drives only the useful input bit-planes}};
+\node[blk,anchor=east,text width=6.4cm] (l1) at (10.6,2.0) {\textbf{L1 partial-sum reduce}\\
+  {\color{muted}adds the partial sums; re-quantises to int8}};
+\node[blk,anchor=east,text width=6.4cm] (kv) at (10.6,0.7) {\textbf{KV controller}\\
+  {\color{muted}moves K, V and q to and from the DRAM dies}};
+% host <-> die
+\draw[arr,host] (1.3,4.6) -- (l3.west);   \node[lab,anchor=south west] at (1.9,4.62) {weights};
+\draw[arr,host] (1.3,3.3) -- (xb.west);   \node[lab,anchor=south] at (1.55,3.32) {x};
+\draw[arr,host] (l1.west) -- (1.3,2.0);   \node[lab,anchor=south west] at (1.9,2.02) {y (int8)};
+\draw[arr,host] (1.3,0.7) -- (kv.west);   \node[lab,anchor=south west] at (1.9,0.72) {K, V, q};
+\draw[arr,ink] (xb.east) -- (l2.west);
+% die <-> stack, over the TSVs
+\draw[arr,reram,line width=1pt] (l3.east) -- (12.4,4.6);   \node[lab,anchor=south] at (11.6,4.62) {PROG};
+\draw[arr,reram,line width=1pt] (l2.east) -- (12.4,3.3);   \node[lab,anchor=south] at (11.6,3.32) {PLANE};
+\draw[arr,reram,line width=1pt] (12.4,2.0) -- (l1.east);   \node[lab,anchor=south] at (11.6,2.02) {partial sums};
+\draw[darr,dram,line width=1pt] (kv.east) -- (12.4,0.7);   \node[lab,anchor=south] at (11.6,0.72) {KV};
+\end{tikzpicture}
+\par\vspace{3mm}
+{\small\color{navy}\textbf{All skip decisions are made here.}}
+\note{The logic die is the part we wrote fully as hardware: eight Verilog modules. L3 runs once at load and decides
+what is written. L2 runs every token and decides which bit-planes are driven. L1 adds the partial sums and
+re-quantises. We took it through synthesis and place-and-route on SkyWater 130 nm. Each block alone meets 200 MHz; the
+integrated die closes at about 128 MHz. If asked (results come later): under 1 percent of the energy per token
+(0.26 of 27.0 mJ); per event:
+L3 1.04 nJ per segment (once), L2 180 pJ per 32-input group, L1 4.28 pJ per partial sum. Other blocks: GEMV control,
+KV traffic, credit-based TSV links, SAR sequencing. Power from OpenSTA on gate-level activity with real model data.}
+\end{frame}
+
+\begin{frame}{Layer 4: TSV Links Between the Dies}
+\begin{columns}[c]
+\column{0.56\textwidth}
+\centering
+\begin{tikzpicture}[x=1.4cm,y=-1.3cm]
+\foreach \nm/\y/\f/\e in {ReRAM crossbar dies (\x{} 8)/1.85/reramT/reram, DRAM dies/3.65/dramT/dram,
+                          Base logic die/5.55/logicT/logic} {
+  \filldraw[fill=\f,draw=black,line width=0.6pt] (0.6,\y) rectangle ++(5.4,0.7);
+  \node[font=\bfseries\footnotesize,text=ink] at (3.3,\y+0.35) {\nm};}
+\draw[arr,reram,line width=1.1pt] (1.3,5.53) -- (1.3,2.57);
+\draw[arr,reram,line width=1.1pt] (2.15,2.57) -- (2.15,5.53);
+\draw[arr,dram,line width=1.1pt] (4.8,5.53) -- (4.8,4.37);
+\draw[arr,dram,line width=1.1pt] (5.3,4.37) -- (5.3,5.53);
+\foreach \xx/\lab/\c/\yy in {1.3/DN/reram/4.66, 2.15/UP/reram/4.66, 5.05/KV/dram/4.96} {
+  \filldraw[fill=white,draw=black,line width=0.4pt] (\xx-0.3,\yy-0.16) rectangle ++(0.6,0.32);
+  \node[font=\bfseries\Fs{7.5},text=ink] at (\xx,\yy) {\lab};}
+\end{tikzpicture}
+\column{0.40\textwidth}
+\begin{itemize}\setlength{\itemsep}{7pt}\small
+  \item \textbf{DN:} three packet types:
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item PROG: write weights (load)
+    \item PLANE: one input bit-plane
+    \item READ: start the read-out
+  \end{itemize}
+  \item \textbf{UP:} partial sums, pre-added on each die.
+  \item \textbf{KV:} K, V and q in; result out.
+\end{itemize}
+\end{columns}
+\evid{Packet formats from the RTL.}
+\note{Every packet is defined in the RTL. Down to the ReRAM dies: PLANE carries one bit-plane's wordline enables, PROG
+writes a segment at load time, READ starts the read-out. Up: a beat carries sixteen 24-bit partial sums. Each ReRAM die
+pre-adds its own row tiles, so only one partial sum per die per output crosses the TSVs. The KV link carries K and V
+writes, q and the attention output. Packets: PLANE 57 bits (32 wordline enables + bit, sign, row tile, row group), PROG
+125 bits (load only), READ 34, beat 386 (16 sums of 24 bits), KV\_WR or Q 290, GO 98, output 263. DN and UP pass through
+the DRAM dies. Simulator traffic equals the RTL link counters exactly; read-out time at one HBM3 stack's bandwidth.}
+\end{frame}
+
+% =====================================================================================================
+\section{Operation}
+% =====================================================================================================
+\begin{frame}{Dataflow of One Token (click to step through)}
+\centering
+\begin{tikzpicture}[x=0.94cm,y=0.94cm,
+    chip/.style={draw=black,fill=white,line width=0.4pt,minimum width=1.02*0.94cm,minimum height=0.4*0.94cm,
+                 inner sep=0pt,font=\Fs{6}},
+    hot/.style={fill=logicM}]
+\useasboundingbox (0,1.2) rectangle (16,7.95);
+\foreach \i/\cur/\done in {1/2/3-,2/3/4-,3/4/5-,4/5-7/8-,5/8/9-,6/9/10} {
+  \node[circle,draw=muted,fill=white,line width=0.4pt,minimum size=0.42*0.94cm,inner sep=0pt,font=\bfseries\Fs{6.3},
+        text=muted, onslide=<\done>{fill=gridc,text=ink}, onslide=<\cur>{fill=headblue,draw=headblue,text=white}]
+    at (0.45+\i*0.55-0.55,7.62) {\i};}
+\node[anchor=west,font=\bfseries\Fs{7.6},text=navy] at (3.6,7.62) {%
+  \only<1>{SkipStack: one 3D stack for LLM decode}%
+  \only<2>{Step 1 (once): write the weights; all-zero segments are skipped (L3)}%
+  \only<3>{Step 2: cut the input into bit-planes; only 3 of 8 are driven (L2)}%
+  \only<4>{Step 3: one bit-plane goes up the TSVs and drives the wordlines}%
+  \only<5-7>{Step 4: the array multiplies and adds; the ADC reads the result}%
+  \only<8>{Step 5: partial sums go down; the logic die adds them up (L1)}%
+  \only<9>{Step 6: attention runs inside the DRAM die}%
+  \only<10>{Repeat for every layer, then the next token; the weights never move}};
+% ---- host and stack (side view)
+\filldraw[fill=hostT,draw=black,line width=0.45pt] (0.15,1.4) rectangle (1.85,2.4);
+\node[align=center,font=\Fs{6.5}] at (1.0,1.9) {{\bfseries Host CPU}\\[0.2mm]prefill,\\norms};
+\draw[darr,host,line width=0.5pt] (1.87,1.9) -- (2.18,1.9);
+\foreach \yb/\h/\c in {1.45/0.9/logic, 2.7/0.6/dram, 3.75/0.6/reram, 4.7/0.6/reram, 5.65/0.6/reram} {
+  \filldraw[fill=\c Top,draw=black,line width=0.4pt] (2.2,\yb+\h) -- (2.6,\yb+\h+0.25) -- (6.9,\yb+\h+0.25)
+    -- (6.5,\yb+\h) -- cycle;
+  \filldraw[fill=\c Side,draw=black,line width=0.4pt] (6.5,\yb) -- (6.9,\yb+0.25) -- (6.9,\yb+\h+0.25)
+    -- (6.5,\yb+\h) -- cycle;
+  \filldraw[fill=\c T,draw=black,line width=0.45pt] (2.2,\yb) rectangle (6.5,\yb+\h);}
+\node[anchor=west,align=left,font=\bfseries\Fs{6.5},inner sep=0pt] at (0.15,5.0) {ReRAM\\crossbar\\dies (\x 8)};
+\node[anchor=west,align=left,font=\bfseries\Fs{6.5},inner sep=0pt] at (0.15,3.0) {DRAM\\dies};
+\draw[reram,line width=0.6pt] (2.05,3.78) -- (2.05,6.22);
+\draw[dram,line width=0.6pt] (2.05,2.73) -- (2.05,3.27);
+\foreach \xx in {2.45,2.62} \draw[reram,line width=1.2pt,opacity=0.55] (\xx,2.35) -- (\xx,6.25);
+\draw[dram,line width=1.2pt,opacity=0.6] (6.42,2.35) -- (6.42,3.3);
+\node[font=\Fs{6},text=reram] at (2.62,6.62) {TSVs};
+\foreach \yb in {3.75,4.7,5.65} \foreach \i in {0,...,8}
+  \filldraw[fill=white,draw=reram,line width=0.35pt,onslide=<2->{fill=reramSide}] (2.95+\i*0.37,\yb+0.15)
+    rectangle ++(0.3,0.3);
+\draw[ink,line width=0.9pt] (5.88,5.77) rectangle ++(0.36,0.36);
+\draw[muted,dashed,line width=0.4pt] (6.24,6.13) -- (7.25,7.12);
+\draw[muted,dashed,line width=0.4pt] (6.24,5.77) -- (7.25,1.3);
+\foreach \i in {0,...,7}
+  \filldraw[fill=white,draw=dram,line width=0.35pt,onslide=<9>{fill=dramM}] (2.95+\i*0.37,2.82) rectangle ++(0.3,0.36);
+\node[anchor=west,font=\bfseries\Fs{6.3},text=ink] at (2.95,2.19) {Base logic die};
+\node[chip,onslide=<2>{hot}] at (2.76,1.72) {L3 prog.};
+\node[chip,onslide=<3-4>{hot}] at (3.82,1.72) {L2 planes};
+\node[chip,onslide=<8>{hot}] at (4.88,1.72) {L1 sum};
+\node[chip,onslide=<9>{hot}] at (5.94,1.72) {KV ctrl};
+\only<2>{\draw[arr,reram,line width=1.1pt] (1.85,2.2) -- (2.45,2.2) -- (2.45,5.95) -- (5.95,5.95);
+  \node[anchor=west,font=\bfseries\Fs{6.3},text=ink] at (2.5,4.45) {weights};}
+\only<3>{\draw[arr,ink,line width=1.1pt] (1.85,2.0) -- (3.75,2.0);
+  \node[font=\bfseries\Fs{6.3}] at (2.05,2.2) {$x$};}
+\only<4>{\draw[arr,wl,line width=1.1pt] (3.82,2.0) -- (2.45,2.0) -- (2.45,5.95) -- (5.95,5.95);
+  \node[anchor=west,font=\bfseries\Fs{6.3},text=ink] at (2.5,4.45) {PLANE};}
+\only<8>{\foreach \yy in {5.95,5.0,4.05} \draw[reram,line width=1.1pt] (5.95,\yy) -- (2.62,\yy);
+  \draw[arr,reram,line width=1.1pt] (2.62,5.95) -- (2.62,2.0) -- (4.8,2.0);
+  \node[anchor=west,font=\bfseries\Fs{6.3},text=ink] at (2.7,3.55) {$\Sigma$};}
+\only<9>{\draw[darr,dram,line width=1.1pt] (5.94,2.0) -- (6.42,2.0) -- (6.42,3.0) -- (5.3,3.0);}
+% ---- zoomed crossbar array
+\filldraw[fill=white,draw=black,line width=0.5pt] (7.25,1.3) rectangle (15.95,7.12);
+\node[anchor=north east,font=\Fs{6.1},text=muted,inner sep=0pt] at (15.85,7.04) {one crossbar array (8 \x{} 8 of its
+  128 \x{} 128 cells drawn)};
+\only<3-8>{
+  \filldraw[fill=logicT,draw=black,line width=0.4pt] (7.33,3.62) rectangle (9.3,7.06);
+  \node[font=\bfseries\Fs{6.1},text=ink] at (8.31,6.92) {L2 bit-planes};
+  \node[font=\itshape\Fs{6.1},text=ink] at (7.56,6.7) {x};
+  \foreach \b in {0,...,7} \node[font=\Fs{6},text=ink] at (7.86+7*0.18-\b*0.18+0.07,6.7) {\b};
+  \foreach \v/\bits [count=\r from 0] in {5/{1,0,1,0,0,0,0,0}, -3/{1,0,1,1,1,1,1,1}, 0/{0,0,0,0,0,0,0,0},
+      4/{0,0,1,0,0,0,0,0}, 0/{0,0,0,0,0,0,0,0}, -7/{1,0,0,1,1,1,1,1}, 1/{1,0,0,0,0,0,0,0}, 0/{0,0,0,0,0,0,0,0}} {
+    \node[anchor=east,font=\Fs{6.1},inner sep=1pt] at (7.84,6.42-\r*0.34) {\v};
+    \foreach \bit [count=\b from 0] in \bits {
+      \pgfmathtruncatemacro{\drv}{(\b==0 || \b==2 || \b==3) ? 1 : 0}
+      \ifnum\bit=1 \def\fc{wl}\else\def\fc{white}\fi
+      \ifnum\drv=1
+        \filldraw[fill=\fc,draw=wloff,line width=0.25pt] (7.86+7*0.18-\b*0.18,6.30-\r*0.34) rectangle ++(0.14,0.24);
+      \else
+        \filldraw[fill=\fc,draw=wloff,line width=0.25pt,fill opacity=0.25,draw opacity=0.4]
+          (7.86+7*0.18-\b*0.18,6.30-\r*0.34) rectangle ++(0.14,0.24);
+      \fi}}
+  \foreach \b in {0,2,3} \fill[wl] (7.86+7*0.18-\b*0.18+0.07,3.82) circle (0.055);
+  \foreach \b in {1,4,5,6,7} \draw[muted,line width=0.6pt] (7.86+7*0.18-\b*0.18+0.02,3.82) -- ++(0.1,0);}
+\only<4-5>{\draw[wl,line width=0.9pt] (7.86+7*0.18-0*0.18-0.025,3.87) rectangle ++(0.19,2.7);}
+\only<6>{\draw[wl,line width=0.9pt] (7.86+7*0.18-2*0.18-0.025,3.87) rectangle ++(0.19,2.7);}
+\only<7>{\draw[wl,line width=0.9pt] (7.86+7*0.18-3*0.18-0.025,3.87) rectangle ++(0.19,2.7);}
+\only<4-7>{\filldraw[fill=band,draw=bandE,line width=0.4pt] (9.42,3.87) rectangle (13.9,6.59);}
+\foreach \r in {0,...,7} {
+  \pgfmathsetmacro{\y}{6.42-\r*0.34}
+  \draw[wloff,line width=0.4pt] (9.66,\y) -- (13.85,\y);
+  \filldraw[fill=white,draw=wl,line width=0.35pt] (9.44,\y-0.11) -- (9.44,\y+0.11) -- (9.66,\y) -- cycle;}
+\foreach \r/\spec in {0/4-6, 1/4-7, 3/6, 5/{4-5,7}, 6/4-5} {
+  \pgfmathsetmacro{\y}{6.42-\r*0.34}
+  \only<\spec>{\draw[wl,line width=1pt] (9.66,\y) -- (13.85,\y);
+    \filldraw[fill=wl,draw=wl,line width=0.35pt] (9.44,\y-0.11) -- (9.44,\y+0.11) -- (9.66,\y) -- cycle;}}
+\filldraw[fill=white,draw=wl,line width=0.35pt] (14.05,3.85) -- (14.05,4.07) -- (14.27,3.96) -- cycle;
+\node[anchor=west,font=\Fs{6.1},text=wlD,inner sep=0pt] at (14.35,3.96) {wordline driver};
+\foreach \c in {0,...,7} \draw[reram,line width=0.5pt] (10.1+\c*0.5,6.59) -- (10.1+\c*0.5,2.96);
+\foreach \row [count=\r from 0] in {{3,1,2,3,1,2,3,0},{0,0,0,3,3,0,1,0},{0,2,0,2,2,0,1,0},{2,0,3,1,1,1,1,0},
+                                     {1,3,2,2,2,1,1,0},{1,0,3,0,3,1,0,0},{1,0,0,1,3,1,2,0},{2,1,1,1,0,1,1,0}}
+  \foreach \l [count=\c from 0] in \row
+    \filldraw[fill=white,draw=greyA,line width=0.3pt,onslide=<2->{fill=lv\l,draw=reram}]
+      (9.92+\c*0.5,6.30-\r*0.34) rectangle ++(0.36,0.24);
+\only<2->{\draw[host,dashed,line width=0.5pt] (13.38,3.87) rectangle (13.82,6.59);
+  \node[anchor=west,align=left,font=\Fs{6.1},inner sep=0pt] at (14.05,6.05) {all-zero segment:\\never written,\\never
+    converted\\(L3)};}
+\node[anchor=west,font=\Fs{6.1},text=muted,inner sep=0pt] at (14.05,4.95) {2-bit cell levels};
+\foreach \l in {0,...,3} {
+  \filldraw[fill=lv\l,draw=reram,line width=0.3pt] (14.05+\l*0.4,4.45) rectangle ++(0.3,0.24);
+  \node[font=\Fs{6},text=muted] at (14.2+\l*0.4,4.25) {\l};}
+\foreach \c in {0,...,6} \filldraw[fill=white,draw=reram,line width=0.4pt] (9.89+\c*0.5,3.22) rectangle ++(0.42,0.38);
+\filldraw[fill=white,draw=reram,line width=0.4pt,onslide=<2->{fill=greyB,draw=greyA}] (13.39,3.22) rectangle ++(0.42,0.38);
+\only<3->{\node[font=\Fs{6},text=muted,inner sep=0pt] at (13.6,3.41) {skip};}
+\foreach \c in {0,...,7} \filldraw[fill=white,draw=reram,line width=0.4pt,onslide=<8>{fill=reramTop}]
+  (9.86+\c*0.5,2.58) rectangle ++(0.48,0.38);
+\node[anchor=west,align=left,font=\Fs{6.1},inner sep=0pt] at (14.05,3.43) {6-bit SAR ADC,\\one per bitline};
+\node[anchor=west,align=left,font=\Fs{6.1},inner sep=0pt] at (14.05,2.75) {shift-add:\\$\pm$ code \x{} $2^b$};
+\foreach \sl/\codes in {5/{5,1,5,7,10,4,6}, 6/{5,1,5,7,5,3,5}, 7/{1,0,3,3,6,1,1}} {
+  \only<\sl>{\foreach \v [count=\c from 0] in \codes {
+    \fill[reramM] (9.89+\c*0.5,3.22) rectangle ++(0.42,0.38);
+    \node[font=\bfseries\Fs{6.5},text=ink] at (10.1+\c*0.5,3.41) {\v};}}}
+\foreach \sl/\acc in {5/{5,1,5,7,10,4,6,0}, 6/{25,5,25,35,30,16,26,0}, 7-8/{17,5,1,11,-18,8,18,0}} {
+  \only<\sl>{\foreach \v [count=\c from 0] in \acc \node[font=\Fs{6.5},inner sep=0pt] at (10.1+\c*0.5,2.77) {\v};}}
+\only<5>{\node[anchor=west,font=\bfseries\Fs{6.5},text=ink] at (9.85,2.25) {plane 0: + code \x{} 1};}
+\only<6>{\node[anchor=west,font=\bfseries\Fs{6.5},text=ink] at (9.85,2.25) {plane 2: + code \x{} 4};}
+\only<7>{\node[anchor=west,font=\bfseries\Fs{6.5},text=ink] at (9.85,2.25) {plane 3: $-$ code \x{} 8\quad(sign plane)};}
+\only<7-8>{\node[anchor=north west,align=left,font=\Fs{6.5},inner sep=0pt] at (9.85,2.03) {= dot products
+  $x\cdot w$ for this array's 8 columns\\$\rightarrow$ sent down the TSVs to the logic die};}
+\only<9>{\fill[white,opacity=0.85] (7.3,1.35) rectangle (15.9,7.07);
+  \filldraw[fill=dramT,draw=black,line width=0.7pt] (8.7,3.0) rectangle (14.5,5.3);
+  \node[font=\bfseries\Fs{7},text=ink] at (11.6,4.9) {inside the DRAM die, next to the banks};
+  \node[font=\bfseries\Fs{7.6}] at (11.6,4.3) {q$\cdot$K\quad$\rightarrow$\quad softmax\quad$\rightarrow$\quad\x{} V};
+  \node[font=\Fs{6.5},text=ink,align=center] at (11.6,3.55) {q comes in, the 32-byte result goes back;\\K and V
+    never leave DRAM; the crossbars wait};}
+\end{tikzpicture}
+\note{Click through the ten steps. Step 1 happens once at load: weights go up into the crossbars and the all-zero
+segment is never written. Step 2: the input reaches the logic die and is cut into bit-planes; planes 4 to 7 are sign
+copies and plane 1 is all zero, so only planes 0, 2 and 3 are sent. Step 3: a plane pulses the wordlines whose bit is
+1. Step 4 (three clicks): currents add on each bitline, the ADC converts, the shift-add combines planes 0, 2 and 3; the
+final numbers are the exact dot products of the drawn inputs and weights. Step 5: partial sums go down and the logic
+die adds them. Step 6: attention runs inside the DRAM die. Details if asked: a PLANE packet is 57 bits; 32 rows are on
+at once (8 drawn); the shift-add subtracts the sign plane; a beat carries 16 sums of 24 bits; each ReRAM die adds its
+own row tiles first. Llama-3-8B: 32 layers of 7 GEMVs plus attention, then the lm\_head.}
+\end{frame}
+
+% =====================================================================================================
+\section{Methodology}
+% =====================================================================================================
+\begin{frame}{Implementation Flow and Tools}
+\centering
+\begin{tikzpicture}[
+    bx/.style={draw,line width=0.6pt,rounded corners=2pt,align=center,inner sep=5pt}]
+\node[bx,fill=hostT,draw=black,text width=13.2cm,font=\small] (m) at (0,3.15) {\textbf{Real LLMs}: SmolLM2-135M to
+  Llama-3-8B; real int8 weights and activations; WikiText-2, MT-Bench};
+\foreach \i/\t/\tool/\f in {
+  0/Circuits (analog)/{ngspice, SKY130 + ReRAM, PTM 65 nm}/reramT,
+  1/Logic die (digital)/{Verilog, Yosys + OpenROAD, OpenSTA}/logicT,
+  2/Connected stack/{Verilog system testbench}/blueT,
+  3/DRAM dies/{Ramulator 2.1, AttAcc}/dramT} {
+  \node[bx,fill=\f,draw=black,text width=2.95cm,minimum height=1.55cm,anchor=north,font=\Fs{7.5}] (c\i)
+    at (-4.95+\i*3.3,2.4) {{\bfseries\Fs{8.5}\t}\par\vspace{1mm}\tool};
+  \draw[arr,muted] (m.south -| c\i.north) -- (c\i.north);}
+\node[bx,fill=band,draw=black,text width=11cm,anchor=north,font=\small] (w) at (0,0.35) {\textbf{Event-level workload
+  simulator}: every RTL event on the papers' own models and prompts; checked against the RTL};
+\foreach \i in {0,...,3} \draw[arr,muted] (c\i.south) -- (c\i.south |- w.north);
+\node[bx,fill=blueT,draw=black,text=ink,text width=11cm,anchor=north,font=\small] (r) at ($(w.south)+(0,-0.4)$) {
+  \textbf{Results:} mJ and ms per token $\cdot$ PRIMAL and Dong comparison};
+\draw[arr,ink] (w) -- (r);
+\end{tikzpicture}
+\note{Each level uses the tool that fits it. Analog circuits in ngspice with the open SkyWater 130 nm kit, which has a
+ReRAM model; we wrote Python generators for netlists and testbenches. The logic die in Verilog taken to layout with
+Yosys and OpenROAD. The connected stack as a Verilog system testbench that checks every output bit. DRAM through
+Ramulator and AttAcc; we configured them, we did not design DRAM. The papers' full workloads are too long for RTL, so
+an event-exact Python simulator counts the same events, checked against the RTL. Our rule: every number is simulated,
+measured or published; no analytical estimates. Outputs of each level: circuits give energy and time per read and per
+conversion; the logic die gives area, timing and energy per event; the connected stack gives the bit-exact check of
+every output and the event counters; DRAM gives KV-read and attention energy and time. Results also include 65 nm
+re-pricing with PTM models.}
+\end{frame}
+
+% =====================================================================================================
+\section{Results}
+% =====================================================================================================
+\begin{frame}{Results: Circuits and Functional Verification}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\subhead{Analog blocks (SPICE)}\\[1mm]
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{L{2.5cm}R{1.3cm}R{1.65cm}}
+\toprule
+\textbf{Block} & \textbf{130 nm} & \textbf{65 nm (PTM)}\\
+\midrule
+6-bit SAR ADC & 2.31 pJ & 1.72 pJ\\
+Wordline pulse & 1.36 pJ & 0.216 pJ\\
+Column read & 0.399 pJ & 0.223 pJ\\
+Shift-add & 0.321 pJ & 0.292 pJ\\
+\midrule
+\textbf{128\x128 tile} & \multicolumn{2}{l}{\textbf{128/128 outputs correct}}\\
+\bottomrule
+\end{tabular}
+\column{0.5\textwidth}
+\begin{exampleblock}{Whole system in Verilog}
+\small
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item SmolLM2-135M, all layers: \textbf{614,016 / 614,016} outputs correct, also with 50\% pruned weights.
+  \item Event simulator = RTL on \textbf{14/14} counters.
+\end{itemize}
+\end{exampleblock}
+\begin{block}{8-bit accuracy (WikiText-2 perplexity)}
+\small SmolLM2 22.37 vs 20.85 float; TinyLlama 9.48 vs 9.27.
+\end{block}
+\end{columns}
+\evid{SIMULATED: ngspice (SKY130; PTM 65 nm predictive), Icarus Verilog. MEASURED: perplexity.}
+\note{Left: every analog block simulated in SPICE at 130 nm, and re-designed at 65 nm with the predictive PTM models.
+The ADC dominates the energy. The full tile is exact on unseen real data. Checks at 130 nm if asked: column read 0.23
+LSB after calibration; ADC INL 0.13, DNL 0.23 LSB; wordline 0.87 ns to 99 percent; sample-and-hold 0.071 pJ (65 nm
+0.042), INL 0.18 LSB; 18-bit shift-add 40 of 40 cycles exact. Right: the whole connected stack (30 layers plus
+lm\_head) reproduces a real model bit for bit, with 0 attention mismatches and the same next tokens, also with 50
+percent pruned weights. The small perplexity loss comes from int8 quantisation, not from skipping.}
+\end{frame}
+
+\begin{frame}{Comparison with PRIMAL (closest analog design)}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\subhead{Energy per generated token (mJ)}\\
+\begin{tikzpicture}
+\begin{axis}[ybar=0.6pt, width=0.95\linewidth, height=5.9cm, ss, bar width=2.5mm, enlarge x limits=0.15, ymax=90,
+    legend columns=2, legend cell align=left, legend style={font=\tiny,/tikz/every even column/.append style={column sep=2mm}},
+    xtick=data, symbolic x coords={a,b,c,d},
+    xticklabels={1B 1k/1k, 1B 2k/2k, 8B 1k/1k, 8B 2k/2k},
+    nodes near coords={\pgfmathprintnumber[fixed,precision=1,zerofill]{\pgfplotspointmeta}}]
+\addplot[fill=cbase,fill opacity=1,draw=cbase!70!black,line width=0.3pt] coordinates {(a,3.81) (b,6.59) (c,54.86) (d,77.14)};
+\addplot[fill=c130!35,fill opacity=1,draw=c130!70!black,line width=0.3pt] coordinates {(a,8.43) (b,8.69) (c,50.01) (d,50.60)};
+\addplot[fill=c130,fill opacity=1,draw=c130!70!black,line width=0.3pt] coordinates {(a,4.99) (b,5.24) (c,26.99) (d,27.40)};
+\addplot[fill=c65,fill opacity=1,draw=c65!70!black,line width=0.3pt] coordinates {(a,3.51) (b,3.77) (c,18.72) (d,19.18)};
+\legend{PRIMAL, SkipStack 130 nm skipping off, SkipStack 130 nm, SkipStack 65 nm (PTM)}
+\end{axis}
+\end{tikzpicture}
+\column{0.48\textwidth}
+\subhead{SkipStack vs PRIMAL (130 nm)}\\
+{\footnotesize\color{muted}Time and energy per generated token, PRIMAL $\div$ ours}\\[1mm]
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{L{1.45cm}R{1.05cm}R{1.3cm}R{1.05cm}R{1.3cm}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Skipping off}} & \multicolumn{2}{c}{\textbf{Skipping on}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Workload} & \textbf{Faster} & \textbf{Energy} & \textbf{Faster} & \textbf{Energy}\\
+\midrule
+1B, 1k/1k & 6.1\x & 0.45\x & 6.7\x & 0.76\x\\
+1B, 2k/2k & 9.9\x & 0.76\x & 10.8\x & 1.26\x\\
+8B, 1k/1k & 10.0\x & 1.10\x & 11.1\x & 2.03\x\\
+8B, 2k/2k & 13.2\x & 1.52\x & 14.6\x & 2.82\x\\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\begin{block}{Why faster}
+\small All arrays of a matrix work at once; no weight traffic.
+\end{block}
+\end{columns}
+\evid{PRIMAL (7 nm, simulated): PUBLISHED power \x{} latency $\rightarrow$ DERIVED. SkipStack: event counts \x{} SIMULATED
+energies; decode only.}
+\note{PRIMAL is the closest analog design: 7 nm chiplets with RRAM arrays holding frozen weights and the KV cache in
+SRAM. We ran its own models and input/output lengths. Its energy per token is power times inter-token latency. On the
+8B we use 2.0 to 2.8 times less energy at 130 nm and are 11 to 15 times faster. Be honest about the 1B at 1k/1k: PRIMAL
+uses less energy there. If asked about the poster's 0.93x: the poster used tokens per joule including prompt tokens;
+this slide uses the decode-only basis, the same as for the 8B. Times per token, PRIMAL vs ours: 1.71 vs 0.256 ms,
+2.96 vs 0.273, 5.73 vs 0.517, 8.05 vs 0.551. The 1B at 1k/1k: PRIMAL 3.81 mJ vs our 4.99 mJ at 130 nm, 1.08x in our
+favour at 65 nm. PRIMAL: arXiv 2601.13628, power from Table II, inter-token latency from Table III. Skipping off:
+PRIMAL describes no zero skipping (it does power-gate idle compute tiles), so the like-for-like case is our hardware with
+skipping off: 8.43, 8.69, 50.01 and 50.60 mJ and 0.282, 0.300, 0.574, 0.610 ms per token. Without skipping we still use
+less energy on the 8B (1.10x and 1.52x) and are faster everywhere (6.1 to 13.2x), but PRIMAL uses less energy on the 1B.
+Our energy does not count idle leakage, which is roughly what PRIMAL's power gating removes.}
+\end{frame}
+
+\begin{frame}{Comparison with Dong et al., ISSCC 2026 (closest measured chip)}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\subhead{Energy per generated token (mJ)}\\
+\begin{tikzpicture}
+\begin{axis}[ybar=0.6pt, width=0.95\linewidth, height=5.9cm, ss, bar width=4mm, enlarge x limits=0.4, ymax=330,
+    legend columns=2, legend cell align=left, legend style={font=\tiny,/tikz/every even column/.append style={column sep=2mm}},
+    xtick=data, symbolic x coords={a,b}, xticklabels={Llama-2-7B MT-Bench, Llama-3-8B MT-Bench},
+    nodes near coords={\pgfmathprintnumber[fixed,precision=1,zerofill]{\pgfplotspointmeta}}]
+\addplot[fill=cbase,fill opacity=1,draw=cbase!70!black,line width=0.3pt] coordinates {(a,232.84) (b,286.01)};
+\addplot[fill=c130!35,fill opacity=1,draw=c130!70!black,line width=0.3pt] coordinates {(a,44.40) (b,49.68)};
+\addplot[fill=c130,fill opacity=1,draw=c130!70!black,line width=0.3pt] coordinates {(a,23.08) (b,26.17)};
+\addplot[fill=c65,fill opacity=1,draw=c65!70!black,line width=0.3pt] coordinates {(a,16.17) (b,18.07)};
+\legend{Dong ISSCC'26, SkipStack 130 nm skipping off, SkipStack 130 nm, SkipStack 65 nm (PTM)}
+\end{axis}
+\end{tikzpicture}
+\column{0.48\textwidth}
+\subhead{SkipStack vs Dong (130 nm)}\\
+{\footnotesize\color{muted}Time and energy per generated token, Dong $\div$ ours}\\[1mm]
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{L{1.75cm}R{1.0cm}R{1.2cm}R{1.0cm}R{1.2cm}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Skipping off}} & \multicolumn{2}{c}{\textbf{Skipping on}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Model} & \textbf{Faster} & \textbf{Energy} & \textbf{Faster} & \textbf{Energy}\\
+\midrule
+Llama-2-7B & 98\x & 5.2\x & 112\x & 10.1\x\\
+Llama-3-8B & 128\x & 5.8\x & 143\x & 10.9\x\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{block}{Why the gap is large}
+\small Dong streams the main model's weights from LPDDR3 every token.
+\end{block}
+\end{columns}
+\evid{Dong et al., ISSCC'26 (31.1): PUBLISHED, scaled per generated token (DERIVED). SkipStack: event counts \x{}
+SIMULATED energies, same models and prompts.}
+\note{Dong et al. is the closest measured chip: ReRAM dies stacked on a 55 nm logic die. But its ReRAM holds only the
+draft model; the target weights come from LPDDR3 every token. Its energy is averaged over prompt and generated tokens,
+so we scale it by 966 over 512. We use about 10 to 11 times less energy and are 112 to 143 times faster. Say clearly:
+Dong is silicon, we are simulation; it also uses 4-bit weights and speculative decoding. Times per token: Dong 56.1
+and 71.0 ms vs our 0.501 and 0.497 ms. Its per-token figure is mJ per token times 966 over 512, and 1 over tokens per
+second, on MT-Bench (paper 31.1). Skipping off: Dong describes no zero skipping (it compresses weights and decodes
+speculatively), so the light bars are our hardware without it: 44.40 and 49.68 mJ, 0.571 and 0.557 ms per token, still
+5.2 and 5.8 times less energy and 98 and 128 times faster.}
+\end{frame}
+
+\begin{frame}{Effect of Sparsity Support}
+\centering
+{\Fs{11}\color{navy}Skipping cuts energy \textbf{1.66--1.92\x} (light vs dark green bars);\\[1mm]
+the ADCs are now \textbf{59\%} of what remains.\par}
+\vspace{4mm}
+\subhead{Where the energy goes: Llama-3-8B, 1k/1k, 130 nm (27.0 mJ per token)}\par\vspace{1mm}
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.78\textwidth, height=5.0cm, ss, point meta=x, bar width=3.4mm,
+    xmin=0, xmax=18, y dir=reverse, ytick={1,...,6}, ymin=0.45, ymax=6.55, ymajorgrids=false, xmajorgrids,
+    x axis line style={draw=none}, y axis line style={draw=black}, tick label style={font=\small},
+    every node near coord/.append style={font=\scriptsize}, xlabel={mJ per token}, xlabel style={font=\small},
+    yticklabels={SAR ADCs, column read, shift-add, wordline drivers, DRAM: KV + attention, other},
+    nodes near coords={\pgfmathprintnumber[fixed,precision=2,zerofill]{\pgfplotspointmeta}}]
+\addplot[fill=c65,fill opacity=1,draw=c65!70!black,line width=0.3pt] coordinates {(15.84,1) (4.08,2) (3.44,3) (1.91,4) (0.59,5) (1.14,6)};
+\end{axis}
+\end{tikzpicture}
+\evid{SIMULATED: event-level simulator \x{} SPICE energies, 130 nm.}
+\note{This answers the second question of the problem statement: how much does exact skipping save? Point back to the
+comparison charts: the light green bar is our hardware with skipping off, the dark green with it on; across the six
+workloads that is 1.66 to 1.92 times less energy (Llama-3-8B, 1k/1k: 50.0 to 27.0 mJ). Where it comes from: 5.88 of 8
+bit-planes driven on average, and 4.28 ADC bits instead of 6. Time improves only 1.10 to 1.14x, because each pass waits
+for its widest conversion. This chart: what is left after skipping. The SAR ADCs are 59 percent, so a better ADC is the
+next lever. Other is sample-and-hold 0.73, logic die L1 0.25, TSV links 0.15 and logic die L2 0.01 mJ. Skipping off,
+per workload: 8.43, 8.69, 44.40, 50.01, 50.60, 49.68 mJ; on: 4.99, 5.24, 23.08, 26.99, 27.40, 26.17 mJ.}
+\end{frame}
+
+\begin{frame}{Results: Pruned LLMs on SkipStack}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\subhead{Wanda-pruned models (1k/1k decode)}\\[1mm]
+\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{2.4cm}L{1.05cm}R{1.45cm}R{1.3cm}R{1.1cm}}
+\toprule
+\textbf{Model} & \textbf{Pruning} & \textbf{Perplexity (int8)} & \textbf{Energy saved} & \textbf{ADC bits}\\
+\midrule
+SmolLM2-135M & none & 22.37 & -- & 4.23\\
+ & 30\% & 25.07 & 2.6\% & 4.03\\
+ & 50\% & 48.69 & 6.6\% & 3.75\\
+ & 2:4 & 137.1 & 7.8\% & 3.72\\
+\midrule
+TinyLlama-1.1B & none & 9.48 & -- & 4.25\\
+ & 30\% & 9.97 & 3.6\% & 4.01\\
+ & 50\% & 13.23 & 8.6\% & 3.68\\
+ & 2:4 & 27.50 & 9.3\% & 3.65\\
+\bottomrule
+\end{tabular}
+\column{0.37\textwidth}
+\begin{itemize}\setlength{\itemsep}{7pt}\small
+  \item Wanda masks look \textbf{random at crossbar scale}: almost no extra all-zero segments.
+  \item Outputs stay \textbf{correct}.
+\end{itemize}
+\begin{exampleblock}{Key finding}
+\small Pruning helps only through \textbf{fewer ADC bits}; the hardware finds the zeros itself.
+\end{exampleblock}
+\end{columns}
+\evid{SIMULATED: event-level simulator, 130 nm. MEASURED: int8 perplexity (WikiText-2); masks vs a random mask.}
+\note{This slide answers the pruned half of the problem statement. Background: Wanda at 50 percent leaves only 0.002
+percent of the 32 by 32 tiles empty, while block pruning that does empty tiles destroys the model (perplexity 15.4 to
+about a million). With sparsity support on, pruning the weights with
+Wanda saves another 3 to 9 percent, and all of it comes from lower ADC resolution (mean ADC bits 4.25 to 3.65). It
+creates almost no extra skipped conversions (14.55 to 14.65 percent for SmolLM2 at 50 percent), because at the scale
+of a crossbar the Wanda masks are statistically the same as a random mask: at 90 percent sparsity 3.30 percent of
+32-row segments are all-zero, against 3.37 percent for a random mask. Thirty percent pruning is nearly free in
+accuracy (TinyLlama 9.48 to 9.97); 2:4 without retraining is not (to 27.50). The whole SmolLM2 at 50 percent stays
+bit-exact, 614,016 of 614,016. Energy per token in mJ, SmolLM2: 0.679, 0.661, 0.634, 0.626; TinyLlama: 3.99, 3.85,
+3.65, 3.62. Perplexity is the whole model in the system's int8 arithmetic, 512-token windows; 1024 prompt and 1024
+decode tokens.}
+\end{frame}
+
+% =====================================================================================================
+\section{Conclusion}
+% =====================================================================================================
+\begin{frame}{Contributions}
+\begin{columns}[T]
+\column{0.31\textwidth}
+\begin{block}{1. Sparsity support}
+\small Bit-plane and segment skipping, no retraining: \textbf{1.66--1.92\x} less energy.
+\end{block}
+\column{0.012\textwidth}\textcolor{black}{\rule[-1.55cm]{0.6pt}{1.8cm}}
+\column{0.31\textwidth}
+\begin{block}{2. Pruned LLMs on crossbars}
+\small Masks look random at crossbar scale; pruning adds \textbf{3--9\%} via fewer ADC bits.
+\end{block}
+\column{0.012\textwidth}\textcolor{black}{\rule[-1.55cm]{0.6pt}{1.8cm}}
+\column{0.31\textwidth}
+\begin{block}{3. Platform and evidence}
+\small ReRAM + DRAM in \textbf{one stack}; checked from SPICE to whole workloads.
+\end{block}
+\end{columns}
+\vspace{4mm}
+\begin{exampleblock}{Results in one line}
+Llama-3-8B: \textbf{27.0 mJ, 0.52 ms} per token; vs PRIMAL 2.0--2.8\x{} less energy, 11--15\x{} faster.
+\end{exampleblock}
+\note{Three contributions, in the order of the problem statement. First, sparsity support in the array: exact,
+retraining-free skipping and its measured value; the skipping ideas have prior art, so claim the exact form and the
+measurement. Bit-exact outputs, pruned or not. Second, what one-shot pruning does on crossbar geometry: Wanda masks
+look random at crossbar scale (checked against a random mask), so pruning pays through lower ADC resolution, not
+skipped segments. Third, the stack that carries it: analog ReRAM and DRAM KV/attention dies in one stack on a shared
+logic die, with no prior paper or patent found; evidence chain SPICE, RTL, layout, Verilog stack, event-exact
+workloads. Against Dong: 10 to 11 times less energy and 112 to 143 times faster.}
+\end{frame}
+
+\begin{frame}{Conclusion and Future Work}
+\centering
+{\large\itshape\color{navy}``Keep the weights where they are, compute in place,\\[1mm] and skip only the work that is
+provably zero.''\par}
+\vspace{9mm}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{alertblock}{Limitations}
+\small
+\begin{itemize}
+  \item No device noise yet; 65 nm is predictive.
+  \item Prefill and non-linear ops still run on the host.
+\end{itemize}
+\end{alertblock}
+\column{0.012\textwidth}\textcolor{black}{\rule[-1.45cm]{0.6pt}{1.7cm}}
+\column{0.42\textwidth}
+\begin{exampleblock}{Future work}
+\small
+\begin{itemize}
+  \item Array-shaped pruning masks.
+  \item 65 nm runs in Spectre.
+  \item Potential for small edge-AI workloads.
+\end{itemize}
+\end{exampleblock}
+\end{columns}
+\note{Close with the three findings, then the limitations without being asked, then next steps. Details: sparsity
+support must match the array's granularity (bit-planes, 32-row segments, ADC bits); Wanda masks look random at crossbar
+scale, so pruning lowers ADC resolution but empties almost no segments. Limitations: device noise and mismatch not
+simulated; 65 nm numbers use PTM; prefill and non-linear ops on the host;
+idle leakage not counted. Future: 32-row or OU-shaped masks and permute-then-prune; Spectre on the 65 nm PDK; a vector
+unit on the logic die.}
+\end{frame}
+
+\begin{frame}[t]{References}
+\vspace{-2mm}\Fs{5.9}
+\setbeamertemplate{bibliography item}[text]
+\begin{thebibliography}{99}\setlength{\itemsep}{0.6pt}\setlength{\parsep}{0pt}
+\bibitem{primal} Y. J. Chong, Y. Wang, Z. Wu and X. Fong, ``PRIMAL: Processing-in-memory based low-rank adaptation for
+  LLM inference accelerator,'' arXiv:2601.13628, 2026.
+\bibitem{dong} P. Dong \textit{et al.}, ``A 14.08-to-135.69 token/s ReRAM-on-logic stacked outlier-free large-language-model
+  accelerator with block-clustered weight-compression and adaptive parallel-speculative-decoding,'' ISSCC 2026, 31.1.
+\bibitem{raptor} P. J. Nair, R. Hadidi \textit{et al.}, ``Early silicon of Raptor: The first 3D-DRAM accelerator for
+  generative inference,'' ISCA 2026.
+\bibitem{attacc} J. Park \textit{et al.}, ``AttAcc! Unleashing the power of PIM for batched transformer-based generative
+  model inference,'' ASPLOS 2024.
+\bibitem{chime} Y. Chen, R. Tian \textit{et al.}, ``CHIME: Chiplet-based heterogeneous near-memory acceleration for edge
+  multimodal LLM inference,'' DATE 2026.
+\bibitem{isaac} A. Shafiee \textit{et al.}, ``ISAAC: A convolutional neural network accelerator with in-situ analog
+  arithmetic in crossbars,'' ISCA 2016.
+\bibitem{neurram} W. Wan \textit{et al.}, ``A compute-in-memory chip based on resistive random-access memory,'' Nature, 2022.
+\bibitem{raella} T. Andrulis, J. S. Emer and V. Sze, ``RAELLA: Reforming the arithmetic for efficient, low-resolution,
+  and low-loss analog PIM: No retraining required!,'' ISCA 2023.
+\bibitem{sre} T.-H. Yang \textit{et al.}, ``Sparse ReRAM Engine: Joint exploration of activation and weight sparsity in
+  compressed neural networks,'' ISCA 2019.
+\bibitem{tinyadc} Yuan \textit{et al.}, ``TinyADC: Peripheral circuit-aware weight pruning framework for mixed-signal DNN
+  accelerators,'' DATE 2021.
+\bibitem{fgdram} M. O'Connor, N. Chatterjee \textit{et al.}, ``Fine-grained DRAM: Energy-efficient DRAM for extreme
+  bandwidth systems,'' MICRO 2017.
+\bibitem{ramulator} H. Luo \textit{et al.}, ``Ramulator 2.0: A modern, modular, and extensible DRAM simulator,'' IEEE
+  CAL, 2024.
+\bibitem{openroad} T. Ajayi \textit{et al.}, ``Toward an open-source digital flow: First learnings from the OpenROAD
+  project,'' DAC 2019.
+\bibitem{ptm} W. Zhao and Y. Cao, ``New generation of Predictive Technology Model for sub-45 nm early design
+  exploration,'' IEEE Trans. Electron Devices, 2006.
+\bibitem{sky130} SkyWater Technology and Google, SKY130 open-source PDK, with the SkyWater ReRAM model.
+\end{thebibliography}
+\note{Have the PRIMAL and Dong papers open in case numbers are questioned: PRIMAL Tables II and III, Dong Fig. 31.1.6.}
+\end{frame}
+
+\begin{frame}
+\centering
+{\large Thank You}\par\vskip12mm
+% the first slide's title box, shrunk to fit the word with a small margin
+\settowidth{\qwidth}{\usebeamerfont{title}\Fs{34}Questions?}\addtolength{\qwidth}{22pt}
+\begin{minipage}{\qwidth}
+\begin{beamercolorbox}[wd=\qwidth,sep=11pt,center,rounded=true,shadow=true]{title}
+  \usebeamerfont{title}\Fs{34}Questions?\par
+\end{beamercolorbox}
+\end{minipage}
+\note{Likely questions: Is the whole model on the crossbars? No, about 95 percent of the multiply-adds. How many arrays?
+3,664,384 for Llama-3-8B. Is it silicon? No, simulated at every level. Why only PRIMAL and Dong? Only they print
+batch-1 Llama energy per token. Biggest weakness? Area: about 1.5 M mm2 of 130 nm silicon for Llama-3-8B (220
+stacks of 8 dies), 4 to 8 times PRIMAL's minimum footprint; periphery and a smaller node are the levers.}
+\end{frame}
+
+\end{document}

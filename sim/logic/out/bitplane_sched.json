@@ -1,0 +1,127 @@
+{
+ "evidence": "SIMULATED: Yosys + OpenROAD (ORFS) routed + extracted on sky130hd (tt 25 C 1.8 V) and asap7 (7 nm predictive, TT 0.70 V); Icarus RTL and gate-level simulation with real SmolLM2 int8 activation row groups (zero-delay: no glitch power); OpenSTA power from the VCD",
+ "k": 32,
+ "clk_ns": 5.0,
+ "stimulus": {
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "tokens": 512,
+  "pool_groups": 2396160,
+  "groups": 4096,
+  "mean_passes_pool": 4.783421390892094,
+  "mean_passes_stimulus": 4.74658203125,
+  "mean_width_stimulus": 4.756103515625,
+  "zero_pass_groups": 121
+ },
+ "rtl_check": {
+  "outputs": 4096,
+  "errors": 0,
+  "beats": 19442,
+  "window_ns": 97840.0
+ },
+ "sky130hd": {
+  "gate_check": {
+   "outputs": 4096,
+   "errors": 0,
+   "beats": 19442,
+   "window_ns": 97840.0
+  },
+  "power_W": {
+   "Sequential": {
+    "internal": 0.002424851,
+    "switching": 7.157651e-05,
+    "leakage": 3.169052e-09,
+    "total": 0.002496431
+   },
+   "Combinational": {
+    "internal": 0.0008464025,
+    "switching": 0.001594594,
+    "leakage": 8.739022e-09,
+    "total": 0.002441005
+   },
+   "Clock": {
+    "internal": 0.001542432,
+    "switching": 0.001066021,
+    "leakage": 5.720546e-10,
+    "total": 0.002608453
+   },
+   "Macro": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Pad": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Total": {
+    "internal": 0.004813687,
+    "switching": 0.00273219,
+    "leakage": 1.248015e-08,
+    "total": 0.00754589
+   }
+  },
+  "slack_ns": 2.876,
+  "cell_area_um2": 25321.0,
+  "vdd": 1.8,
+  "energy_per_group_pJ": 180.24655214843753,
+  "energy_per_plane_pJ": 37.97396757535234,
+  "leakage_per_group_pJ": 0.00029810983300781254,
+  "cycles_per_group": 4.777343750000001
+ },
+ "asap7": {
+  "gate_check": {
+   "outputs": 4096,
+   "errors": 0,
+   "beats": 19442,
+   "window_ns": 97840.0
+  },
+  "power_W": {
+   "Sequential": {
+    "internal": 7.559567e-05,
+    "switching": 2.64909e-06,
+    "leakage": 8.640463e-08,
+    "total": 7.833116e-05
+   },
+   "Combinational": {
+    "internal": 2.205773e-05,
+    "switching": 3.560672e-05,
+    "leakage": 1.418102e-07,
+    "total": 5.780625e-05
+   },
+   "Clock": {
+    "internal": 2.657675e-05,
+    "switching": 2.469053e-05,
+    "leakage": 1.045069e-08,
+    "total": 5.127773e-05
+   },
+   "Macro": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Pad": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Total": {
+    "internal": 0.0001242302,
+    "switching": 6.294633e-05,
+    "leakage": 2.386655e-07,
+    "total": 0.0001874152
+   }
+  },
+  "slack_ns": 3.7360349999999998,
+  "cell_area_um2": 311.0,
+  "vdd": 0.7,
+  "energy_per_group_pJ": 4.476734171875001,
+  "energy_per_plane_pJ": 0.9431490159448618,
+  "leakage_per_group_pJ": 0.005700935673828126,
+  "cycles_per_group": 4.777343750000001
+ }
+}

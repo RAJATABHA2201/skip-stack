@@ -1,9 +1,0 @@
-KEY extracted facts (see openalex_abstracts*.txt, hung_natelec2021_*.txt, natelec_abstracts_*.txt for verbatim text)
-- Hung NatElec 2021 (DOI 10.1038/s41928-021-00676-9) Extended Data Fig.1 caption: "The cell size of the production-ready 22 nm 1T1R SLC ReRAM cell was 53F2"; set/reset 1.62~3.63 V; endurance >10K; avg R-ratio 4.51.
-- Hung NatElec 2021 ED Fig.9b: "Basic circuits in the memory macro accounted for 82.23% of the 4 Mb macro area. Computing related circuits (AMIC, CW-CVS, 2bFR-VSA, DSF) accounted for 17.13% of the 4 Mb macro area."
-- Hung NatElec 2021 ED Fig.3/6: 2-bit-output full-range voltage-mode SA (2bFR-VSA); 14b DOUT = 6b analog-domain readout + digital shift-and-add.
-- Intel ISSCC 2019 13.2 (DOI 10.1109/ISSCC.2019.8662393) abstract: 10.1 Mb/mm2 *subarray* density, 22nm low-power (22FFL) FinFET; tSENSE = 5 ns @ 0.7 V.
-- Intel VLSI 2019 (DOI 10.23919/VLSIT.2019.8776570) abstract: 22FFL RRAM, 1e4 cycles, 85C 10-yr retention, 7.2 Mbit arrays. No cell area in abstract.
-- TSMC VLSI 2020 (DOI 10.1109/VLSICircuits18222.2020.9163014) abstract: 22nm 96Kx144 RRAM macro, 1.62-3.63 V, access time 6.5 ns (OTP) / 10 ns (10K endurance) at 0.7 V.
-- ST VLSI 2021 (DOI 10.23919/VLSICircuits52068.2021.9492465) abstract: 28nm FD-SOI ePCM, BJT selector, 0.019 um2 cell; 0.038 um2 equivalent bitcell in 2-cells/bit mode; 16MB (24MB OTA).
-- ST VLSI 2023 (DOI 10.23919/VLSITechnologyandCir57934.2023.10185252) abstract: 28nm FD-SOI, 21MB ePCM, memory cell 0.019 um2.

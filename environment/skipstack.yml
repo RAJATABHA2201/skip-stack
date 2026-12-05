@@ -1,0 +1,19 @@
+# CPU environment: ngspice circuit simulations (sim/sky130, sim/ptm65), pruning and statistics (skipstack/).
+#   conda env create -f environment/skipstack.yml
+# The SKY130 PDK is installed with volare into ../tools/pdk (or set PDK_ROOT); see sim/sky130/spice.py.
+name: skipstack
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - ngspice=41
+  - numpy=2.5
+  - scipy=1.18
+  - matplotlib
+  - pandas
+  - pip
+  - pip:
+      - transformers==5.24.1
+      - accelerate==1.16.0
+      - datasets==5.2.0
+      - volare==0.20.6

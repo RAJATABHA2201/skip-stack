@@ -1,78 +1,0 @@
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 6755.67it/s]
-W1031 14:33:30.317000 25798 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
-HuggingFaceTB/SmolLM2-135M  device=mps  dtype=float16  layers=30  seqlen=2048
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
-  layer   0/30    3.0s  sparsity 0.500
-  layer   1/30    3.0s  sparsity 0.500
-  layer   2/30    3.9s  sparsity 0.500
-  layer   3/30    3.8s  sparsity 0.500
-  layer   4/30    3.8s  sparsity 0.500
-  layer   5/30    3.7s  sparsity 0.500
-  layer   6/30    4.8s  sparsity 0.500
-  layer   7/30    4.3s  sparsity 0.500
-  layer   8/30    5.5s  sparsity 0.500
-  layer   9/30    4.2s  sparsity 0.500
-  layer  10/30    4.2s  sparsity 0.500
-  layer  11/30    3.8s  sparsity 0.500
-  layer  12/30    3.9s  sparsity 0.500
-  layer  13/30    4.2s  sparsity 0.500
-  layer  14/30    4.6s  sparsity 0.500
-  layer  15/30    4.6s  sparsity 0.500
-  layer  16/30    4.2s  sparsity 0.500
-  layer  17/30    4.0s  sparsity 0.500
-  layer  18/30    5.0s  sparsity 0.500
-  layer  19/30    4.2s  sparsity 0.500
-  layer  20/30    4.0s  sparsity 0.500
-  layer  21/30    4.3s  sparsity 0.500
-  layer  22/30    4.4s  sparsity 0.500
-  layer  23/30    4.1s  sparsity 0.500
-  layer  24/30    4.1s  sparsity 0.500
-  layer  25/30    4.2s  sparsity 0.500
-  layer  26/30    3.9s  sparsity 0.500
-  layer  27/30    4.0s  sparsity 0.500
-  layer  28/30    4.0s  sparsity 0.500
-  layer  29/30    3.8s  sparsity 0.500
-masks -> runs/smollm2-135m_wanda_2-4  (131.6s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2184.70it/s]
-[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
-WikiText-2 perplexity: 110.972
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2481.63it/s]
-W1031 14:37:05.586000 25872 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
-HuggingFaceTB/SmolLM2-135M  device=mps  dtype=float16  layers=30  seqlen=2048
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2568237 > 8192). Running this sequence through the model will result in indexing errors
-  layer   0/30    3.0s  sparsity 0.500
-  layer   1/30    3.0s  sparsity 0.500
-  layer   2/30    3.5s  sparsity 0.500
-  layer   3/30    4.1s  sparsity 0.500
-  layer   4/30    4.0s  sparsity 0.500
-  layer   5/30    4.3s  sparsity 0.500
-  layer   6/30    3.9s  sparsity 0.500
-  layer   7/30    3.9s  sparsity 0.500
-  layer   8/30    3.8s  sparsity 0.500
-  layer   9/30    3.9s  sparsity 0.500
-  layer  10/30    3.8s  sparsity 0.500
-  layer  11/30    3.7s  sparsity 0.500
-  layer  12/30    3.7s  sparsity 0.500
-  layer  13/30    3.8s  sparsity 0.500
-  layer  14/30    3.7s  sparsity 0.500
-  layer  15/30    3.7s  sparsity 0.500
-  layer  16/30    3.7s  sparsity 0.500
-  layer  17/30    3.8s  sparsity 0.500
-  layer  18/30    3.8s  sparsity 0.500
-  layer  19/30    3.8s  sparsity 0.500
-  layer  20/30    3.7s  sparsity 0.500
-  layer  21/30    3.8s  sparsity 0.500
-  layer  22/30    3.7s  sparsity 0.500
-  layer  23/30    3.7s  sparsity 0.500
-  layer  24/30    3.7s  sparsity 0.500
-  layer  25/30    3.7s  sparsity 0.500
-  layer  26/30    3.7s  sparsity 0.500
-  layer  27/30    3.8s  sparsity 0.500
-  layer  28/30    3.7s  sparsity 0.500
-  layer  29/30    3.7s  sparsity 0.500
-masks -> runs/smollm2-135m_wanda_block32_s50  (119.6s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2464.75it/s]
-[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (304986 > 8192). Running this sequence through the model will result in indexing errors
-WikiText-2 perplexity: 1017533.431

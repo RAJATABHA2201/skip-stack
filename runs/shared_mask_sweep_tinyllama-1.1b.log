@@ -1,353 +1,0 @@
-=== tinyllama-1.1b 21:56
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [08:17<00:00, 71.00s/it]Fetching 7 files: 100%|██████████| 7/7 [08:17<00:00, 71.00s/it]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-WikiText-2 perplexity (dense): 7.774
---- tinyllama-1.1b 2:4 22:06
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2101.66it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    5.4s  sparsity 0.500
-  layer   1/22    5.3s  sparsity 0.500
-  layer   2/22    5.3s  sparsity 0.500
-  layer   3/22    5.3s  sparsity 0.500
-  layer   4/22    5.3s  sparsity 0.500
-  layer   5/22    5.3s  sparsity 0.500
-  layer   6/22    5.3s  sparsity 0.500
-  layer   7/22    5.3s  sparsity 0.500
-  layer   8/22    5.3s  sparsity 0.500
-  layer   9/22    5.3s  sparsity 0.500
-  layer  10/22    5.3s  sparsity 0.500
-  layer  11/22    5.3s  sparsity 0.500
-  layer  12/22    5.3s  sparsity 0.500
-  layer  13/22    5.3s  sparsity 0.500
-  layer  14/22    5.3s  sparsity 0.500
-  layer  15/22    5.3s  sparsity 0.500
-  layer  16/22    5.3s  sparsity 0.500
-  layer  17/22    5.3s  sparsity 0.500
-  layer  18/22    5.3s  sparsity 0.500
-  layer  19/22    5.3s  sparsity 0.500
-  layer  20/22    5.3s  sparsity 0.500
-  layer  21/22    5.3s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_2-4  (128.6s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1909.85it/s]
-WikiText-2 perplexity: 24.864
---- tinyllama-1.1b sg128-2:4 22:09
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2291.79it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    5.4s  sparsity 0.500
-  layer   1/22    5.3s  sparsity 0.500
-  layer   2/22    5.3s  sparsity 0.500
-  layer   3/22    5.2s  sparsity 0.500
-  layer   4/22    5.3s  sparsity 0.500
-  layer   5/22    5.2s  sparsity 0.500
-  layer   6/22    5.3s  sparsity 0.500
-  layer   7/22    5.3s  sparsity 0.500
-  layer   8/22    5.3s  sparsity 0.500
-  layer   9/22    5.3s  sparsity 0.500
-  layer  10/22    5.3s  sparsity 0.500
-  layer  11/22    5.3s  sparsity 0.500
-  layer  12/22    5.3s  sparsity 0.500
-  layer  13/22    5.3s  sparsity 0.500
-  layer  14/22    5.3s  sparsity 0.500
-  layer  15/22    5.3s  sparsity 0.500
-  layer  16/22    5.3s  sparsity 0.500
-  layer  17/22    5.3s  sparsity 0.500
-  layer  18/22    5.3s  sparsity 0.500
-  layer  19/22    5.3s  sparsity 0.500
-  layer  20/22    5.3s  sparsity 0.500
-  layer  21/22    5.3s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_sg128-2-4  (127.7s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2274.22it/s]
-WikiText-2 perplexity: 4393.268
---- tinyllama-1.1b sgr128-2:4 22:13
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2333.13it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    6.0s  sparsity 0.500
-  layer   1/22    5.8s  sparsity 0.500
-  layer   2/22    5.8s  sparsity 0.500
-  layer   3/22    5.8s  sparsity 0.500
-  layer   4/22    5.8s  sparsity 0.500
-  layer   5/22    5.8s  sparsity 0.500
-  layer   6/22    5.8s  sparsity 0.500
-  layer   7/22    5.7s  sparsity 0.500
-  layer   8/22    5.7s  sparsity 0.500
-  layer   9/22    5.7s  sparsity 0.500
-  layer  10/22    5.7s  sparsity 0.500
-  layer  11/22    5.7s  sparsity 0.500
-  layer  12/22    5.8s  sparsity 0.500
-  layer  13/22    5.7s  sparsity 0.500
-  layer  14/22    5.7s  sparsity 0.500
-  layer  15/22    5.7s  sparsity 0.500
-  layer  16/22    5.7s  sparsity 0.500
-  layer  17/22    5.7s  sparsity 0.500
-  layer  18/22    5.7s  sparsity 0.500
-  layer  19/22    5.7s  sparsity 0.500
-  layer  20/22    5.7s  sparsity 0.500
-  layer  21/22    5.7s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_sgr128-2-4  (138.3s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2702.02it/s]
-WikiText-2 perplexity: 3712.787
---- tinyllama-1.1b sg128-u 22:16
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2225.09it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    5.4s  sparsity 0.500
-  layer   1/22    5.3s  sparsity 0.500
-  layer   2/22    5.3s  sparsity 0.500
-  layer   3/22    5.3s  sparsity 0.500
-  layer   4/22    5.3s  sparsity 0.500
-  layer   5/22    5.2s  sparsity 0.500
-  layer   6/22    5.2s  sparsity 0.500
-  layer   7/22    5.3s  sparsity 0.500
-  layer   8/22    5.3s  sparsity 0.500
-  layer   9/22    5.3s  sparsity 0.500
-  layer  10/22    5.3s  sparsity 0.500
-  layer  11/22    5.2s  sparsity 0.500
-  layer  12/22    5.3s  sparsity 0.500
-  layer  13/22    5.3s  sparsity 0.500
-  layer  14/22    5.3s  sparsity 0.500
-  layer  15/22    5.3s  sparsity 0.500
-  layer  16/22    5.3s  sparsity 0.500
-  layer  17/22    5.3s  sparsity 0.500
-  layer  18/22    5.3s  sparsity 0.500
-  layer  19/22    5.3s  sparsity 0.500
-  layer  20/22    5.3s  sparsity 0.500
-  layer  21/22    5.3s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_sg128-u_s50  (127.0s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2317.66it/s]
-WikiText-2 perplexity: 2129.613
---- tinyllama-1.1b sgr128-u 22:20
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2337.40it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    6.0s  sparsity 0.500
-  layer   1/22    5.9s  sparsity 0.500
-  layer   2/22    5.9s  sparsity 0.500
-  layer   3/22    5.9s  sparsity 0.500
-  layer   4/22    5.9s  sparsity 0.500
-  layer   5/22    5.8s  sparsity 0.500
-  layer   6/22    5.9s  sparsity 0.500
-  layer   7/22    5.8s  sparsity 0.500
-  layer   8/22    5.8s  sparsity 0.500
-  layer   9/22    5.8s  sparsity 0.500
-  layer  10/22    5.8s  sparsity 0.500
-  layer  11/22    5.8s  sparsity 0.500
-  layer  12/22    5.9s  sparsity 0.500
-  layer  13/22    5.8s  sparsity 0.500
-  layer  14/22    5.8s  sparsity 0.500
-  layer  15/22    5.8s  sparsity 0.500
-  layer  16/22    5.8s  sparsity 0.500
-  layer  17/22    5.8s  sparsity 0.500
-  layer  18/22    5.9s  sparsity 0.500
-  layer  19/22    5.8s  sparsity 0.500
-  layer  20/22    5.8s  sparsity 0.500
-  layer  21/22    5.7s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_sgr128-u_s50  (140.2s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2322.79it/s]
-WikiText-2 perplexity: 1260.098
---- tinyllama-1.1b sgr32-2:4 22:24
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2135.13it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    6.3s  sparsity 0.500
-  layer   1/22    6.2s  sparsity 0.500
-  layer   2/22    6.1s  sparsity 0.500
-  layer   3/22    6.0s  sparsity 0.500
-  layer   4/22    6.0s  sparsity 0.500
-  layer   5/22    6.0s  sparsity 0.500
-  layer   6/22    6.1s  sparsity 0.500
-  layer   7/22    6.1s  sparsity 0.500
-  layer   8/22    6.1s  sparsity 0.500
-  layer   9/22    6.1s  sparsity 0.500
-  layer  10/22    6.0s  sparsity 0.500
-  layer  11/22    6.0s  sparsity 0.500
-  layer  12/22    6.1s  sparsity 0.500
-  layer  13/22    6.1s  sparsity 0.500
-  layer  14/22    6.1s  sparsity 0.500
-  layer  15/22    6.1s  sparsity 0.500
-  layer  16/22    6.1s  sparsity 0.500
-  layer  17/22    6.1s  sparsity 0.500
-  layer  18/22    6.0s  sparsity 0.500
-  layer  19/22    6.2s  sparsity 0.500
-  layer  20/22    6.1s  sparsity 0.500
-  layer  21/22    6.0s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_sgr32-2-4  (145.1s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2255.18it/s]
-WikiText-2 perplexity: 1056.171
---- tinyllama-1.1b sgr32-u 22:27
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2375.41it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    6.3s  sparsity 0.500
-  layer   1/22    6.2s  sparsity 0.500
-  layer   2/22    6.1s  sparsity 0.500
-  layer   3/22    6.2s  sparsity 0.500
-  layer   4/22    6.1s  sparsity 0.500
-  layer   5/22    6.1s  sparsity 0.500
-  layer   6/22    6.2s  sparsity 0.500
-  layer   7/22    6.1s  sparsity 0.500
-  layer   8/22    6.1s  sparsity 0.500
-  layer   9/22    6.1s  sparsity 0.500
-  layer  10/22    6.2s  sparsity 0.500
-  layer  11/22    6.2s  sparsity 0.500
-  layer  12/22    6.1s  sparsity 0.500
-  layer  13/22    6.1s  sparsity 0.500
-  layer  14/22    6.1s  sparsity 0.500
-  layer  15/22    6.1s  sparsity 0.500
-  layer  16/22    6.1s  sparsity 0.500
-  layer  17/22    6.2s  sparsity 0.500
-  layer  18/22    6.1s  sparsity 0.500
-  layer  19/22    6.2s  sparsity 0.500
-  layer  20/22    6.1s  sparsity 0.500
-  layer  21/22    6.2s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_sgr32-u_s50  (146.7s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2071.70it/s]
-WikiText-2 perplexity: 297.694
---- tinyllama-1.1b unstructured 22:31
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2776.90it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    5.5s  sparsity 0.500
-  layer   1/22    5.4s  sparsity 0.500
-  layer   2/22    5.4s  sparsity 0.500
-  layer   3/22    5.4s  sparsity 0.500
-  layer   4/22    5.4s  sparsity 0.500
-  layer   5/22    5.3s  sparsity 0.500
-  layer   6/22    5.4s  sparsity 0.500
-  layer   7/22    5.4s  sparsity 0.500
-  layer   8/22    5.4s  sparsity 0.500
-  layer   9/22    5.4s  sparsity 0.500
-  layer  10/22    5.4s  sparsity 0.500
-  layer  11/22    5.4s  sparsity 0.500
-  layer  12/22    5.4s  sparsity 0.500
-  layer  13/22    5.4s  sparsity 0.500
-  layer  14/22    5.4s  sparsity 0.500
-  layer  15/22    5.4s  sparsity 0.500
-  layer  16/22    5.4s  sparsity 0.500
-  layer  17/22    5.4s  sparsity 0.500
-  layer  18/22    5.3s  sparsity 0.500
-  layer  19/22    5.4s  sparsity 0.500
-  layer  20/22    5.4s  sparsity 0.500
-  layer  21/22    5.4s  sparsity 0.500
-masks -> runs/tinyllama-1.1b_wanda_unstructured_s50  (141.5s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2148.41it/s]
-WikiText-2 perplexity: 10.791
---- tinyllama-1.1b sgr128-u s0.3 22:53
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2175.79it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    6.1s  sparsity 0.300
-  layer   1/22    5.9s  sparsity 0.300
-  layer   2/22    6.0s  sparsity 0.300
-  layer   3/22    5.8s  sparsity 0.300
-  layer   4/22    5.8s  sparsity 0.300
-  layer   5/22    5.8s  sparsity 0.300
-  layer   6/22    5.8s  sparsity 0.300
-  layer   7/22    5.7s  sparsity 0.300
-  layer   8/22    5.8s  sparsity 0.300
-  layer   9/22    5.8s  sparsity 0.300
-  layer  10/22    5.8s  sparsity 0.300
-  layer  11/22    5.7s  sparsity 0.300
-  layer  12/22    5.8s  sparsity 0.300
-  layer  13/22    5.8s  sparsity 0.300
-  layer  14/22    5.8s  sparsity 0.300
-  layer  15/22    5.8s  sparsity 0.300
-  layer  16/22    5.8s  sparsity 0.300
-  layer  17/22    5.8s  sparsity 0.300
-  layer  18/22    5.7s  sparsity 0.300
-  layer  19/22    5.8s  sparsity 0.300
-  layer  20/22    5.9s  sparsity 0.300
-  layer  21/22    5.8s  sparsity 0.300
-masks -> runs/tinyllama-1.1b_wanda_sgr128-u_s30  (138.8s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2193.18it/s]
-WikiText-2 perplexity: 69.529
---- tinyllama-1.1b sgr128-u s0.2 22:57
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2426.26it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    6.0s  sparsity 0.200
-  layer   1/22    5.9s  sparsity 0.200
-  layer   2/22    5.9s  sparsity 0.200
-  layer   3/22    5.9s  sparsity 0.200
-  layer   4/22    5.8s  sparsity 0.200
-  layer   5/22    5.9s  sparsity 0.200
-  layer   6/22    5.9s  sparsity 0.200
-  layer   7/22    5.9s  sparsity 0.200
-  layer   8/22    6.1s  sparsity 0.200
-  layer   9/22    6.0s  sparsity 0.200
-  layer  10/22    6.0s  sparsity 0.200
-  layer  11/22    6.0s  sparsity 0.200
-  layer  12/22    6.0s  sparsity 0.200
-  layer  13/22    6.0s  sparsity 0.200
-  layer  14/22    6.1s  sparsity 0.200
-  layer  15/22    6.4s  sparsity 0.200
-  layer  16/22    7.6s  sparsity 0.200
-  layer  17/22    6.1s  sparsity 0.200
-  layer  18/22    6.0s  sparsity 0.200
-  layer  19/22    6.0s  sparsity 0.200
-  layer  20/22    6.1s  sparsity 0.200
-  layer  21/22    6.1s  sparsity 0.200
-masks -> runs/tinyllama-1.1b_wanda_sgr128-u_s20  (145.4s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1803.45it/s]
-WikiText-2 perplexity: 25.876
---- tinyllama-1.1b sgr32-u s0.3 23:00
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2479.95it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    6.3s  sparsity 0.300
-  layer   1/22    6.2s  sparsity 0.300
-  layer   2/22    6.3s  sparsity 0.300
-  layer   3/22    6.2s  sparsity 0.300
-  layer   4/22    6.2s  sparsity 0.300
-  layer   5/22    6.1s  sparsity 0.300
-  layer   6/22    6.2s  sparsity 0.300
-  layer   7/22    6.2s  sparsity 0.300
-  layer   8/22    6.2s  sparsity 0.300
-  layer   9/22    6.1s  sparsity 0.300
-  layer  10/22    6.2s  sparsity 0.300
-  layer  11/22    6.2s  sparsity 0.300
-  layer  12/22    6.2s  sparsity 0.300
-  layer  13/22    6.2s  sparsity 0.300
-  layer  14/22    6.1s  sparsity 0.300
-  layer  15/22    6.2s  sparsity 0.300
-  layer  16/22    6.2s  sparsity 0.300
-  layer  17/22    6.2s  sparsity 0.300
-  layer  18/22    6.3s  sparsity 0.300
-  layer  19/22    6.3s  sparsity 0.300
-  layer  20/22    6.2s  sparsity 0.300
-  layer  21/22    6.2s  sparsity 0.300
-masks -> runs/tinyllama-1.1b_wanda_sgr32-u_s30  (148.0s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2157.25it/s]
-WikiText-2 perplexity: 51.419
---- tinyllama-1.1b unstructured s0.3 23:04
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2632.96it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T  device=cuda  dtype=float16  layers=22  seqlen=2048
-  layer   0/22    5.5s  sparsity 0.300
-  layer   1/22    5.4s  sparsity 0.300
-  layer   2/22    5.4s  sparsity 0.300
-  layer   3/22    5.4s  sparsity 0.300
-  layer   4/22    5.4s  sparsity 0.300
-  layer   5/22    5.3s  sparsity 0.300
-  layer   6/22    5.4s  sparsity 0.300
-  layer   7/22    5.4s  sparsity 0.300
-  layer   8/22    5.4s  sparsity 0.300
-  layer   9/22    5.4s  sparsity 0.300
-  layer  10/22    5.4s  sparsity 0.300
-  layer  11/22    5.4s  sparsity 0.300
-  layer  12/22    5.4s  sparsity 0.300
-  layer  13/22    5.4s  sparsity 0.300
-  layer  14/22    5.4s  sparsity 0.300
-  layer  15/22    5.4s  sparsity 0.300
-  layer  16/22    5.4s  sparsity 0.300
-  layer  17/22    5.4s  sparsity 0.300
-  layer  18/22    5.4s  sparsity 0.300
-  layer  19/22    5.4s  sparsity 0.300
-  layer  20/22    5.4s  sparsity 0.300
-  layer  21/22    5.5s  sparsity 0.300
-masks -> runs/tinyllama-1.1b_wanda_unstructured_s30  (136.1s)
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2331.46it/s]
-WikiText-2 perplexity: 8.143

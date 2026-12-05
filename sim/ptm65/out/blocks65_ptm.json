@@ -1,0 +1,57 @@
+{
+ "evidence": "SIMULATED: ngspice + PTM 65 nm (predictive), the SKY130 testbenches run with ported devices (port_blocks.py)",
+ "wordline": {
+  "V_WL": 1.1,
+  "energy_per_pulse_pJ": 0.21639459272228015,
+  "energy_per_cell_fJ": 1.6905827556428137,
+  "far_end_rise_10_90_ns": 0.06999999999999997,
+  "delay_to_99pct_ns": 0.21750000000000178,
+  "idle_leakage_nW": 597.3818640624997,
+  "effective_C_fF": 178.83850638204967,
+  "driver": "sky130_fd_sc_hd inv_1 -> inv_2 -> inv_4 -> inv_16 ported to PTM 65 nm",
+  "load": "128 cells: access W 0.2 um L 0.13 um + ReRAM at the top level; met1 0.14 um wire at the 130 nm cell pitch"
+ },
+ "sample_hold_k32": {
+  "evidence": "SIMULATED (ngspice 41, SKY130 tt 27 C, fallback node 130 nm)",
+  "C_int_fF": 574.5,
+  "C_sh_fF": 100.0,
+  "T_sample_ns": 2.0,
+  "sample_gain": 0.8513774577909093,
+  "sample_gain_ideal": 0.8517420311341735,
+  "sample_offset_lsb": -0.6557453846505411,
+  "sample_inl_max_lsb": 0.021134591779345277,
+  "through_mux_gain": 0.6456464905866341,
+  "through_mux_gain_ideal": 0.7406452444644985,
+  "through_mux_inl_max_lsb": 2.6604296718893305,
+  "mux_settle_to_0.1lsb_ns_max": 56.625,
+  "energy_per_column_sample_pJ": 0.041905169381960324,
+  "energy_per_mux_select_pJ": 0.11745987229762256,
+  "note": "ADC input node modelled as 15 fF (comparator input ~2 fF + 8 TG junctions + wire); the column signal reaches the ADC scaled by the sample gain, so the ADC reference range is set to match."
+ },
+ "shift_add": {
+  "evidence": "SIMULATED (ngspice 41, SKY130 tt 27 C, fallback node 130 nm)",
+  "VDD": 1.1,
+  "bits": 18,
+  "code_bits": 6,
+  "T_clk_ns": 10.0,
+  "cycles_checked": 40,
+  "cycles_wrong": 0,
+  "energy_per_accumulate_pJ": 0.29164499425851564,
+  "cells": {
+   "mux2_1": 18,
+   "fa_1": 18,
+   "dfrtp_1": 18,
+   "buf_4": 1
+  }
+ },
+ "ref_130nm": {
+  "E_wl_pJ": 1.3640524418641755,
+  "E_sample_pJ": 0.07116388046040793,
+  "E_add_pJ": 0.3207049955824324
+ },
+ "E65": {
+  "E_wl_pJ": 0.21639459272228015,
+  "E_sample_pJ": 0.041905169381960324,
+  "E_add_pJ": 0.29164499425851564
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "evidence": "SIMULATED (ngspice 41, SKY130 tt 27 C, fallback node 130 nm)",
+ "VDD": 1.8,
+ "VRP": 0.8,
+ "C_unit_fF": 9.5,
+ "T_clk_ns": 10.0,
+ "designs": {
+  "N3_b3": {
+   "N_dac": 3,
+   "bits_converted": 3,
+   "conversions_checked": 8,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 2.026370898064872,
+   "energy_by_supply_pJ": {
+    "logic": 1.8250492668709368,
+    "comparator": 0.16734264950284422,
+    "dac_reference": 0.03610287628504319,
+    "dac_reset": -0.002123894593952227
+   },
+   "conversion_time_ns": 50.0,
+   "dac_units": 8
+  },
+  "N4_b4": {
+   "N_dac": 4,
+   "bits_converted": 4,
+   "conversions_checked": 16,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 2.8120508366395542,
+   "energy_by_supply_pJ": {
+    "logic": 2.535806559608019,
+    "comparator": 0.20345327563305746,
+    "dac_reference": 0.07366236562713778,
+    "dac_reset": -0.0008713642286599619
+   },
+   "conversion_time_ns": 60.00000000000001,
+   "dac_units": 16
+  },
+  "N5_b1": {
+   "N_dac": 5,
+   "bits_converted": 1,
+   "conversions_checked": 2,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 0.8327264691227162,
+   "energy_by_supply_pJ": {
+    "logic": 0.7134571409546708,
+    "comparator": 0.11475489540234597,
+    "dac_reference": 0.005869102905318804,
+    "dac_reset": -0.001354670139619437
+   },
+   "conversion_time_ns": 30.000000000000004,
+   "dac_units": 32
+  },
+  "N5_b2": {
+   "N_dac": 5,
+   "bits_converted": 2,
+   "conversions_checked": 4,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 1.391329463371202,
+   "energy_by_supply_pJ": {
+    "logic": 1.219603219165626,
+    "comparator": 0.15477934582134834,
+    "dac_reference": 0.01816739968548737,
+    "dac_reset": -0.0012205013012598685
+   },
+   "conversion_time_ns": 40.0,
+   "dac_units": 32
+  },
+  "N5_b3": {
+   "N_dac": 5,
+   "bits_converted": 3,
+   "conversions_checked": 8,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 2.0523054238631286,
+   "energy_by_supply_pJ": {
+    "logic": 1.8257705147707515,
+    "comparator": 0.1866766479437188,
+    "dac_reference": 0.041212855340458224,
+    "dac_reset": -0.0013545941917996586
+   },
+   "conversion_time_ns": 50.0,
+   "dac_units": 32
+  },
+  "N5_b4": {
+   "N_dac": 5,
+   "bits_converted": 4,
+   "conversions_checked": 16,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 2.83627133440068,
+   "energy_by_supply_pJ": {
+    "logic": 2.537750899951267,
+    "comparator": 0.21697017741724803,
+    "dac_reference": 0.08230280357263543,
+    "dac_reset": -0.000752546540470341
+   },
+   "conversion_time_ns": 60.00000000000001,
+   "dac_units": 32
+  },
+  "N5_b5": {
+   "N_dac": 5,
+   "bits_converted": 5,
+   "conversions_checked": 32,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 3.7501766165583437,
+   "energy_by_supply_pJ": {
+    "logic": 3.359952671640648,
+    "comparator": 0.24142608860551834,
+    "dac_reference": 0.15066645457261113,
+    "dac_reset": -0.0018685982604336794
+   },
+   "conversion_time_ns": 70.0,
+   "dac_units": 32
+  },
+  "N6_b1": {
+   "N_dac": 6,
+   "bits_converted": 1,
+   "conversions_checked": 2,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 0.8374868907050141,
+   "energy_by_supply_pJ": {
+    "logic": 0.7141199987142127,
+    "comparator": 0.118817874998012,
+    "dac_reference": 0.0060115310682868975,
+    "dac_reset": -0.0014625140754974536
+   },
+   "conversion_time_ns": 30.000000000000004,
+   "dac_units": 64
+  },
+  "N6_b2": {
+   "N_dac": 6,
+   "bits_converted": 2,
+   "conversions_checked": 4,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 1.3987068101446078,
+   "energy_by_supply_pJ": {
+    "logic": 1.2209913375135815,
+    "comparator": 0.16036189629300263,
+    "dac_reference": 0.018496403170729255,
+    "dac_reset": -0.001142826832705555
+   },
+   "conversion_time_ns": 40.0,
+   "dac_units": 64
+  },
+  "N6_b3": {
+   "N_dac": 6,
+   "bits_converted": 3,
+   "conversions_checked": 8,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 2.0635717151514195,
+   "energy_by_supply_pJ": {
+    "logic": 1.8273480265805713,
+    "comparator": 0.1947959775393194,
+    "dac_reference": 0.04256187616360027,
+    "dac_reset": -0.0011341651320714691
+   },
+   "conversion_time_ns": 50.0,
+   "dac_units": 64
+  },
+  "N6_b4": {
+   "N_dac": 6,
+   "bits_converted": 4,
+   "conversions_checked": 16,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 2.852224292610883,
+   "energy_by_supply_pJ": {
+    "logic": 2.5380396898118613,
+    "comparator": 0.22682654696837945,
+    "dac_reference": 0.0879457469944103,
+    "dac_reset": -0.0005876911637679703
+   },
+   "conversion_time_ns": 60.00000000000001,
+   "dac_units": 64
+  },
+  "N6_b5": {
+   "N_dac": 6,
+   "bits_converted": 5,
+   "conversions_checked": 32,
+   "codes_wrong": 0,
+   "max_code_error": 0,
+   "energy_pJ": 3.789319077302036,
+   "energy_by_supply_pJ": {
+    "logic": 3.361581585201699,
+    "comparator": 0.259393673502762,
+    "dac_reference": 0.1699146744428777,
+    "dac_reset": -0.0015708558453020843
+   },
+   "conversion_time_ns": 70.0,
+   "dac_units": 64
+  },
+  "N6_b6": {
+   "N_dac": 6,
+   "bits_converted": 6,
+   "conversions_checked": 64,
+   "codes_wrong": 4,
+   "max_code_error": 2,
+   "energy_pJ": 4.943819654877747,
+   "energy_by_supply_pJ": {
+    "logic": 4.338312228149915,
+    "comparator": 0.2786693642810968,
+    "dac_reference": 0.32876911912708906,
+    "dac_reset": -0.0019310566803543072
+   },
+   "conversion_time_ns": 80.0,
+   "dac_units": 64
+  }
+ }
+}

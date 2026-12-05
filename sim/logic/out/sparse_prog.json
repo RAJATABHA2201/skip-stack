@@ -1,0 +1,128 @@
+{
+ "evidence": "SIMULATED: Yosys + OpenROAD (ORFS) routed + extracted on sky130hd (tt 25 C 1.8 V) and asap7 (7 nm predictive, TT 0.70 V); Icarus RTL and gate-level simulation with real SmolLM2 int8 weight segments (zero-delay: no glitch power); OpenSTA power from the VCD",
+ "stimulus": {
+  "segments": 4096,
+  "source": "sim/system/out/stim_L2T6/wseg.hex",
+  "written_arrays": 30811,
+  "array_segments": 32768,
+  "zero_fraction": 0.059722900390625
+ },
+ "rtl_check": {
+  "outputs": 4096,
+  "errors": 0,
+  "beats": 30811,
+  "window_ns": 174553.75
+ },
+ "sky130hd": {
+  "gate_check": {
+   "outputs": 4096,
+   "errors": 0,
+   "beats": 30811,
+   "window_ns": 174553.75
+  },
+  "power_W": {
+   "Sequential": {
+    "internal": 0.008940928,
+    "switching": 0.0001221467,
+    "leakage": 1.323231e-08,
+    "total": 0.009063087
+   },
+   "Combinational": {
+    "internal": 0.001715309,
+    "switching": 0.002977283,
+    "leakage": 2.484981e-08,
+    "total": 0.004692617
+   },
+   "Clock": {
+    "internal": 0.006357115,
+    "switching": 0.00421926,
+    "leakage": 2.327836e-09,
+    "total": 0.01057638
+   },
+   "Macro": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Pad": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Total": {
+    "internal": 0.01701334,
+    "switching": 0.007318684,
+    "leakage": 4.041008e-08,
+    "total": 0.02433207
+   }
+  },
+  "slack_ns": 3.102,
+  "cell_area_um2": 88599.0,
+  "energy_per_segment_pJ": 1036.9272616607668,
+  "energy_per_written_array_segment_pJ": 137.84862756036807,
+  "cycles_per_segment": 8.52313232421875
+ },
+ "ld_top_sky130hd": {
+  "results": "flow/sky130hd_ld_top/orfs/results/sky130hd/ld_top/base",
+  "report": "finish report_worst_slack\nworst slack max -2.80\n                                  0.21   slack (MET)\n                                  0.13   slack (MET)\n                                  3.29   slack (MET)",
+  "config": "NT=4 row tiles, KCH=4, QCH=8 (registers), W_IN=24"
+ },
+ "asap7": {
+  "gate_check": {
+   "outputs": 4096,
+   "errors": 0,
+   "beats": 30811,
+   "window_ns": 174553.75
+  },
+  "power_W": {
+   "Sequential": {
+    "internal": 0.0002739382,
+    "switching": 7.05198e-06,
+    "leakage": 3.245796e-07,
+    "total": 0.0002813147
+   },
+   "Combinational": {
+    "internal": 4.36869e-05,
+    "switching": 7.614001e-05,
+    "leakage": 5.353353e-07,
+    "total": 0.0001203622
+   },
+   "Clock": {
+    "internal": 0.000166671,
+    "switching": 9.815699e-05,
+    "leakage": 6.18912e-08,
+    "total": 0.0002648899
+   },
+   "Macro": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Pad": {
+    "internal": 0.0,
+    "switching": 0.0,
+    "leakage": 0.0,
+    "total": 0.0
+   },
+   "Total": {
+    "internal": 0.0004842959,
+    "switching": 0.0001813487,
+    "leakage": 9.218089e-07,
+    "total": 0.0006665665
+   }
+  },
+  "slack_ns": 3.457253,
+  "cell_area_um2": 1163.0,
+  "energy_per_segment_pJ": 28.406172411956792,
+  "energy_per_written_array_segment_pJ": 3.776303339696051,
+  "cycles_per_segment": 8.52313232421875
+ },
+ "ld_top_asap7": {
+  "results": "flow/asap7_ld_top/orfs/results/asap7/ld_top/base",
+  "report": "finish report_worst_slack\nworst slack max 2195.99\n                                805.86   slack (MET)\n                                 51.50   slack (MET)\n                               3517.40   slack (MET)",
+  "config": "NT=4 row tiles, KCH=4, QCH=8 (registers), W_IN=24"
+ }
+}
